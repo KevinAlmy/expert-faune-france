@@ -9,4 +9,4 @@ La licence MIT de ce dépôt couvre uniquement le code et les instructions origi
 | GBIF | Fournisseurs des jeux de données | Par enregistrement : CC0, CC BY ou CC BY-NC | Non incluse ; licence lue sur chaque enregistrement |
 | Listes rouges, BDC Statuts, textes, médias | Producteurs respectifs | Selon la ressource | Non incluses ; conditions vérifiées avant tout usage |
 
-Les fiches produites par le skill portent, pour chaque information, sa source, son origine et ses conditions de réutilisation.
+Les fiches produites par le skill portent, pour chaque information, sa source, son origine et la décision de réutilisation qui s'y applique ; les obligations à reporter dans un export sont rassemblées dans `reutilisation_fiche`. Le détail des ressources, de leurs licences et des pages officielles lues est dans `skills/fiche/config/ressources.json` et `skills/fiche/reference/sources.md`.

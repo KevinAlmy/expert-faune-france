@@ -1,0 +1,619 @@
+{
+  "_commentaire": "Registre des ressources : conditions de réutilisation vérifiées, par jeu d'origine. Lu par decider.decider_reutilisation. Une entrée ne vaut que pour la portée indiquée (texte, données, images, sons) ; quand les droits varient d'un élément à l'autre (fichier, jeu, ouvrage), le niveau est « element » et la licence de l'élément fait foi. Les statuts « non lu » signalent une page officielle inaccessible lors de la vérification : la décision reste alors prudente. Ceci n'est pas un avis juridique.",
+  "version": "2026-11-28",
+  "valeurs": {
+    "politique": {
+      "libre": "réutilisation permise sans condition (domaine public, CC0, faits sans droit de base de données opposable)",
+      "conditions": "réutilisation permise sous les obligations indiquées (attribution, mention de modification, partage à l'identique, usage non commercial)",
+      "reference_seulement": "contenu non repris : seules la référence et le lien sont conservés, sauf si le cumul des prélèvements reste sous le seuil fixé par le profil",
+      "indeterminee": "droits non établis : contenu non repris, référence conservée, autre source recherchée, réexamen"
+    }
+  },
+  "ressources": [
+    {
+      "id": "taxref",
+      "nom": "TAXREF (MNHN-PatriNat), export officiel",
+      "jeu_origine": "taxref",
+      "diffuse_par": [
+        "assets.patrinat.fr",
+        "taxref.mnhn.fr",
+        "inpn.mnhn.fr",
+        "TAXREF"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "Licence Ouverte 2.0 (Etalab)",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "mention de la source (MNHN-PatriNat, TAXREF) et de la date de dernière mise à jour (version)",
+          "modification_autorisee": true,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "licencies"
+        }
+      },
+      "acces_automatise": "export téléchargé une fois et vérifié par son empreinte ; le service web refuse les robots (ne pas contourner)",
+      "verification": {
+        "date": "2026-11-27",
+        "preuves": [
+          {
+            "url": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+            "statut": "lu (licence indiquée dans la documentation de l'export)"
+          },
+          {
+            "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "statut": "non lu le 2026-11-28 (connexion impossible)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalogue_of_life",
+      "nom": "Catalogue of Life (via ChecklistBank)",
+      "jeu_origine": "catalogue_of_life",
+      "diffuse_par": [
+        "api.checklistbank.org",
+        "checklistbank.org",
+        "catalogueoflife.org",
+        "Catalogue of Life",
+        "ChecklistBank"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "CC BY 4.0",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "citation du jeu et de sa version (Catalogue of Life, version AAAA-MM-JJ)",
+          "modification_autorisee": true,
+          "mention_modification": true,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "licencies"
+        }
+      },
+      "acces_automatise": "API ChecklistBank",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://api.checklistbank.org/dataset/3LR",
+            "statut": "lu : license = cc by, version 2026-11-11"
+          },
+          {
+            "url": "https://www.catalogueoflife.org/about/licensing",
+            "statut": "non lu (403, accès automatisé refusé)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gbif",
+      "nom": "GBIF (occurrences et noms) ; licence fixée par chaque jeu publié",
+      "jeu_origine": "gbif:<identifiant du jeu>",
+      "diffuse_par": [
+        "api.gbif.org",
+        "gbif.org",
+        "GBIF"
+      ],
+      "niveau_droits": "element",
+      "portees": {
+        "donnees": {
+          "licence": "par jeu de données : CC0, CC BY 4.0 ou CC BY-NC 4.0 (champ « license » de l'API)",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "citation du jeu de données (et DOI de téléchargement le cas échéant)",
+          "modification_autorisee": true,
+          "mention_modification": true,
+          "partage_identique": false,
+          "usage_commercial": "selon le jeu",
+          "droits_bases": "licencies"
+        }
+      },
+      "acces_automatise": "API publique ; licence à lire sur chaque jeu ou enregistrement",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://api.gbif.org/v1/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+            "statut": "lu : iNaturalist Research-grade Observations sous CC BY-NC 4.0"
+          },
+          {
+            "url": "https://www.gbif.org/terms/data-user",
+            "statut": "non lu (403, accès automatisé refusé)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inaturalist",
+      "nom": "iNaturalist (observations, photos, sons)",
+      "jeu_origine": "inaturalist",
+      "diffuse_par": [
+        "api.inaturalist.org",
+        "inaturalist.org",
+        "inaturalist-open-data.s3.amazonaws.com",
+        "static.inaturalist.org",
+        "iNaturalist"
+      ],
+      "niveau_droits": "element",
+      "portees": {
+        "images": {
+          "licence": "par photo (champ license_code)",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "nom de l'auteur, licence, lien",
+          "modification_autorisee": "selon la licence",
+          "mention_modification": true,
+          "partage_identique": "selon la licence",
+          "usage_commercial": "selon la licence",
+          "droits_bases": "non_applicable"
+        },
+        "donnees": {
+          "licence": "par observation ; le jeu publié sur GBIF est sous CC BY-NC 4.0",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "modification_autorisee": true,
+          "mention_modification": true,
+          "partage_identique": false,
+          "usage_commercial": "selon la licence",
+          "droits_bases": "licencies"
+        }
+      },
+      "acces_automatise": "API publique ; requêtes lentes et en série",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://www.inaturalist.org/pages/terms",
+            "statut": "non lu (403, accès automatisé refusé)"
+          },
+          {
+            "url": "https://www.inaturalist.org/pages/api+recommended+practices",
+            "statut": "non lu (403)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wikipedia",
+      "nom": "Wikipédia (toutes langues)",
+      "jeu_origine": "wikipedia:<langue>",
+      "diffuse_par": [
+        "wikipedia.org",
+        "Wikipédia",
+        "Wikipedia"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "faits": {
+          "licence": "aucune exigée pour les faits",
+          "fondement": "faits non protégés par le droit d'auteur ; droits sui generis des contributeurs renoncés (conditions d'utilisation Wikimedia, §7a)",
+          "politique": "libre",
+          "attribution": false,
+          "forme_attribution": "citation recommandée (bonne pratique, pas une obligation)",
+          "modification_autorisee": true,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "renonces"
+        },
+        "texte": {
+          "licence": "CC BY-SA 4.0 (et GFDL)",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "lien vers la page (historique des auteurs), mention de la licence et de la modification (§7g des conditions Wikimedia, §3(a) de la licence)",
+          "modification_autorisee": true,
+          "mention_modification": true,
+          "partage_identique": true,
+          "portee_partage_identique": "le seul texte adapté (matériel adapté), pas la base entière",
+          "usage_commercial": "autorise",
+          "droits_bases": "renonces"
+        }
+      },
+      "acces_automatise": "User-Agent descriptif avec contact (et le mot « bot »), requêtes en série, recul exponentiel si refus",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+            "statut": "lu : §7a « Where you own Sui Generis Database Rights covered by CC BY-SA 4.0, you waive these rights » ; §7g attribution par lien ou liste d'auteurs"
+          },
+          {
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+            "statut": "lu : §1 matériel adapté, §3(a) attribution et mention de modification, §3(b) partage à l'identique, §4 droits sui generis, §8(a) usages permis sans autorisation"
+          },
+          {
+            "url": "https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy",
+            "statut": "lu"
+          },
+          {
+            "url": "https://www.mediawiki.org/wiki/API:Etiquette",
+            "statut": "lu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wikidata",
+      "nom": "Wikidata (données structurées)",
+      "jeu_origine": "wikidata",
+      "diffuse_par": [
+        "wikidata.org",
+        "Wikidata"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "CC0 1.0",
+          "fondement": "licence",
+          "politique": "libre",
+          "attribution": false,
+          "modification_autorisee": true,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "renonces"
+        }
+      },
+      "acces_automatise": "User-Agent descriptif avec contact, requêtes en série",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+            "statut": "lu : données structurées sous CC0, texte des autres espaces sous CC BY-SA 4.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wikimedia_commons",
+      "nom": "Wikimedia Commons (images, sons) ; licence fixée par chaque fichier",
+      "jeu_origine": "commons:<fichier>",
+      "diffuse_par": [
+        "commons.wikimedia.org",
+        "upload.wikimedia.org",
+        "Wikimedia Commons"
+      ],
+      "niveau_droits": "element",
+      "portees": {
+        "images": {
+          "licence": "par fichier (page du fichier)",
+          "fondement": "licence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "auteur, licence et lien, selon la page du fichier",
+          "modification_autorisee": "selon la licence",
+          "mention_modification": true,
+          "partage_identique": "selon la licence",
+          "usage_commercial": "selon la licence",
+          "droits_bases": "non_applicable"
+        }
+      },
+      "acces_automatise": "User-Agent descriptif avec contact, requêtes en série ; Wikimedia ne garantit pas l'exactitude des licences déclarées",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+            "statut": "lu : chaque fichier a ses propres exigences ; aucune garantie de la Fondation sur l'exactitude des licences"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bhl",
+      "nom": "Biodiversity Heritage Library ; droits fixés ouvrage par ouvrage",
+      "jeu_origine": "bhl:<ouvrage>",
+      "diffuse_par": [
+        "biodiversitylibrary.org",
+        "Biodiversity Heritage Library",
+        "BHL"
+      ],
+      "niveau_droits": "element",
+      "portees": {
+        "texte": {
+          "licence": "par ouvrage : domaine public, ou sous droits et numérisé avec autorisation, presque toujours CC BY-NC-SA 4.0 (champ « Copyright Status » / « License Type »)",
+          "fondement": "licence ou domaine public",
+          "politique": "conditions",
+          "attribution": true,
+          "modification_autorisee": "selon l'ouvrage",
+          "mention_modification": true,
+          "partage_identique": "selon l'ouvrage",
+          "usage_commercial": "selon l'ouvrage",
+          "droits_bases": "non_applicable"
+        }
+      },
+      "acces_automatise": "API et site ; statut de chaque ouvrage à lire",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://about.biodiversitylibrary.org/help/copyright-and-reuse/",
+            "statut": "lu : statut de droits par ouvrage ; ouvrages sous droits presque toujours en CC BY-NC-SA 4.0 ; domaine public apprécié selon le pays"
+          }
+        ]
+      }
+    },
+    {
+      "id": "patrinat_bdc",
+      "nom": "BDC Statuts, référentiel de sensibilité, rapportage DHFF (PatriNat)",
+      "jeu_origine": "patrinat:<jeu>",
+      "diffuse_par": [
+        "assets.patrinat.fr",
+        "BDC Statuts",
+        "PatriNat"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "non affichée sur la page de téléchargement",
+          "fondement": "informations publiques produites par des établissements publics (OFB, MNHN, CNRS) : réutilisation libre avec mention de la source et de la date de mise à jour (Code des relations entre le public et l'administration, art. L321-1 et suivants)",
+          "politique": "conditions",
+          "attribution": true,
+          "modification_autorisee": true,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "informations_publiques",
+          "forme_attribution": "PatriNat (OFB-MNHN-CNRS-IRD), nom du jeu et version (date)"
+        }
+      },
+      "acces_automatise": "fichiers téléchargeables",
+      "verification": {
+        "date": "2026-11-27",
+        "preuves": [
+          {
+            "url": "https://assets.patrinat.fr/files/referentiel/BDC.zip",
+            "statut": "lu : aucune licence indiquée"
+          },
+          {
+            "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000031366350/LEGISCTA000031367685/",
+            "statut": "non relu depuis l'environnement (403, accès automatisé refusé) ; à confirmer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uicn_listes_rouges",
+      "nom": "Listes rouges (UICN Comité français, PatriNat, sociétés savantes)",
+      "jeu_origine": "liste_rouge:<chapitre>",
+      "diffuse_par": [
+        "uicn.fr",
+        "iucnredlist.org",
+        "Liste rouge"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "faits": {
+          "licence": "aucune pour les faits ; texte des rapports « tous droits réservés »",
+          "fondement": "catégorie et critères d'une évaluation publiée (faits), citée avec sa référence",
+          "politique": "conditions",
+          "attribution": true,
+          "forme_attribution": "référence complète de l'évaluation",
+          "modification_autorisee": false,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "indetermine"
+        }
+      },
+      "acces_automatise": "rapports PDF ; site mondial refusant les robots",
+      "verification": {
+        "date": "2026-11-27",
+        "preuves": [
+          {
+            "url": "https://uicn.fr/",
+            "statut": "lu : mention « tous droits réservés » sur le site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "avonet",
+      "nom": "AVONET (Tobias et al. 2022), traits morphologiques et écologiques des oiseaux",
+      "jeu_origine": "avonet",
+      "diffuse_par": [
+        "AVONET",
+        "figshare.com"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "article sous CC BY (Ecology Letters) ; licence du dépôt de données non lue",
+          "fondement": "licence à confirmer sur le dépôt",
+          "politique": "indeterminee",
+          "attribution": true,
+          "modification_autorisee": "indéterminé",
+          "mention_modification": true,
+          "partage_identique": false,
+          "usage_commercial": "indetermine",
+          "droits_bases": "indetermine"
+        }
+      },
+      "acces_automatise": "dépôt figshare protégé contre les robots lors de la vérification",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://doi.org/10.1111/ele.13898",
+            "statut": "licence de l'article cc-by selon OpenAlex"
+          },
+          {
+            "url": "https://figshare.com",
+            "statut": "non lu (202, vérification anti-robots)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "amphibio",
+      "nom": "AmphiBIO v1 (Oliveira et al. 2017), traits des amphibiens",
+      "jeu_origine": "amphibio",
+      "diffuse_par": [
+        "AmphiBIO"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "non lue",
+          "fondement": "à confirmer",
+          "politique": "indeterminee",
+          "attribution": true,
+          "usage_commercial": "indetermine",
+          "droits_bases": "indetermine"
+        }
+      },
+      "acces_automatise": "dépôt figshare protégé contre les robots lors de la vérification",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://figshare.com/articles/dataset/Oliveira_et_al_AmphiBIO_v1/4644424",
+            "statut": "non lu (202, vérification anti-robots)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eltontraits",
+      "nom": "EltonTraits 1.0 (Wilman et al. 2014), régime et strates de recherche alimentaire des oiseaux et mammifères",
+      "jeu_origine": "eltontraits",
+      "diffuse_par": [
+        "esapubs.org/archive/ecol/E095/178",
+        "EltonTraits"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "aucune licence ouverte indiquée ; « Copyright Authors »",
+          "fondement": "droits réservés",
+          "politique": "reference_seulement",
+          "attribution": true,
+          "usage_commercial": "indetermine",
+          "droits_bases": "reserves"
+        }
+      },
+      "acces_automatise": "fichiers BirdFuncDat.txt et MamFuncDat.txt (empreintes MD5 publiées)",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://esapubs.org/archive/ecol/E095/178/",
+            "statut": "lu : « Copyright Authors », aucune licence ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pantheria",
+      "nom": "PanTHERIA (Jones et al. 2009), traits des mammifères",
+      "jeu_origine": "pantheria",
+      "diffuse_par": [
+        "esapubs.org/archive/ecol/E090/184",
+        "PanTHERIA"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "donnees": {
+          "licence": "aucune licence ouverte indiquée ; « Copyright Authors »",
+          "fondement": "droits réservés",
+          "politique": "reference_seulement",
+          "attribution": true,
+          "usage_commercial": "indetermine",
+          "droits_bases": "reserves"
+        }
+      },
+      "acces_automatise": "fichiers de l'archive",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://esapubs.org/archive/ecol/E090/184/",
+            "statut": "lu : « Copyright Authors », aucune licence ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sites_droits_reserves",
+      "nom": "Sites naturalistes sous droits réservés (AmphibiaWeb, Animal Diversity Web, The Reptile Database, AnimalBase, sociétés savantes, DORIS, Oiseaux.net…)",
+      "jeu_origine": "site:<hôte>",
+      "diffuse_par": [
+        "amphibiaweb.org",
+        "animaldiversity.org",
+        "reptile-database",
+        "animalbase",
+        "lashf.org",
+        "sfepm.org",
+        "opie.org",
+        "lpo.fr",
+        "doris.ffessm.fr",
+        "oiseaux.net",
+        "quelestcetanimal.com",
+        "lepinet.fr"
+      ],
+      "niveau_droits": "ressource",
+      "portees": {
+        "faits": {
+          "licence": "droits réservés",
+          "fondement": "faits isolés non protégés par le droit d'auteur ; base protégée contre l'extraction répétée et systématique (directive 96/9/CE, art. 7(5))",
+          "politique": "reference_seulement",
+          "attribution": true,
+          "usage_commercial": "indetermine",
+          "droits_bases": "reserves"
+        }
+      },
+      "acces_automatise": "pas de contournement des protections anti-robots",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": [
+          {
+            "url": "https://eur-lex.europa.eu/eli/dir/1996/9/oj",
+            "statut": "non lu depuis l'environnement (202, vérification anti-robots) ; référence citée de mémoire, à confirmer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "literature",
+      "nom": "Publications scientifiques (articles, thèses, rapports)",
+      "jeu_origine": "publication:<doi ou référence>",
+      "diffuse_par": [
+        "doi.org",
+        "hal.science",
+        "persee.fr",
+        "openalex.org"
+      ],
+      "niveau_droits": "element",
+      "portees": {
+        "faits": {
+          "licence": "aucune pour les faits rapportés avec leur référence ; texte selon la licence de l'article",
+          "fondement": "faits non protégés par le droit d'auteur ; citation de la référence",
+          "politique": "libre",
+          "attribution": true,
+          "forme_attribution": "référence bibliographique complète",
+          "modification_autorisee": true,
+          "mention_modification": false,
+          "partage_identique": false,
+          "usage_commercial": "autorise",
+          "droits_bases": "non_applicable"
+        }
+      },
+      "acces_automatise": "selon l'éditeur ; pas de contournement de paywall",
+      "verification": {
+        "date": "2026-11-28",
+        "preuves": []
+      }
+    }
+  ]
+}

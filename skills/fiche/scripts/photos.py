@@ -40,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from decider import decider_photos  # noqa: E402
 
-AGENT = "expert-faune-france/0.1 (https://github.com/KevinAlmy/expert-faune-france)"
+AGENT = "ExpertFauneFranceBot/0.1 (https://github.com/KevinAlmy/expert-faune-france)"
 PAUSE = 1.0  # secondes entre deux requêtes vers un même service
 
 LIBELLES = {

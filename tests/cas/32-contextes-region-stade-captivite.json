@@ -1,0 +1,41 @@
+{
+  "description": "Valeurs d'une autre région, d'un autre stade ou d'une population captive : contextes distincts, pas une contradiction",
+  "dossier": {
+    "champs": {
+      "taille": {
+        "affirmations": [
+          {
+            "valeur": "5 cm",
+            "stade_ou_saison": "larve",
+            "origine": "Étude L"
+          },
+          {
+            "valeur": "9 cm",
+            "stade_ou_saison": "adulte",
+            "origine": "Étude M"
+          },
+          {
+            "valeur": "11 cm",
+            "stade_ou_saison": "adulte",
+            "contexte": "captivite",
+            "origine": "Étude N"
+          },
+          {
+            "valeur": "8 cm",
+            "stade_ou_saison": "adulte",
+            "territoire": "Corse",
+            "origine": "Étude O"
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "taille": {
+        "etat": "documente",
+        "divergences": []
+      }
+    }
+  }
+}

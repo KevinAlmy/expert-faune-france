@@ -13,39 +13,61 @@ Cadrage v0.7, section 8. Un skill n'a pas d'accès réseau propre : il consulte 
 | Biologie, comportement, milieux | Publication scientifique, atlas, synthèse spécialisée aux références vérifiées | Stade, population, saison, unités |
 | Restriction de diffusion d'une localisation | Règle du producteur et règle territoriale | Une règle régionale ne vaut pas partout |
 
-## Sources de complément
+## Sources secondaires (Wikipédia et sites naturalistes)
 
-Quand les sources de référence ne renseignent pas un champ (accès refusé, lacune), le skill consulte ensuite des sources de complément, **pour ce champ seulement**. Chaque affirmation porte `niveau: "complement"` et `reference_citee` (vrai si la page cite un ouvrage pour cette valeur, qui devient l'`origine`). Un complément ne remplace jamais une source de référence, ne rend jamais un champ `corrobore`, et une valeur sans ouvrage cité reste `incertain` (voir `decisions.md`).
+Les sources secondaires relaient un autre ouvrage. Elles sont consultées pour **tous** les champs utiles, en plus des sources de référence, et jamais écartées d'office : chaque valeur est comparée par contexte et par compétence (`decisions.md`, « Champs »). Une information lue sur une source secondaire est enregistrée comme telle :
 
-### Reformulation (obligatoire)
+- `source` et `url` : le document effectivement consulté ; `nature_source: "secondaire"` ;
+- `origine` : l'ouvrage cité par ce document pour cette valeur (`reference_citee: false` s'il n'en cite aucun) ;
+- `ouvrage_consulte` : vrai seulement si l'ouvrage cité a été lu pendant l'extraction ; `verification_originale` : `soutenue`, `partielle`, `non_soutenue` ou `non_verifiee` ;
+- `passage` : localisation (section, paragraphe), empreinte SHA-256 du texte consulté, révision ;
+- `limites` : ce qui restreint la portée de la valeur.
 
-Les faits ne sont pas protégés par le droit d'auteur, le texte l'est. Toute valeur est donc **réécrite intégralement** (règle 6 de `SKILL.md`) et contrôlée par `scripts/reformulation.py` : aucune suite de 6 mots identiques à la page lue n'est acceptée.
+La présence d'une référence bibliographique ne permet jamais de déclarer l'information vérifiée dans l'ouvrage original. Quand l'ouvrage original peut lever une incertitude, chercher à y accéder par une voie autorisée (accès ouvert, HAL, BHL selon les droits de l'ouvrage, OpenAlex) ; en cas d'échec, garder l'information secondaire avec sa limite, et continuer les autres champs.
 
-### Volume : ce que chaque site permet
+### Similarité textuelle
 
-Reformuler protège contre le droit d'auteur, **pas** contre le droit des bases de données : en Europe, extraire une partie substantielle d'une base, ou en extraire de petites parties de façon répétée et systématique, est interdit sans autorisation (Code de la propriété intellectuelle, art. L342-1 et L342-2). D'où deux politiques :
+`scripts/reformulation.py` est un **détecteur de similarité**, pas une garantie juridique. Il signale toute suite d'au moins six mots identiques au document consulté (la valeur est alors réécrite) et mesure la proximité de structure : une valeur proche est marquée `texte_adapte` et porte les obligations de la licence du texte (attribution, mention de modification, partage à l'identique). Une reformulation peut rester une adaptation protégée ; une courte expression factuelle peut au contraire être librement utilisable. Le contrôle porte sur le texte complet et brut du document consulté et sa trace est enregistrée (`--enregistrer`).
 
-- **usage systématique** : licence ouverte qui autorise la réutilisation, base comprise ; utilisable pour tout le catalogue en respectant les conditions (citation ; partage à l'identique pour CC BY-SA ; pas d'usage commercial pour NC) ;
-- **usage ponctuel** : droits réservés ou conditions inconnues ; quelques champs d'une fiche quand rien d'autre n'existe, jamais en série, jamais par robot sur l'ensemble du site ; référence et lien toujours conservés.
+### Réutilisation : une décision par ressource et par usage
 
-| Source | Groupes | Langue | Licence constatée ou annoncée | Politique |
-|---|---|---|---|---|
-| Wikipédia (fr, puis en, de, es, it) : texte source `index.php?title=<Titre>&action=raw` | Tous | Multiples | CC BY-SA 4.0 | Systématique ; base dérivée en partage à l'identique si une part substantielle en vient ; requêtes lentes (limite de débit) |
-| Wikidata (masse, longévité, taille… quand renseignées) | Tous | Données | CC0 | Systématique |
-| Plazi (traitements taxonomiques) | Tous | en | CC0 | Systématique |
-| Biodiversity Heritage Library (ouvrages anciens) | Tous | Multiples | Domaine public pour l'essentiel, à vérifier par ouvrage | Systématique pour le domaine public |
-| Jeux de traits ouverts : AVONET (oiseaux), AmphiBIO (amphibiens), EltonTraits (régime, oiseaux et mammifères), PanTHERIA (mammifères) | Selon le jeu | Données | Ouvertes selon leur dépôt, à vérifier par jeu | Systématique si ouverte ; ce sont des sources de **référence** (publications scientifiques) |
-| FishBase, SeaLifeBase | Poissons, faune marine | en | CC BY-NC | Systématique seulement sans usage commercial (profil-projet) |
-| xeno-canto (sons) | Oiseaux, orthoptères, amphibiens, chauves-souris | Multiples | Licence par enregistrement (souvent CC BY-NC-SA) | Description des sons seulement ; selon la licence de chaque enregistrement |
-| AmphibiaWeb | Amphibiens | en | À vérifier | Ponctuel ; vérification anti-robots non contournée |
-| Animal Diversity Web (Université du Michigan) | Tous | en | Droits réservés | Ponctuel |
-| The Reptile Database | Reptiles | en | Droits réservés | Ponctuel |
-| Société herpétologique de France (lashf.org), SFEPM (mammifères), OPIE (insectes), LPO (oiseaux) | Selon la société | fr | Droits réservés, sauf mention contraire | Ponctuel |
-| DORIS (FFESSM, faune subaquatique) | Faune marine et d'eau douce | fr | Droits réservés | Ponctuel |
-| Oiseaux.net, Quel est cet animal ?, Lepinet, Galerie-insecte | Selon le site | fr | Droits réservés | Ponctuel |
-| Encyclopedia of Life | Tous | en | Licence par élément | Selon chaque élément |
+Le registre `config/ressources.json` décrit chaque ressource par **jeu d'origine** (le même jeu diffusé par plusieurs sites reste un seul jeu) et par portée (faits, texte, données, images, sons) : licence ou autre fondement, attribution, modification, partage à l'identique, usage commercial, droits sur la base, conditions d'accès automatisé, date de vérification et pages réellement lues. `decider.decider_reutilisation` en tire, pour chaque contenu, une décision motivée :
 
-Exclus : contenus payants ou derrière un compte (Birds of the World…), réseaux sociaux, sites qui interdisent la collecte automatisée. Les licences ci-dessus sont à revérifier au premier usage de chaque site ; une licence incompatible avec le profil du projet écarte le contenu (référence conservée).
+| Politique de la ressource | Décision |
+|---|---|
+| `libre` (domaine public, CC0, faits sans droit de base opposable) | Contenu repris |
+| `conditions` (Licence Ouverte, CC BY, CC BY-SA, informations publiques) | Contenu repris ; obligations portées par la fiche et ses exports |
+| `reference_seulement` (droits réservés sur la base) | Contenu repris seulement si le cumul des prélèvements dans ce jeu, sur l'ensemble des fiches de l'utilisateur, reste sous le seuil fixé par son profil (0 par défaut) ; sinon référence conservée, autre source recherchée |
+| `indeterminee` | Référence conservée, contenu non repris, autre source recherchée, réexamen |
+| Droits fixés par élément (fichier Commons, photo iNaturalist, jeu GBIF, ouvrage BHL) | Licence de l'élément : NC refusée en profil commercial ; ND refusée si le contenu est adapté ou recadré |
+
+Quelques champs prélevés dans chacune de milliers de fiches peuvent constituer une extraction répétée et systématique d'une base protégée (directive 96/9/CE, art. 7(5)). Le skill ne garde rien : c'est l'outil de l'utilisateur qui additionne les prélèvements (`obligations.py cumul <dossier>`) et les fournit à l'exécution suivante (`--cumul`).
+
+### Wikipédia : ce qui s'applique réellement
+
+- **Faits** (une taille, une date de ponte) : non protégés par le droit d'auteur ; les contributeurs renoncent à leurs droits sui generis sur les bases couverts par CC BY-SA 4.0 (conditions d'utilisation de Wikimedia, §7a : « Where you own Sui Generis Database Rights covered by CC BY-SA 4.0, you waive these rights »). Reprendre des faits de Wikipédia n'impose donc pas la CC BY-SA à la base de fiches. La citation reste une bonne pratique.
+- **Texte adapté** (une description reformulée trop près du texte) : c'est un matériel adapté au sens de CC BY-SA 4.0 (§1). Il porte attribution (lien vers la page, §7g des conditions Wikimedia ; §3(a) de la licence), mention de la modification et licence CC BY-SA pour **ce texte** (§3(b)), pas pour le reste de la fiche.
+- La clause §4 de la licence (une base qui reprend une part substantielle d'une base sous CC BY-SA devient matériel adapté) ne joue que pour des droits sui generis effectivement détenus ; ceux des contributeurs sont renoncés. Un profil peut fixer `seuil_part_substantielle` pour être alerté par prudence.
+- **Images** : chacune a sa propre licence (Commons).
+
+### Ressources évaluées
+
+| Ressource | Statut vérifié le 28/11/2026 | Usage |
+|---|---|---|
+| Wikipédia, Wikidata, Commons | Conditions Wikimedia lues ; Wikidata CC0 ; Commons : licence par fichier, sans garantie de la Fondation | Faits libres ; texte adapté sous obligations ; images selon leur licence |
+| BHL | Droits fixés ouvrage par ouvrage : domaine public, ou sous droits et presque toujours CC BY-NC-SA 4.0 | Selon l'ouvrage : en profil commercial, seuls les ouvrages du domaine public sont repris |
+| AVONET (oiseaux) | Article sous CC BY ; licence du dépôt de données non lue (figshare protégé contre les robots) | Indéterminé : référence et piste ; à reprendre quand la licence du dépôt est lue |
+| AmphiBIO (amphibiens) | Dépôt non lu (figshare protégé contre les robots) | Indéterminé |
+| EltonTraits 1.0 (régime des oiseaux et mammifères) | « Copyright Authors », aucune licence ouverte (archive ESA) | Référence seulement ; aide à cibler les publications d'origine |
+| PanTHERIA (mammifères) | « Copyright Authors », aucune licence ouverte (archive ESA) | Référence seulement |
+| Sites naturalistes sous droits réservés | Droits réservés | Référence seulement (cumul sous le seuil du profil) |
+
+Exclus : contenus payants ou derrière un compte, réseaux sociaux, sites qui interdisent la collecte automatisée ; aucune protection anti-robots n'est contournée. Accès aux sites Wikimedia : User-Agent descriptif avec contact (`ExpertFauneFranceBot/0.1 (https://github.com/KevinAlmy/expert-faune-france)`), requêtes en série, recul en cas de refus.
+
+### Références juridiques consultées
+
+Lues le 28/11/2026 : conditions d'utilisation de Wikimedia (§7) ; licences CC BY-SA 4.0 et CC BY 4.0 (textes juridiques, §1 à §4 et §8) ; Wikidata:Licensing ; Commons:Reusing content outside Wikimedia ; politique User-Agent de Wikimedia et API:Etiquette ; page « Copyright and Reuse » de BHL ; métadonnées de licence du Catalogue of Life (API ChecklistBank) et du jeu iNaturalist sur GBIF ; pages des archives ESA d'EltonTraits et PanTHERIA.
+Non lues (accès automatisé refusé) : directive 96/9/CE sur EUR-Lex, Code des relations entre le public et l'administration sur Légifrance, conditions d'iNaturalist, de GBIF et du Catalogue of Life, Licence Ouverte sur le site d'Etalab, dépôts figshare d'AVONET et d'AmphiBIO, Plazi. Les règles qui s'y appuient restent marquées « à confirmer » dans le registre.
 
 ## Photos
 

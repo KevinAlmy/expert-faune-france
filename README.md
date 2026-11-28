@@ -81,6 +81,13 @@ Chaque information d'une fiche porte son ouvrage d'origine (`origine`), la page 
 
 Les contributions sont bienvenues par pull request : voir [CONTRIBUTING.md](CONTRIBUTING.md). Chaque contribution est relue avant fusion.
 
+## Licences et réutilisation
+
+- **Le code et les instructions du skill** sont sous licence MIT ([LICENSE](LICENSE)).
+- **Les fiches produites** appartiennent à leur utilisateur, sous les obligations des contenus qu'elles reprennent. Chaque fiche porte, dans `reutilisation_fiche`, tout ce qu'un export ou une application doit afficher : attributions et crédits (textes et photos), mentions de modification, contenus soumis au partage à l'identique (par exemple un texte adapté de Wikipédia, sous CC BY-SA 4.0), contenus non commerciaux, références conservées sans reprise. Les faits ne sont pas protégés par le droit d'auteur ; les droits sur les bases et les licences des textes, images et sons sont décidés ressource par ressource (`skills/fiche/config/ressources.json`).
+- **Profil commercial** : `skills/fiche/config/profil-commercial.exemple.json` écarte les contenus non commerciaux et les prélèvements dans des bases sous droits réservés ; un contenu aux droits indéterminés n'est pas repris, sa référence est conservée et une autre source est recherchée.
+- Le skill ne fournit pas d'avis juridique : le registre indique, pour chaque ressource, ce qui a été lu, ce qui ne l'a pas été et ce qui reste à confirmer.
+
 ## Licence
 
 Code et instructions : [MIT](LICENSE). Les données consultées gardent leurs propres licences : voir [NOTICE.md](NOTICE.md).

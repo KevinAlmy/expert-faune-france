@@ -1,0 +1,32 @@
+{
+  "description": "Contenu sous licence non commerciale : écarté dans un profil commercial (référence conservée, autre source recherchée)",
+  "dossier": {
+    "profil": {
+      "usage_commercial": true
+    },
+    "champs": {
+      "phenologie": {
+        "affirmations": [
+          {
+            "source": "GBIF, jeu de données",
+            "url": "https://api.gbif.org/v1/occurrence/1",
+            "origine": "Jeu iNaturalist RG",
+            "valeur": "avril",
+            "reutilisation": {
+              "licence": "CC BY-NC 4.0",
+              "type_contenu": "donnee"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "phenologie": {
+        "etat": "non_renseigne",
+        "chercher_alternative": true
+      }
+    }
+  }
+}

@@ -68,6 +68,81 @@
     "fiche_fournie": {
       "type": "string",
       "description": "Fiche existante fournie par l'utilisateur pour vérification ou enrichissement."
+    },
+    "controles": {
+      "type": "array",
+      "description": "Contrôles réellement exécutés, ou déclarés non exécutés avec leur motif.",
+      "items": {
+        "type": "object",
+        "required": [
+          "controle",
+          "statut"
+        ],
+        "properties": {
+          "controle": {
+            "type": "string"
+          },
+          "statut": {
+            "enum": [
+              "execute",
+              "non_execute"
+            ]
+          },
+          "script": {
+            "type": "string"
+          },
+          "version_script": {
+            "type": "string",
+            "description": "SHA-256 (12 premiers caractères) du script exécuté."
+          },
+          "parametres": {
+            "type": "object"
+          },
+          "fichiers_examines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "document": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "empreinte": {
+                "type": "string"
+              },
+              "taille": {
+                "type": "integer"
+              },
+              "revision": {
+                "type": "string"
+              }
+            }
+          },
+          "resultat": {
+            "type": "object"
+          },
+          "motif": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prelevements": {
+      "type": "object",
+      "description": "Prélèvements de cette fiche par jeu d'origine (à cumuler par l'outil de l'utilisateur).",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "profil": {
+      "type": "object",
+      "description": "Profil d'usage appliqué (usage commercial, seuils)."
     }
   }
 }

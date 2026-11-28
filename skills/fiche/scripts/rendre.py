@@ -169,15 +169,36 @@ def liste_valeurs(valeur) -> str:
     return f"<ul><li>{e(valeur)}</li></ul>"
 
 
+NATURES = {"primaire": "source primaire", "synthese": "synthèse ou référentiel", "secondaire": "source secondaire"}
+
+
 def affirmation(a: dict) -> str:
-    contexte = " · ".join(e(a[k]) for k in ("territoire", "contexte", "stade_ou_saison", "population") if a.get(k))
-    licence = a.get("reutilisation", {}).get("licence", "")
+    """Distingue la source lue, l'ouvrage cité, sa consultation, le passage et le niveau de preuve."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from decider import nature_source, ouvrage_consulte, origine_identifiable
+
+    contexte = " · ".join(e(a[k]) for k in ("taxon", "territoire", "contexte", "stade_ou_saison", "population") if a.get(k))
+    reut = a.get("reutilisation", {})
+    nature = nature_source(a)
+    if not origine_identifiable(a):
+        ouvrage = "aucun ouvrage cité par la source"
+    elif a.get("origine") == a.get("source"):
+        ouvrage = "la source elle-même"
+    else:
+        etat_lecture = {"soutenue": "consulté, soutient la valeur", "partielle": "consulté, soutient en partie",
+                        "non_soutenue": "consulté, ne soutient pas la valeur"}.get(a.get("verification_originale"),
+                        "consulté" if ouvrage_consulte(a) else "non consulté")
+        ouvrage = f"{e(a.get('origine'))} ({etat_lecture})"
+    passage = a.get("passage") or {}
     return (
         f'<div class="aff"><div>{e(a.get("valeur"))}{(" " + e(a["unite"])) if a.get("unite") else ""}</div>'
-        f'<div>Source : {lien(a.get("source"), a.get("url"))} ({e(a.get("date_ou_version"))})</div>'
-        f'<div>Origine : {e(a.get("origine"))}{(" · " + contexte) if contexte else ""}</div>'
-        f'<div>Licence : {e(licence)} · consulté le {e(a.get("consulte_le"))}</div>'
-        f'{("<div>Diffusion : " + e(a["restriction_diffusion"]) + "</div>") if a.get("restriction_diffusion") else ""}</div>'
+        f'<div>Lu dans : {lien(a.get("source"), a.get("url"))} ({e(a.get("date_ou_version"))}) · {e(NATURES.get(nature, nature))}</div>'
+        f'<div>Ouvrage cité : {ouvrage}{(" · " + contexte) if contexte else ""}</div>'
+        + (f'<div>Passage : {e(passage.get("localisation"))}</div>' if passage.get("localisation") else "")
+        + (f'<div>Limites : {e(a.get("limites"))}</div>' if a.get("limites") else "")
+        + f'<div>Réutilisation : {e(reut.get("licence", ""))}{(" · " + e(reut["decision"])) if reut.get("decision") else ""} · consulté le {e(a.get("consulte_le"))}</div>'
+        + (f'<div>Diffusion : {e(a["restriction_diffusion"])}</div>' if a.get("restriction_diffusion") else "")
+        + "</div>"
     )
 
 
@@ -237,9 +258,18 @@ def appels(affs: list[dict], numeros: dict[str, int]) -> str:
 def champ(nom: str, c: dict, numeros: dict[str, int] | None = None) -> str:
     etat = c.get("etat", "non_renseigne")
     affs = c.get("affirmations") or []
-    complement = '<span class="pastille p-complement">Complément</span>' if c.get("niveau") == "complement" else ""
+    secondaire = c.get("nature_preuve") == "secondaire" or c.get("niveau") == "complement"
+    complement = '<span class="pastille p-complement">Source secondaire</span>' if secondaire else ""
     ecartes = "".join(
         f'<div class="aff">Écarté : {e(x.get("valeur"))} ({e(x.get("source"))}) : {e(x.get("motif"))}</div>' for x in c.get("ecartes", [])
+    ) + "".join(
+        f'<div class="aff">Divergence conservée : {e(d.get("valeur_ecartee"))} ({e(", ".join(d.get("sources_ecartees", [])))}) : {e(d.get("motif"))}</div>'
+        for d in c.get("divergences", [])
+    ) + "".join(
+        f'<div class="aff">Remplacement : {e(h.get("ancienne"))} → {e(h.get("nouvelle"))} : {e(h.get("motif"))}</div>'
+        for h in c.get("historique_valeurs", [])
+    ) + "".join(
+        f'<div class="aff">Référence sans reprise : {e(x.get("origine"))} : {e(x.get("motif"))}</div>' for x in c.get("references_sans_reprise", [])
     )
     preuves = (
         f"<details><summary>{len(affs)} source{'s' if len(affs) > 1 else ''}</summary>"
@@ -294,6 +324,24 @@ def bibliographie(doc: dict) -> str:
         '<section class="band" id="references"><div class="wrap"><h2>Sources</h2>'
         "<p class=lead>Chaque information renvoie ici par son numéro. Les textes ont été reformulés ; seuls les faits sont repris.</p>"
         f'<ol class="biblio">{"".join(entrees)}</ol></div></section>'
+    )
+
+
+def conditions_reutilisation(doc: dict) -> str:
+    rf = doc.get("reutilisation_fiche")
+    if not rf:
+        return ""
+    attributions = "".join(f"<li>{e(x.get('texte'))}{' (modifié)' if x.get('modification') else ''}</li>" for x in rf.get("attributions", []))
+    partage = len(rf.get("partage_identique", []))
+    sans = "".join(f"<li>{e(x.get('origine'))} : {e(x.get('motif'))}</li>" for x in rf.get("references_sans_reprise", []))
+    profil = "commercial" if rf.get("profil", {}).get("usage_commercial") else "non commercial"
+    return (
+        '<section class="band" id="reutilisation"><div class="wrap cols">'
+        f"<div><h2>Conditions de réutilisation</h2><p class=lead>Profil {profil}. {e(rf.get('licence_contenu_original'))}"
+        f"{(' ' + str(partage) + ' contenu(s) adapté(s) restent sous partage à l’identique (CC BY-SA).') if partage else ''}</p>"
+        f"<ol>{attributions or '<li>Aucune attribution exigée</li>'}</ol></div>"
+        f"<div><h2>Références conservées sans reprise</h2><p class=lead>Contenus non repris (droits réservés, licence incompatible ou indéterminée) : la référence reste, une autre source est recherchée.</p><ul>{sans or '<li>Aucune</li>'}</ul></div>"
+        "</div></section>"
     )
 
 
@@ -402,6 +450,7 @@ def rendre_fiche(d: dict) -> str:
         f'<section class="band" style="padding-top:0"><div class="wrap familles">{"".join(familles)}</div></section>'
         + (f'<section class="band" style="padding-top:0"><div class="wrap"><h2>Reprise prévue</h2><ul>{reprise}</ul></div></section>' if reprise else "")
         + bibliographie(d)
+        + conditions_reutilisation(d)
         + sources(d)
         + pied(d)
     )

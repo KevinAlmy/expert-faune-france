@@ -1,0 +1,31 @@
+{
+  "description": "L'ouvrage cité, consulté, ne soutient pas la valeur : valeur écartée, alerte, recherche d'une autre source",
+  "dossier": {
+    "champs": {
+      "maturite": {
+        "affirmations": [
+          {
+            "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "2 ans",
+            "origine": "Ouvrage A 1999",
+            "ouvrage_consulte": true,
+            "verification_originale": "non_soutenue"
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "maturite": {
+        "etat": "non_renseigne",
+        "alertes": [
+          "référence non soutenue : Ouvrage A 1999"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "description": "Information lue sur une source secondaire qui cite un ouvrage non consulté : documentée, secondaire, limite explicite",
+  "dossier": {
+    "champs": {
+      "taille_ponte": {
+        "affirmations": [
+          {
+            "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "40 à 65 œufs",
+            "origine": "Guide B 2010",
+            "ouvrage_consulte": false
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "taille_ponte": {
+        "etat": "documente",
+        "nature_preuve": "secondaire",
+        "valeurs": [
+          {
+            "limites": [
+              "ouvrage cité par une source secondaire, non consulté"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

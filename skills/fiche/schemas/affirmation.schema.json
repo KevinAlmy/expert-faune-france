@@ -46,11 +46,11 @@
     },
     "source": {
       "type": "string",
-      "description": "Ce qui a été consulté (titre, portail, URL)."
+      "description": "Document effectivement consulté (titre, portail)."
     },
     "origine": {
       "type": "string",
-      "description": "Origine de la preuve : l'étude ou le jeu d'origine. Deux copies = une origine."
+      "description": "Ouvrage ou jeu d'origine de l'information : l'ouvrage cité par la source consultée, ou la source elle-même si elle est l'origine. Deux copies = une origine."
     },
     "url": {
       "type": "string"
@@ -77,6 +77,75 @@
         },
         "motif": {
           "type": "string"
+        },
+        "ressource": {
+          "type": "string",
+          "description": "Identifiant dans config/ressources.json."
+        },
+        "jeu_origine": {
+          "type": "string",
+          "description": "Jeu d'origine compté pour les prélèvements cumulés."
+        },
+        "type_contenu": {
+          "enum": [
+            "fait",
+            "texte_adapte",
+            "image",
+            "image_modifiee",
+            "son",
+            "donnee"
+          ],
+          "default": "fait"
+        },
+        "fondement": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "autorise",
+            "autorise_sous_conditions",
+            "refuse",
+            "indetermine"
+          ]
+        },
+        "obligations": {
+          "type": "object",
+          "properties": {
+            "attribution": {
+              "type": "boolean"
+            },
+            "texte_attribution": {
+              "type": "string"
+            },
+            "mention_modification": {
+              "type": "boolean"
+            },
+            "partage_identique": {
+              "type": "boolean"
+            },
+            "lien_licence": {
+              "type": [
+                "boolean",
+                "string"
+              ]
+            },
+            "usage_non_commercial_seulement": {
+              "type": "boolean"
+            },
+            "forme_attribution": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "usage_commercial": {
+          "enum": [
+            "autorise",
+            "interdit",
+            "indetermine"
+          ]
         }
       }
     },
@@ -99,6 +168,74 @@
       "type": "boolean",
       "default": true,
       "description": "Pour un complément : la page cite-t-elle une référence pour cette valeur ? L'origine est alors l'ouvrage cité."
+    },
+    "nature_source": {
+      "enum": [
+        "primaire",
+        "synthese",
+        "secondaire"
+      ],
+      "description": "Nature du document consulté : primaire (étude, jeu du producteur), synthese (référentiel, atlas, synthèse spécialisée), secondaire (encyclopédie, vulgarisation qui relaie un autre ouvrage)."
+    },
+    "ouvrage_consulte": {
+      "type": "boolean",
+      "description": "L'ouvrage d'origine a-t-il été lu pendant l'extraction ? Faux pour une information lue seulement dans une source secondaire."
+    },
+    "verification_originale": {
+      "enum": [
+        "soutenue",
+        "partielle",
+        "non_soutenue",
+        "non_verifiee"
+      ],
+      "description": "Résultat de la lecture de l'ouvrage d'origine, quand elle a eu lieu."
+    },
+    "passage": {
+      "type": "object",
+      "description": "Ce qui soutient réellement l'affirmation dans le document consulté.",
+      "properties": {
+        "localisation": {
+          "type": "string",
+          "description": "Section, page, tableau, paragraphe."
+        },
+        "extrait": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Court extrait pour contrôle interne, jamais publié."
+        },
+        "empreinte_document": {
+          "type": "string",
+          "description": "SHA-256 du texte consulté."
+        },
+        "revision": {
+          "type": "string",
+          "description": "Révision ou version du document consulté."
+        }
+      }
+    },
+    "limites": {
+      "type": "string"
+    },
+    "methode": {
+      "type": "string",
+      "description": "Méthode de l'étude (effectif, protocole), si connue."
+    },
+    "taxon": {
+      "type": "string",
+      "description": "Taxon auquel la valeur s'applique s'il diffère de l'espèce (sous-espèce, population)."
+    },
+    "periode": {
+      "type": "string"
+    },
+    "plus_competente": {
+      "type": "boolean"
+    },
+    "licence": {
+      "type": "string",
+      "description": "Ancien emplacement de la licence (fiches 0.1) ; utiliser reutilisation.licence."
+    },
+    "droits": {
+      "type": "string"
     }
   },
   "additionalProperties": false

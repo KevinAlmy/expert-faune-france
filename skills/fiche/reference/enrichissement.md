@@ -22,13 +22,31 @@ Clés JSON entre parenthèses (`familles` de `schemas/fiche.schema.json`).
 
 L'identité, la traçabilité et la couverture sont portées par `identite`, chaque affirmation et `couverture`.
 
+## Sources par famille
+
+| Famille | Sources à privilégier (selon les droits du registre) | Sources secondaires utiles |
+|---|---|---|
+| Reconnaissance | Guides de détermination et synthèses spécialisées cités avec leur référence ; descriptions originales (BHL, ouvrages du domaine public) ; Plazi | Wikipédia (descriptions, critères) |
+| Répartition | TAXREF (colonne FR), atlas nationaux et régionaux, rapportage Directive Habitats, GBIF et OpenObs (occurrences remontées à leur origine) | Wikipédia (aire générale) |
+| Habitats | Atlas, synthèses (Cahiers d'habitats Natura 2000), publications écologiques | Wikipédia |
+| Alimentation | Études de régime (contenus stomacaux, pelotes), synthèses ; jeux de traits ouverts quand leur licence est établie | Wikipédia |
+| Reproduction | Atlas régionaux (phénologie), suivis publiés, études de terrain ; données d'occurrence avec stade de reproduction | Wikipédia |
+| Développement et longévité | Études démographiques (capture-recapture), bases de longévité aux droits établis | Wikipédia |
+| Comportements, activité | Publications, suivis acoustiques ou télémétriques, synthèses | Wikipédia |
+| Interactions | Études de prédation et de parasitisme, synthèses | Wikipédia |
+| Conservation | Listes rouges datées et territorialisées, BDC Statuts, textes officiels, rapportage | Wikipédia (pour situer seulement) |
+| Observation respectueuse | Protocoles nationaux (Vigie-Nature, POP, STOC…), référentiel de sensibilité, recommandations des sociétés savantes (référence) | — |
+
+Les jeux de traits (AVONET, AmphiBIO, EltonTraits, PanTHERIA) sont évalués dans `sources.md` : tant que leur licence de données n'est pas établie pour l'usage, ils servent de pistes vers les publications d'origine qu'ils citent.
+
 ## Procédure (§9.6)
 
 1. Identité résolue, admission vérifiée, fiche minimale écrite.
 2. Pour chaque famille : déterminer les champs pertinents pour le groupe (une famille sans objet porte `non_applicable` et une justification) ; chercher avec le nom retenu, les synonymes et les termes spécialisés, en français et dans d'autres langues si utile.
-3. Synthèses compétentes d'abord, puis publications originales et ressources spécialisées pour les lacunes ; données locales et occurrences quand la question le justifie. **Ensuite seulement**, pour chaque champ resté vide, les sources de complément (Wikipédia et autres, voir `sources.md`) : affirmations marquées `niveau: "complement"`, origine = ouvrage cité par la page.
+3. Pour chaque famille, les sources adaptées (tableau ci-dessous) : synthèses compétentes, jeux structurés, publications originales et ressources spécialisées, puis sources secondaires (Wikipédia et sites naturalistes, `sources.md`). Toutes les valeurs utiles sont gardées et comparées ; aucune source n'est écartée d'office.
 4. Une affirmation distincte par valeur : source, origine, unité, plage, contexte (territoire, période, population, stade, sauvage ou captivité). Les variations géographiques et biologiques sont conservées.
-5. État de chaque champ par `decider.py` ; restrictions de diffusion appliquées ; publication au fil de l'eau.
+5. État de chaque champ par `decider.py` ; restrictions de diffusion appliquées.
+5 bis. **Dépendance aux sources secondaires.** Chaque champ documenté seulement par des sources secondaires déclenche une recherche ciblée d'une source primaire ou d'une synthèse pour ce champ (publication citée par la page, atlas, jeu structuré, archive ouverte), sans quota : chaque tentative est notée dans `recherches_complementaires` (requête, source, résultat, accès bloqué). Si l'ouvrage cité est accessible par une voie autorisée, le lire et renseigner `ouvrage_consulte`, `verification_originale` et `passage`.
 6. Rendre : synthèse lisible, données structurées, références par champ, bilan de couverture ; pour chaque lacune, les recherches faites, leur résultat et la prochaine piste.
 7. Passe terminée quand chaque famille pertinente a été examinée et les pistes prioritaires accessibles traitées. Si une limite réelle (temps, accès) interrompt le travail : thèmes restants dans `couverture.point_de_reprise` : ce sont les pistes pour une prochaine extraction, que l'utilisateur lancera en fournissant sa fiche (le skill ne garde rien).
 

@@ -1,19 +1,23 @@
 {
-  "description": "Une source de référence renseigne le champ : le complément divergent est écarté, pas de contradiction",
+  "description": "Référence et source secondaire divergent dans le même contexte : la plus compétente est retenue, la divergence est conservée (pas d'éviction silencieuse)",
   "dossier": {
     "champs": {
       "longevite": {
         "affirmations": [
           {
             "valeur": "jusqu'à 12 ans",
-            "territoire": "sauvage",
-            "origine": "Étude de terrain A"
+            "contexte": "sauvage",
+            "origine": "Étude de terrain A",
+            "nature_source": "primaire",
+            "methode": "capture-recapture"
           },
           {
-            "valeur": "6 à 10 ans",
-            "territoire": "sauvage",
-            "niveau": "complement",
             "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "6 à 10 ans",
+            "contexte": "sauvage",
             "origine": "Wikipédia FR",
             "reference_citee": false
           }
@@ -28,6 +32,11 @@
         "valeurs": [
           {
             "valeur": "jusqu'à 12 ans"
+          }
+        ],
+        "divergences": [
+          {
+            "valeur_ecartee": "6 à 10 ans"
           }
         ]
       }

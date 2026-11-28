@@ -1,5 +1,5 @@
 {
-  "description": "Licence non commerciale dans un projet commercial",
+  "description": "Texte sous licence non commerciale, adapté, dans un projet commercial : non repris",
   "dossier": {
     "profil": {
       "usage_commercial": true
@@ -11,7 +11,10 @@
             "valeur": "texte",
             "source": "site",
             "origine": "site",
-            "licence": "CC BY-NC 4.0"
+            "reutilisation": {
+              "licence": "CC BY-NC 4.0",
+              "type_contenu": "texte_adapte"
+            }
           }
         ]
       }

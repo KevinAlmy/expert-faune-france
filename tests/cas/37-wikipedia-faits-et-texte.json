@@ -1,0 +1,59 @@
+{
+  "description": "Wikipédia : un fait est libre (droits sui generis renoncés) ; un texte adapté porte attribution, mention de modification et partage à l'identique pour ce seul texte",
+  "dossier": {
+    "profil": {
+      "usage_commercial": true
+    },
+    "champs": {
+      "fait": {
+        "affirmations": [
+          {
+            "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "700 à 4500 œufs",
+            "origine": "Arnold & Ovenden 2010"
+          }
+        ]
+      },
+      "description": {
+        "affirmations": [
+          {
+            "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "texte adapté",
+            "origine": "Wikipédia FR",
+            "reference_citee": false,
+            "reutilisation": {
+              "type_contenu": "texte_adapte"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "fait": {
+        "etat": "documente",
+        "obligations": []
+      },
+      "description": {
+        "etat": "incertain",
+        "obligations": [
+          {
+            "ressource": "wikipedia",
+            "obligations": {
+              "attribution": true,
+              "mention_modification": true,
+              "partage_identique": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 Première version (V1 du cadrage v0.7).
 
+- **Révision après relecture externe (28/11/2026)** : registre des ressources (`config/ressources.json`) et décision de réutilisation par ressource et par usage, avec prélèvements cumulés par jeu d'origine et profil commercial (remplace « usage ponctuel ») ; preuves détaillées (document consulté, ouvrage cité, consultation effective, passage, nature, limites) ; divergences conservées et remplacements historisés au lieu de l'éviction des compléments ; corroboration possible par deux sources secondaires indépendantes ; contrôles vérifiables (`execution.controles`, `valider.py`) ; obligations d'export (`obligations.py`, `reutilisation_fiche`) ; migration des fiches 0.1 (`migrer.py`) ; correction de l'affirmation sur Wikipédia et la CC BY-SA ; cas de test 22, 23, 28 à 38 et tests de cohérence.
+
 - **Le skill extrait, il ne stocke pas** : il remet la fiche (`fiche.json` et `fiche.html`) dans un dossier de sortie, sans base, index ni compteur, et efface ses fichiers temporaires. Critères libres de l'utilisateur ; fiche existante fournie pour vérification ou enrichissement ; identifiant déduit de l'espèce (`EFF-TAXREF-<CD_REF>`). Cadrage v0.7.
 - Photos proposées (jusqu'à 3 par orientation) avec une recommandation par orientation ; validation par l'utilisateur, jamais par le skill.
 

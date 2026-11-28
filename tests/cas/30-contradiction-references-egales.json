@@ -1,0 +1,39 @@
+{
+  "description": "Deux références de même compétence divergent dans le même contexte : contradiction conservée, limitée à ce champ",
+  "dossier": {
+    "champs": {
+      "duree_incubation": {
+        "affirmations": [
+          {
+            "valeur": "12 jours",
+            "origine": "Atlas A",
+            "nature_source": "synthese"
+          },
+          {
+            "valeur": "16 jours",
+            "origine": "Atlas B",
+            "nature_source": "synthese"
+          }
+        ]
+      },
+      "couleur": {
+        "affirmations": [
+          {
+            "valeur": "brun",
+            "origine": "Atlas A"
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "duree_incubation": {
+        "etat": "contradictoire"
+      },
+      "couleur": {
+        "etat": "documente"
+      }
+    }
+  }
+}

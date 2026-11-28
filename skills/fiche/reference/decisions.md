@@ -59,18 +59,23 @@ Source des significations : `statuts_note.csv` et `TAXREFv18.pdf`, dans l'archiv
 
 | Situation | Décision |
 |---|---|
-| Valeurs différentes dans des contextes différents (territoire, période, population, sauvage/captivité) | Toutes conservées avec leur contexte ; pas de moyenne ; pas une contradiction |
-| Même contexte, valeurs différentes, une source clairement plus compétente | Valeur de la source la plus compétente, motif enregistré |
-| Même contexte, conflit persistant | `contradictoire`, synthèse indéterminée, toutes les valeurs et références conservées ; autres champs exploitables |
-| Deux portails ou sites reprenant la même étude | Une seule origine |
-| `corrobore` | Au moins deux origines indépendantes **dans chaque contexte** ; sinon `documente` |
+| Valeurs différentes dans des contextes différents (taxon, territoire, période, population, stade, sauvage/captivité, unité) | Toutes conservées avec leur contexte ; pas de moyenne ; pas une contradiction |
+| Même contexte, valeurs différentes, une source nettement plus compétente (nature primaire > synthèse > secondaire, méthode, source désignée plus compétente) | Valeur de la plus compétente retenue ; les autres conservées dans `divergences`, avec leurs sources et le motif |
+| Même contexte, compétences comparables | `contradictoire`, synthèse indéterminée, toutes les valeurs et sources conservées ; les autres champs restent exploitables |
+| Source secondaire et source de référence | Comparées comme les autres : aucune éviction d'office |
+| Deux sources qui reprennent le même ouvrage | Une seule origine |
+| `corrobore` | Au moins deux origines indépendantes **dans chaque contexte** ; deux sources secondaires qui citent deux ouvrages différents peuvent corroborer (nature secondaire conservée) ; une source secondaire sans ouvrage cité ne compte pas |
+| Source secondaire sans ouvrage cité, seule | `incertain` |
+| Ouvrage cité non consulté | Documenté comme preuve secondaire, limite « ouvrage cité non consulté » |
+| Ouvrage cité consulté qui ne soutient pas la valeur | Valeur écartée, alerte, autre source recherchée |
 | Information générale sur le groupe | Identifiée comme telle ; ne remplit pas le champ propre à l'espèce |
-| Licence incompatible (par exemple NC dans un usage commercial) ou droits incertains | Contenu non repris ; référence et lien conservés ; motif |
-| Correction d'un champ existant | Appliquée si la nouvelle preuve est plus compétente ; sinon `contradictoire` |
+| Réutilisation refusée ou indéterminée (licence, droits réservés au-delà du seuil, profil commercial) | Contenu non repris ; référence et motif conservés ; autre source recherchée |
+| Nouvelle valeur pour un champ d'une fiche fournie | Remplacement seulement si la nouvelle preuve est plus compétente (ou l'ancienne retirée) ; `historique_valeurs` : ancienne, nouvelle, preuves, motif ; sinon `contradictoire` limité à ce champ |
 | Source indisponible | Dernière version connue conservée ; « consultation indisponible » daté ; rien n'est effacé |
-| Champ renseigné par une source de référence et par un complément | La référence seule ; le complément est écarté (motif enregistré), même s'il diverge |
-| Champ renseigné seulement par des compléments citant leur ouvrage | `documente`, marqué `niveau: complement` ; jamais `corrobore` ; remplacé dès qu'une référence le renseigne |
-| Complément sans référence citée, ou compléments divergents dans un même contexte | `incertain`, marqué `niveau: complement` |
+
+## Réutilisation
+
+Version exécutable : `decider.decider_reutilisation`, registre `config/ressources.json`, voir `sources.md`. Chaque décision (`autorise`, `autorise_sous_conditions`, `refuse`, `indetermine`) est motivée ; les obligations (attribution, mention de modification, partage à l'identique, usage non commercial) sont recopiées dans `reutilisation_fiche` par `obligations.py`, et `valider.py` refuse une fiche dont un contenu repris n'a pas son attribution dans l'export.
 
 ## Photos
 

@@ -1,19 +1,23 @@
 {
-  "description": "Aucune référence : un complément qui cite son ouvrage renseigne le champ, sans jamais le corroborer",
+  "description": "Deux sources secondaires qui citent deux ouvrages différents : corroboration, nature secondaire conservée",
   "dossier": {
     "champs": {
       "taille_ponte": {
         "affirmations": [
           {
-            "valeur": "700 à 4500 œufs",
-            "niveau": "complement",
             "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "700 à 4500 œufs",
             "origine": "Arnold & Ovenden 2010"
           },
           {
-            "valeur": "700 à 4500 œufs",
-            "niveau": "complement",
             "source": "Wikipédia EN",
+            "url": "https://en.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "700 à 4500 œufs",
             "origine": "Laugen et al. 2003"
           }
         ]
@@ -23,8 +27,10 @@
   "attendu": {
     "champs": {
       "taille_ponte": {
-        "etat": "documente",
-        "niveau": "complement"
+        "etat": "corrobore",
+        "niveau": "complement",
+        "nature_preuve": "secondaire",
+        "origines_independantes": 2
       }
     }
   }

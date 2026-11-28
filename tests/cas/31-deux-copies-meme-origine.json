@@ -1,0 +1,38 @@
+{
+  "description": "Deux sources secondaires qui reprennent le même ouvrage : une seule origine, pas de corroboration",
+  "dossier": {
+    "champs": {
+      "taille_ponte": {
+        "affirmations": [
+          {
+            "source": "Wikipédia FR",
+            "url": "https://fr.wikipedia.org/wiki/X",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "700 à 4500 œufs",
+            "origine": "Arnold & Ovenden 2010"
+          },
+          {
+            "source": "Site naturaliste",
+            "url": "https://exemple.org/grenouille",
+            "niveau": "complement",
+            "nature_source": "secondaire",
+            "valeur": "700 à 4500 œufs",
+            "origine": "Arnold & Ovenden 2010",
+            "reutilisation": {
+              "licence": "CC BY 4.0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "taille_ponte": {
+        "etat": "documente",
+        "origines_independantes": 1
+      }
+    }
+  }
+}

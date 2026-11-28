@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Valide une fiche ou une candidature contre les schémas du skill.
+"""Valide une fiche ou une candidature : schémas, puis cohérence des contrôles et des obligations.
 
 Usage : python3 valider.py sortie.json [autre.json ...]
 Le type est déduit du champ « etat » (candidate → candidature, sinon fiche).
 Nécessite le paquet jsonschema ; sans lui, seuls les champs obligatoires sont contrôlés.
+
+Cohérence vérifiée en plus du schéma :
+- tout contrôle déclaré exécuté porte sa trace (script, version, document et empreinte, résultat) ;
+- un contrôle non exécuté porte son motif ;
+- chaque document secondaire dont la fiche reprend des informations a un contrôle de
+  similarité, exécuté ou déclaré non exécuté avec motif ;
+- chaque contenu repris qui exige une attribution figure dans `reutilisation_fiche`,
+  avec un texte d'attribution ; chaque photo porte son crédit ;
+- un profil commercial ne contient aucun contenu non commercial.
 """
 
 from __future__ import annotations
@@ -45,11 +54,58 @@ def erreurs(document: dict) -> list[str]:
     ]
 
 
+def _affirmations(document: dict):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from reformulation import affirmations
+    return affirmations(document)
+
+
+def coherence(document: dict) -> list[str]:
+    erreurs_ = []
+    execution = document.get("execution", {})
+    controles = execution.get("controles", [])
+    for i, c in enumerate(controles):
+        if c.get("statut") == "execute":
+            manquants = [k for k in ("script", "version_script", "resultat") if not c.get(k)]
+            if c.get("controle") == "similarite_textuelle" and not (c.get("document") or {}).get("empreinte"):
+                manquants.append("document.empreinte")
+            if manquants:
+                erreurs_.append(f"execution/controles[{i}] : contrôle annoncé comme exécuté sans trace ({', '.join(manquants)})")
+        elif c.get("statut") == "non_execute" and not c.get("motif"):
+            erreurs_.append(f"execution/controles[{i}] : contrôle non exécuté sans motif")
+    couverts = {(c.get("document") or {}).get("url") for c in controles if c.get("controle") == "similarite_textuelle"}
+    secondaires = set()
+    for _, a in _affirmations(document):
+        nature = a.get("nature_source") or ("secondaire" if a.get("niveau") == "complement" else None)
+        if nature == "secondaire" and a.get("url") and (a.get("reutilisation") or {}).get("contenu_repris", True):
+            secondaires.add(a["url"])
+    for url in sorted(secondaires - couverts):
+        erreurs_.append(f"aucun contrôle de similarité (exécuté ou motivé) pour le document consulté {url}")
+    rf = document.get("reutilisation_fiche")
+    attribues = {x.get("contenu") for x in (rf or {}).get("attributions", []) if x.get("texte")}
+    for chemin, a in _affirmations(document):
+        reut = a.get("reutilisation") or {}
+        if reut.get("contenu_repris") is False:
+            continue
+        if (reut.get("obligations") or {}).get("attribution") and chemin not in attribues:
+            erreurs_.append(f"{chemin} : attribution exigée absente de reutilisation_fiche (export)")
+    for i, photo in enumerate(document.get("photos", [])):
+        if photo.get("statut") == "refusee":
+            continue
+        if photo.get("licence") not in ("cc0", "pd") and not photo.get("credit"):
+            erreurs_.append(f"photos[{i}] : crédit absent")
+        if rf is not None and f"/photos[{i}]" not in attribues:
+            erreurs_.append(f"photos[{i}] : crédit absent de reutilisation_fiche (export)")
+    if rf and rf.get("profil", {}).get("usage_commercial") and rf.get("non_commercial"):
+        erreurs_.append(f"profil commercial : contenus non commerciaux présents {rf['non_commercial']}")
+    return erreurs_
+
+
 def main(chemins: list[str]) -> int:
     code = 0
     for chemin in chemins:
         document = json.loads(Path(chemin).read_text(encoding="utf-8"))
-        liste = erreurs(document)
+        liste = erreurs(document) + coherence(document)
         if liste:
             code = 1
             print(f"✘ {chemin} ({schema_pour(document)})")

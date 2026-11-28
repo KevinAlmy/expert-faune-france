@@ -22,9 +22,10 @@ Règles absolues :
 3. **Ne présente jamais une source comme consultée si tu ne l'as pas ouverte** pendant cette exécution. Une source indisponible est déclarée indisponible.
 4. **Existence ≠ présence.** Un catalogue mondial établit l'identité, jamais la présence sauvage en métropole.
 5. **Protection de la faune** : aucune indication exploitable vers des nids, gîtes, terriers ou rassemblements sensibles ; grain de localisation le plus protecteur ; aucune reconstitution par croisement.
-6. **Reformulation intégrale, obligatoire, sans exception.** Tu reprends des faits, jamais un texte. Chaque valeur est réécrite avec tes propres mots et une autre construction de phrase : ni copie, ni copie légèrement modifiée, ni traduction mot à mot. Seuls restent tels quels les noms, les nombres, les unités et les intitulés officiels courts (catégorie de liste rouge, article d'un texte). Après chaque page lue, enregistre son texte **complet et brut** dans un fichier temporaire (pour Wikipédia, le texte de `action=raw` ; jamais un résumé produit par un outil de lecture, qui masquerait les reprises) et lance `python3 "${CLAUDE_SKILL_DIR}/scripts/reformulation.py" <sortie>/fiche.json --source <fichier> --url <url>` : tant qu'il signale une reprise, réécris la valeur.
-7. **Chaque information garde sa source.** L'ouvrage d'origine va dans `origine`, la page lue dans `source` et `url`, avec la licence et la date. La page HTML en tire une section « Sources » numérotée en fin de fiche.
+6. **Reformulation intégrale, obligatoire.** Tu reprends des faits, jamais un texte : chaque valeur est réécrite avec tes propres mots et une autre construction ; ni copie, ni copie retouchée, ni traduction mot à mot. Seuls restent tels quels les noms, nombres, unités et intitulés officiels courts. Après chaque document lu, enregistre son texte **complet et brut** dans un fichier temporaire (pour Wikipédia, `action=raw` ; jamais un résumé d'outil de lecture) et lance `python3 "${CLAUDE_SKILL_DIR}/scripts/reformulation.py" <sortie>/fiche.json --source <fichier> --url <url> --enregistrer`. C'est un **détecteur de similarité, pas une garantie juridique** : réécris toute valeur signalée ; une valeur marquée « texte adapté probable » garde les obligations de la licence du texte. Si le contrôle ne peut pas être exécuté, déclare-le dans `execution.controles` (`statut: "non_execute"`, motif). N'annonce jamais un contrôle que tu n'as pas exécuté.
+7. **Des preuves honnêtes.** Pour chaque valeur : le document consulté (`source`, `url`, `nature_source` : primaire, synthese ou secondaire), l'ouvrage d'origine (`origine` ; `reference_citee: false` si le document n'en cite aucun), si cet ouvrage a été lu (`ouvrage_consulte`, `verification_originale`), le passage qui soutient la valeur (`passage` : localisation, empreinte du texte) et les `limites`. Une référence citée par Wikipédia n'est jamais « vérifiée dans l'original » sans l'avoir lue. Quand l'original peut lever une incertitude, cherche à y accéder par une voie autorisée ; en cas d'échec, garde l'information secondaire avec sa limite et continue. La page HTML en tire une section « Sources » numérotée.
 8. **Rien n'est conservé par le skill.** Les fichiers temporaires (textes de pages, photos téléchargées pour le contrôle visuel) sont effacés à la fin. Seul le dossier de sortie reste, remis à l'utilisateur.
+9. **Réutilisation décidée, pas supposée.** Chaque contenu passe par le registre `config/ressources.json` (licence ou fondement, portée, attribution, modification, partage à l'identique, usage commercial, droits sur la base, accès automatisé) : `python3 "${CLAUDE_SKILL_DIR}/scripts/obligations.py" <sortie>/fiche.json [--profil …] [--cumul …] --ecrire` écrit la décision de chaque contenu et les obligations que tout export doit porter (`reutilisation_fiche`). Contenu refusé ou aux droits indéterminés : garde la référence et le motif, et cherche une autre source. Accès Wikimedia : User-Agent `ExpertFauneFranceBot/0.1 (https://github.com/KevinAlmy/expert-faune-france)`, requêtes une par une, aucun contournement de protection.
 
 ## Entrée
 
@@ -32,7 +33,8 @@ Règles absolues :
 
 - **un nom** scientifique ou vernaculaire (obligatoire) ;
 - **des critères libres**, facultatifs, que tu appliques en plus de la méthode, par exemple : « insiste sur la reproduction », « territoire : Bretagne », « usage commercial », « 5 photos par orientation », « niveau grand public ». Les critères orientent la profondeur, l'ordre des recherches et la présentation ; ils n'assouplissent jamais les règles absolues. Note-les dans `execution.criteres` ;
-- **le chemin d'une fiche existante**, facultatif, fournie par l'utilisateur (par exemple exportée de son application) : tu la vérifies ou tu l'enrichis, et tu rends une nouvelle version dans le dossier de sortie. Tu ne la modifies pas sur place.
+- **le chemin d'une fiche existante**, facultatif, fournie par l'utilisateur (par exemple exportée de son application) : tu la vérifies ou tu l'enrichis, et tu rends une nouvelle version dans le dossier de sortie, sans la modifier sur place. Une fiche au format 0.1 est d'abord migrée (`scripts/migrer.py`). Réutilise le travail encore valable ; pour toute nouvelle valeur d'un champ existant, passe l'ancienne à `decider.py` comme `valeur_precedente` : remplacement seulement s'il est justifié, avec `historique_valeurs` ;
+- **un profil** (`profil-projet.json`, ou critère « usage commercial ») et **un cumul de prélèvements**, facultatifs : fichier produit par `obligations.py cumul <dossier de fiches>` dans l'outil de l'utilisateur.
 
 ## Étape 0 — Préparer
 
@@ -41,7 +43,7 @@ Règles absolues :
    - adresse et empreinte SHA-256 : `${CLAUDE_SKILL_DIR}/config/taxref-v18.json` (champ `export`) ;
    - décompresse au moins `TAXREFv18.txt` et `habitats_note.csv` dans `~/.expert-faune-france/taxref/v18/`.
    Si le téléchargement est impossible, continue par la voie hors TAXREF et déclare TAXREF indisponible dans le rapport.
-3. **Profil de projet.** Si `./profil-projet.json` existe, applique-le à la sortie seulement (usage commercial, grain de localisation). Un critère « usage commercial » donné en entrée a le même effet.
+3. **Profil de projet.** Si `./profil-projet.json` existe, applique-le (usage commercial, seuils de prélèvement, grain de localisation). Un critère « usage commercial » donné en entrée a le même effet que `config/profil-commercial.exemple.json`.
 
 ## Étape 1 — Résoudre l'identité
 
@@ -67,7 +69,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/decider.py" dossier.json
 
 Le script est la version exécutable de [decisions.md](reference/decisions.md) ; ses résultats sont testés. Il rend `creer_fiche`, `candidature`, `enrichir`, `exclusion`, `abstention`, `scission` ou `fusion`, avec le motif.
 
-- `candidature` : écris `candidature.json` dans le dossier de sortie, au format `schemas/candidature.schema.json` (motif, preuve manquante, sources consultées, et dans `reexamen.declencheurs` les événements qui justifieraient une nouvelle extraction) ; arrête l'enrichissement.
+- `candidature` : écris `candidature.json` dans le dossier de sortie, au format `schemas/candidature.schema.json` (motif, preuve manquante, sources consultées, et dans `reexamen.declencheurs` les événements qui justifieraient une nouvelle extraction : nouvel export, **nouvelle publication**, nouvelle occurrence vérifiée, autre preuve pertinente) ; arrête l'enrichissement. Une espèce absente de TAXREF est admise dès que son identité et sa présence sauvage sont suffisamment étayées (voie hors TAXREF).
 - `exclusion` : n'écris pas de fiche ; explique le motif (par exemple code M : domestique).
 - `creer_fiche` ou `enrichir` : passe à l'étape 3.
 
@@ -85,7 +87,7 @@ Suis [reference/enrichissement.md](reference/enrichissement.md) : parcours **tou
 - l'état du champ par `decider.py` (contexte distinct ≠ contradiction ; deux copies = une origine ; licence et portée de groupe filtrées) ;
 - l'état de recherche de la famille : `recherche_effectuee`, `recherche_partielle`, `recherche_sans_resultat`, `acces_indisponible` ou `non_applicable` (avec justification).
 
-**Compléter les champs restés vides.** Quand les sources de référence sont épuisées ou inaccessibles, cherche chaque champ vide dans les sources de complément (Wikipédia en français puis en anglais, autres sites listés dans [reference/sources.md](reference/sources.md)) : lis le texte source de la page (`action=raw`) pour voir l'ouvrage cité derrière chaque valeur. Marque l'affirmation `niveau: "complement"`, mets l'ouvrage cité en `origine` et `reference_citee: false` s'il n'y en a pas. Applique la règle 6 (reformulation contrôlée par `reformulation.py`). Respecte la politique de volume de chaque site (`sources.md`) : un site « usage ponctuel » ne sert que pour quelques champs, jamais de façon systématique. Un complément ne remplace jamais une source de référence.
+**Sources secondaires et dépendance.** Consulte aussi les sources secondaires (Wikipédia en français puis en anglais, sites listés dans [reference/sources.md](reference/sources.md)) pour tous les champs utiles : elles ne sont jamais écartées d'office, mais comparées par contexte et par compétence. Chaque champ documenté **seulement** par des sources secondaires déclenche une recherche ciblée d'une source primaire ou d'une synthèse (ouvrage cité, atlas, jeu structuré aux droits établis, archive ouverte) : note chaque tentative dans `recherches_complementaires`, y compris les accès bloqués. Respecte la décision de réutilisation de chaque ressource (règle 9).
 
 Écris la fiche au fur et à mesure. Ce qui n'a pas pu être cherché (temps, accès) va dans `couverture.point_de_reprise` : ce sont les **pistes pour une prochaine extraction**, que l'utilisateur pourra relancer en fournissant sa fiche.
 
@@ -101,7 +103,8 @@ La photo finale est choisie et validée par l'utilisateur dans son propre outil 
 
 ## Étape 5 — Vérifier et remettre
 
-1. Valide : `python3 "${CLAUDE_SKILL_DIR}/scripts/valider.py" <sortie>/fiche.json`. Corrige jusqu'à `✔`.
+1. Obligations : `python3 "${CLAUDE_SKILL_DIR}/scripts/obligations.py" <sortie>/fiche.json [--profil profil-projet.json] [--cumul cumul.json] --ecrire`.
+1 bis. Valide : `python3 "${CLAUDE_SKILL_DIR}/scripts/valider.py" <sortie>/fiche.json` (schéma, contrôles réellement exécutés, attributions présentes dans l'export). Corrige jusqu'à `✔`.
 2. Produis la page lisible : `python3 "${CLAUDE_SKILL_DIR}/scripts/rendre.py" <sortie>/fiche.json` (écrit `fiche.html` à côté).
 3. Efface les fichiers temporaires (règle 8).
 4. Réponds à l'utilisateur, en français :

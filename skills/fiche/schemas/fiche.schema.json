@@ -238,6 +238,75 @@
       "items": {
         "$ref": "#/$defs/photo"
       }
+    },
+    "reutilisation_fiche": {
+      "type": "object",
+      "description": "Obligations de réutilisation de l'ensemble de la fiche, à reporter dans tout export.",
+      "properties": {
+        "profil": {
+          "type": "object"
+        },
+        "attributions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "contenu",
+              "texte"
+            ],
+            "properties": {
+              "contenu": {
+                "type": "string"
+              },
+              "texte": {
+                "type": "string"
+              },
+              "licence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lien_licence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modification": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "partage_identique": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_commercial": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references_sans_reprise": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "alertes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licence_contenu_original": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
@@ -278,6 +347,68 @@
                   "reference",
                   "complement"
                 ]
+              },
+              "nature_preuve": {
+                "enum": [
+                  "primaire",
+                  "synthese",
+                  "secondaire"
+                ]
+              },
+              "limites": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "divergences": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "historique_valeurs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "ancienne",
+                    "nouvelle",
+                    "motif"
+                  ],
+                  "properties": {
+                    "ancienne": {},
+                    "nouvelle": {},
+                    "preuves": {
+                      "type": "array"
+                    },
+                    "motif": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "recherches_complementaires": {
+                "type": "array",
+                "description": "Recherches ciblées menées pour un champ documenté seulement par des sources secondaires.",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "references_sans_reprise": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "ecartes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
               }
             }
           }

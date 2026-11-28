@@ -1,0 +1,30 @@
+{
+  "description": "Ressource sous droits réservés, cumul sous le seuil du profil : prélèvement accepté avec attribution et suivi du cumul",
+  "dossier": {
+    "profil": {
+      "seuil_fiches_ressource_reservee": 5
+    },
+    "cumul": {
+      "sites_droits_reserves:AmphibiaWeb, fiche espèce": 2
+    },
+    "champs": {
+      "longevite": {
+        "affirmations": [
+          {
+            "source": "AmphibiaWeb",
+            "origine": "AmphibiaWeb, fiche espèce",
+            "url": "https://amphibiaweb.org/species/1",
+            "valeur": "10 ans"
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "longevite": {
+        "etat": "documente"
+      }
+    }
+  }
+}

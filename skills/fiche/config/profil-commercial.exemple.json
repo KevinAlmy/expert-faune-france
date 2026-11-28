@@ -1,0 +1,11 @@
+{
+  "_commentaire": "Profil d'un projet à usage commercial (par exemple une application payante). Copiez-le en profil-projet.json. Les seuils sont des choix prudents, pas des seuils juridiques.",
+  "nom_projet": "projet-commercial",
+  "version": "1",
+  "usage_commercial": true,
+  "seuil_fiches_ressource_reservee": 0,
+  "seuil_part_substantielle": null,
+  "regles_diffusion": {
+    "grain_localisation_maximal": "maille_10km"
+  }
+}

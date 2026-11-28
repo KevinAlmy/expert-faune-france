@@ -1,0 +1,47 @@
+{
+  "description": "Ressource sous droits réservés : prélèvement accepté sous le seuil du profil, refusé au-delà ; le même jeu diffusé par un autre site compte dans le même cumul",
+  "dossier": {
+    "profil": {
+      "seuil_fiches_ressource_reservee": 5
+    },
+    "cumul": {
+      "sites_droits_reserves:AmphibiaWeb, fiche espèce": 5
+    },
+    "champs": {
+      "longevite": {
+        "affirmations": [
+          {
+            "source": "AmphibiaWeb",
+            "origine": "AmphibiaWeb, fiche espèce",
+            "url": "https://amphibiaweb.org/species/1",
+            "valeur": "10 ans"
+          }
+        ]
+      },
+      "ponte": {
+        "affirmations": [
+          {
+            "source": "Miroir",
+            "url": "https://miroir.example/fiche",
+            "origine": "AmphibiaWeb, fiche espèce",
+            "valeur": "300 œufs",
+            "reutilisation": {
+              "ressource": "sites_droits_reserves",
+              "jeu_origine": "sites_droits_reserves:AmphibiaWeb, fiche espèce"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "attendu": {
+    "champs": {
+      "longevite": {
+        "etat": "non_renseigne"
+      },
+      "ponte": {
+        "etat": "non_renseigne"
+      }
+    }
+  }
+}
