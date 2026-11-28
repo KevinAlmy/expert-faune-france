@@ -247,7 +247,7 @@ def ressource_pour(a: dict, registre: dict | None = None) -> dict | None:
         return par_id[reut["ressource"]]
     url = (a.get("url") or "").lower()
     elements = [r for r in registre["ressources"] if r.get("niveau_droits") == "element" and r["id"] != "literature"]
-    publication = any(m in _texte_affirmation(a) for m in MOTS_PUBLICATION)
+    publication = nature_source(a) != "secondaire" and any(m in _texte_affirmation(a) for m in MOTS_PUBLICATION)
     if (nature_source(a) == "primaire" or publication) and reut.get("type_contenu", "fait") == "fait" \
             and not any(any("." in d and d.lower() in url for d in r.get("diffuse_par", [])) for r in elements):
         # Une étude originale est une publication, même hébergée par le site d'une société savante.

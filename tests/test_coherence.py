@@ -99,3 +99,13 @@ def test_cumul_des_prelevements_par_jeu(tmp_path):
         (tmp_path / f"f{i}.json").write_text(json.dumps(doc), encoding="utf-8")
     cumul = cumuler(tmp_path)
     assert cumul["wikipedia:fr"]["fiches"] == 3
+
+
+def test_page_wikipedia_jamais_prise_pour_une_publication():
+    from decider import ressource_pour
+    a = {"source": "Wikipédia en français, article « Grenouille rousse »", "url": "https://fr.wikipedia.org/wiki/Grenouille_rousse",
+         "origine": "Duguet & Melki 2003", "niveau": "complement"}
+    assert ressource_pour(a)["id"] == "wikipedia"
+    b = {"source": "Bulletin de la Société herpétologique de France n° 188, article", "url": "https://lashf.org/ressources/x",
+         "origine": "Gippner et al. 2026"}
+    assert ressource_pour(b)["id"] == "literature"
