@@ -30,9 +30,7 @@ csv.field_size_limit(10**9)
 
 def normaliser(texte: str) -> str:
     """Minuscules, sans accents, sans ponctuation superflue."""
-    sans_accents = "".join(
-        c for c in unicodedata.normalize("NFD", texte) if unicodedata.category(c) != "Mn"
-    )
+    sans_accents = "".join(c for c in unicodedata.normalize("NFD", texte) if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s-]", " ", sans_accents.lower())).strip()
 
 
@@ -49,8 +47,7 @@ def charger_config(version: str) -> dict:
     chemin = CONFIG_DIR / f"taxref-v{version}.json"
     if not chemin.exists():
         raise SystemExit(
-            f"Table de correspondance absente : {chemin.name}. "
-            "Toute espèce de cette version resterait candidate (« code non documenté »)."
+            f"Table de correspondance absente : {chemin.name}. Toute espèce de cette version resterait candidate (« code non documenté »)."
         )
     return json.loads(chemin.read_text(encoding="utf-8"))
 
@@ -64,10 +61,7 @@ def libelles_habitats(dossier: Path) -> dict[str, str]:
         texte = brut.decode("utf-8")
     except UnicodeDecodeError:
         texte = brut.decode("cp1252")
-    return {
-        ligne["HABITAT"]: ligne["LB_HABITAT"]
-        for ligne in csv.DictReader(texte.splitlines(), delimiter=";")
-    }
+    return {ligne["HABITAT"]: ligne["LB_HABITAT"] for ligne in csv.DictReader(texte.splitlines(), delimiter=";")}
 
 
 def lignes(fichier: Path):
@@ -127,9 +121,7 @@ def chercher(dossier: Path, requete: str) -> dict:
                 "auteur": accepte["LB_AUTEUR"],
                 "nom_complet": accepte["NOM_COMPLET"],
                 "rang": accepte["RANG"],
-                "classification": {
-                    k.lower(): accepte[k] for k in ("PHYLUM", "CLASSE", "ORDRE", "FAMILLE")
-                },
+                "classification": {k.lower(): accepte[k] for k in ("PHYLUM", "CLASSE", "ORDRE", "FAMILLE")},
                 "groupes_inpn": [accepte[k] for k in ("GROUP1_INPN", "GROUP2_INPN", "GROUP3_INPN") if accepte[k]],
                 "noms_vernaculaires": accepte["NOM_VERN"],
                 "habitat": {"code": accepte["HABITAT"], "libelle": habitats.get(accepte["HABITAT"], "")},
@@ -139,10 +131,9 @@ def chercher(dossier: Path, requete: str) -> dict:
                     "signification": regle.get("signification", ""),
                 },
                 "decision_taxref": regle,
-                "synonymes": [
-                    {"cd_nom": s["CD_NOM"], "nom": s["LB_NOM"], "auteur": s["LB_AUTEUR"]}
-                    for s in entree.get("synonymes", [])
-                ][:50],
+                "synonymes": [{"cd_nom": s["CD_NOM"], "nom": s["LB_NOM"], "auteur": s["LB_AUTEUR"]} for s in entree.get("synonymes", [])][
+                    :50
+                ],
                 "url": accepte["URL"],
             }
         )

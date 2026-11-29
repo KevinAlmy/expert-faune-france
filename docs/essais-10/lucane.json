@@ -1110,7 +1110,7 @@
               "reference_citee": false
             },
             {
-              "valeur": "Œufs pondus dans la terre au pied d'un arbre mort ou malade (chêne, hêtre, pommier).",
+              "valeur": "Ponte dans le sol, contre la base d'un arbre mort ou dépérissant (chêne, hêtre, pommier)",
               "source": "Wikipédia fr, « Lucanus cervus » (texte source, action=raw)",
               "origine": "aucun ouvrage cité pour cette valeur (Wikipédia fr)",
               "url": "https://fr.wikipedia.org/w/index.php?title=Lucanus_cervus&action=raw",
@@ -1230,7 +1230,7 @@
           "etat": "incertain",
           "affirmations": [
             {
-              "valeur": "La larve s'enterre et se construit une loge où elle se nymphose ; l'adulte formé à l'automne n'émerge qu'au début de l'été suivant.",
+              "valeur": "La nymphose a lieu dans une loge creusée dans le sol ; l'adulte, formé dès l'automne, reste enterré et ne sort qu'à l'été d'après",
               "source": "Wikipédia fr, « Lucanus cervus » (texte source, action=raw)",
               "origine": "aucun ouvrage cité pour cette valeur (Wikipédia fr)",
               "url": "https://fr.wikipedia.org/w/index.php?title=Lucanus_cervus&action=raw",
@@ -1503,7 +1503,7 @@
           "etat": "documente",
           "affirmations": [
             {
-              "valeur": "La femelle peut pincer jusqu'au sang.",
+              "valeur": "La femelle peut infliger une morsure qui fait saigner",
               "source": "Wikipédia fr, « Lucanus cervus » (texte source, action=raw)",
               "origine": "Gillet Demoulin A. 1886. Les maisons des bêtes. Hachette, p. 69",
               "url": "https://fr.wikipedia.org/w/index.php?title=Lucanus_cervus&action=raw",

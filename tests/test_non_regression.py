@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from efr import admission, controles, diffusion, licences, migration, photos, profils, publication, registre, reutilisation, schemas
 from efr.erreurs import ErreurDependance
 from efr.preuves import decider_champ
@@ -18,13 +19,26 @@ RACINE = Path(__file__).resolve().parent.parent
 
 def pub(valeur, origine, **k):
     slug = "".join(c for c in origine.lower() if c.isalnum())[:20]
-    return {"valeur": valeur, "source": origine, "origine": origine, "url": f"https://doi.org/10.9999/{slug}",
-            "nature_source": "primaire", **k}
+    return {
+        "valeur": valeur,
+        "source": origine,
+        "origine": origine,
+        "url": f"https://doi.org/10.9999/{slug}",
+        "nature_source": "primaire",
+        **k,
+    }
 
 
 def wiki(valeur, origine, **k):
-    return {"valeur": valeur, "source": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/X", "origine": origine,
-            "nature_source": "secondaire", "reference_citee": True, **k}
+    return {
+        "valeur": valeur,
+        "source": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/X",
+        "origine": origine,
+        "nature_source": "secondaire",
+        "reference_citee": True,
+        **k,
+    }
 
 
 def test_D1_une_source_contraire_ne_corrobore_pas():
@@ -34,8 +48,10 @@ def test_D1_une_source_contraire_ne_corrobore_pas():
 
 
 def test_D2_deux_formulations_d_une_meme_etude_font_une_origine():
-    r = decider_champ({"affirmations": [wiki("3 ans", "Laugen et al. 2003"),
-                                        wiki("3 ans", "Laugen A. T., Laurila A. (2003). J. Evol. Biol. 16")]}, COMMERCIAL)
+    r = decider_champ(
+        {"affirmations": [wiki("3 ans", "Laugen et al. 2003"), wiki("3 ans", "Laugen A. T., Laurila A. (2003). J. Evol. Biol. 16")]},
+        COMMERCIAL,
+    )
     assert r["etat"] == "documente" and r["origines_independantes"] == 1
 
 
@@ -56,28 +72,45 @@ def test_D3_reference_non_renseignee_ne_prouve_pas_l_independance():
 def test_D4_plus_competente_sans_justification_ignoree():
     r = decider_champ({"affirmations": [wiki("5 cm", "Guide A 2000", plus_competente=True), pub("9 cm", "Étude B 2010")]}, COMMERCIAL)
     assert r["valeurs"][0]["valeur"] == "9 cm"
-    r = decider_champ({"affirmations": [pub("5 cm", "Étude A 2001", plus_competente=True, justification_competence="mesures sur 300 individus en France"),
-                                        pub("9 cm", "Étude B 2010")]}, COMMERCIAL)
+    r = decider_champ(
+        {
+            "affirmations": [
+                pub("5 cm", "Étude A 2001", plus_competente=True, justification_competence="mesures sur 300 individus en France"),
+                pub("9 cm", "Étude B 2010"),
+            ]
+        },
+        COMMERCIAL,
+    )
     assert r["valeurs"][0]["valeur"] == "5 cm"
 
 
 def test_D5_preuve_partielle_seule_la_partie_soutenue():
     r = decider_champ({"affirmations": [pub("40 à 65 œufs, en juin", "Étude A 2001", verification_originale="partielle")]}, COMMERCIAL)
     assert r["etat"] == "incertain"
-    r = decider_champ({"affirmations": [pub("40 à 65 œufs, en juin", "Étude A 2001", verification_originale="partielle",
-                                            valeur_soutenue="40 à 65 œufs")]}, COMMERCIAL)
+    r = decider_champ(
+        {
+            "affirmations": [
+                pub("40 à 65 œufs, en juin", "Étude A 2001", verification_originale="partielle", valeur_soutenue="40 à 65 œufs")
+            ]
+        },
+        COMMERCIAL,
+    )
     assert r["valeurs"][0]["valeur"] == "40 à 65 œufs" and r["valeurs"][0]["partielle"] and r["etat"] == "incertain"
 
 
 def test_D6_source_indisponible_n_ignore_pas_les_nouvelles_preuves():
-    r = decider_champ({"source_indisponible": True, "valeur_precedente": {"valeur": "10 à 12 cm"},
-                       "affirmations": [pub("20 à 25 cm", "Étude B 2022")]}, COMMERCIAL)
+    r = decider_champ(
+        {"source_indisponible": True, "valeur_precedente": {"valeur": "10 à 12 cm"}, "affirmations": [pub("20 à 25 cm", "Étude B 2022")]},
+        COMMERCIAL,
+    )
     valeurs = [v.get("valeur") for v in r["valeurs"]] + [x["valeur"] for v in r["valeurs"] for x in v.get("valeurs_en_conflit", [])]
     assert "20 à 25 cm" in valeurs
 
 
 def test_D7_formulations_textuelles_pas_une_contradiction():
-    r = decider_champ({"affirmations": [pub("Forêts de feuillus et haies", "A 2001"), pub("Haies et bois de feuillus", "B 2002")]}, COMMERCIAL)
+    r = decider_champ(
+        {"affirmations": [pub("Forêts de feuillus et haies", "A 2001"), pub("Haies et bois de feuillus", "B 2002")]}, COMMERCIAL
+    )
     assert r["etat"] == "documente" and r["valeurs"][0]["formulations"]
 
 
@@ -87,8 +120,15 @@ def test_D8_unites_normalisees():
 
 
 def test_contextes_equivalents_normalises():
-    r = decider_champ({"affirmations": [pub("9 cm", "Étude A 2001", territoire="France métropolitaine"),
-                                        pub("90 mm", "Étude B 2002", territoire="france")]}, COMMERCIAL)
+    r = decider_champ(
+        {
+            "affirmations": [
+                pub("9 cm", "Étude A 2001", territoire="France métropolitaine"),
+                pub("90 mm", "Étude B 2002", territoire="france"),
+            ]
+        },
+        COMMERCIAL,
+    )
     assert r["etat"] == "corrobore" and len(r["valeurs"]) == 1
 
 
@@ -99,13 +139,25 @@ def test_D9_source_inconnue_jamais_autorisee(url):
 
 
 def test_D10_mot_cle_ne_fait_pas_une_publication():
-    a = {"valeur": "x", "source": "Revue de jardinage, article", "url": "https://jardin.example/revue/bulletin", "origine": "Revue",
-         "nature_source": "synthese"}
+    a = {
+        "valeur": "x",
+        "source": "Revue de jardinage, article",
+        "url": "https://jardin.example/revue/bulletin",
+        "origine": "Revue",
+        "nature_source": "synthese",
+    }
     assert registre.resoudre(a).ressource is None
 
 
-@pytest.mark.parametrize("url", ["https://wikipedia.org.evil.example/wiki/X", "https://evilwikipedia.org/wiki/X",
-                                 "https://user@fr.wikipedia.org.evil.example/wiki/X", "ftp://fr.wikipedia.org/wiki/X"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://wikipedia.org.evil.example/wiki/X",
+        "https://evilwikipedia.org/wiki/X",
+        "https://user@fr.wikipedia.org.evil.example/wiki/X",
+        "ftp://fr.wikipedia.org/wiki/X",
+    ],
+)
 def test_D11_domaine_usurpe(url):
     assert registre.resoudre({"url": url}).ressource is None
 
@@ -117,8 +169,13 @@ def test_D12_portee_absente_indeterminee():
 
 
 def test_D13_identifiant_explicite_incoherent():
-    a = {"valeur": "x", "source": "AmphibiaWeb", "url": "https://amphibiaweb.org/species/1", "origine": "AW",
-         "reutilisation": {"ressource": "wikidata"}}
+    a = {
+        "valeur": "x",
+        "source": "AmphibiaWeb",
+        "url": "https://amphibiaweb.org/species/1",
+        "origine": "AW",
+        "reutilisation": {"ressource": "wikidata"},
+    }
     d = reutilisation.decider(a, COMMERCIAL)
     assert d["decision"] == "indetermine" and "incohérent" in d["motif"]
 
@@ -130,9 +187,29 @@ def test_D14_aucune_autorisation_sous_un_seuil():
 
 
 def _fiche_nc():
-    return {"id": "EFF-1", "familles": {"f": {"champs": {"c": {"etat": "documente", "valeur_synthese": ["valeur NC"], "affirmations": [
-        {"valeur": "valeur NC", "source": "GBIF", "url": "https://api.gbif.org/v1/occurrence/1", "origine": "J",
-         "reutilisation": {"licence": "CC BY-NC 4.0", "type_contenu": "donnee"}}]}}}}, "execution": {}}
+    return {
+        "id": "EFF-1",
+        "familles": {
+            "f": {
+                "champs": {
+                    "c": {
+                        "etat": "documente",
+                        "valeur_synthese": ["valeur NC"],
+                        "affirmations": [
+                            {
+                                "valeur": "valeur NC",
+                                "source": "GBIF",
+                                "url": "https://api.gbif.org/v1/occurrence/1",
+                                "origine": "J",
+                                "reutilisation": {"licence": "CC BY-NC 4.0", "type_contenu": "donnee"},
+                            }
+                        ],
+                    }
+                }
+            }
+        },
+        "execution": {},
+    }
 
 
 def test_D15_contenu_refuse_absent_de_l_export_public():
@@ -153,7 +230,9 @@ def test_D17_grain_incertain_toujours_masque(grains):
     assert diffusion.decider_localisation({"grains_autorises": grains, "regle_incertaine": True})["grain"] == "masquee"
 
 
-@pytest.mark.parametrize("ordre", [["precise", "commune", "maille_10km"], ["maille_10km", "precise", "commune"], ["commune", "maille_10km", "precise"]])
+@pytest.mark.parametrize(
+    "ordre", [["precise", "commune", "maille_10km"], ["maille_10km", "precise", "commune"], ["commune", "maille_10km", "precise"]]
+)
 def test_grain_le_plus_protecteur_quel_que_soit_l_ordre(ordre):
     assert diffusion.decider_localisation({"grains_autorises": ordre})["grain"] == "maille_10km"
 
@@ -172,12 +251,19 @@ def test_D18_jsonschema_absent_est_une_erreur(monkeypatch):
 
 
 def test_D19_admission_alternative_malgre_taxref():
-    r = admission.decider_admission({"identite": {"preuves": [{"type": "taxref"}]},
-                                     "presence": {"taxref": {"decision": "sans_statut", "code": "", "version": "18"},
-                                                  "preuves": [{"type": "atlas", "origine": "Atlas régional 2024"}]}})
+    r = admission.decider_admission(
+        {
+            "identite": {"preuves": [{"type": "taxref"}]},
+            "presence": {
+                "taxref": {"decision": "sans_statut", "code": "", "version": "18"},
+                "preuves": [{"type": "atlas", "origine": "Atlas régional 2024"}],
+            },
+        }
+    )
     assert r["decision"] == "creer_fiche" and r["voie"] == "hors_taxref" and r["desaccord_referentiels"]["code"] == ""
-    r = admission.decider_admission({"identite": {"preuves": [{"type": "taxref"}]},
-                                     "presence": {"taxref": {"decision": "sans_statut", "code": "", "version": "18"}}})
+    r = admission.decider_admission(
+        {"identite": {"preuves": [{"type": "taxref"}]}, "presence": {"taxref": {"decision": "sans_statut", "code": "", "version": "18"}}}
+    )
     assert r["decision"] == "candidature"
 
 
@@ -196,14 +282,24 @@ def test_D20_controle_sur_zero_affirmation_pas_une_preuve():
 def test_D21_aucune_version_de_licence_inventee():
     lic = licences.lire("cc-by")
     assert lic.version is None and lic.url is None and lic.libelle == "CC BY"
-    c = photos.fiche_candidate({"source": "iNaturalist", "url_page": "u", "url_image": "i", "titre": "t", "auteur": "A",
-                                "licence": lic, "identite": "indice", "verification": "v"})
+    c = photos.fiche_candidate(
+        {
+            "source": "iNaturalist",
+            "url_page": "u",
+            "url_image": "i",
+            "titre": "t",
+            "auteur": "A",
+            "licence": lic,
+            "identite": "indice",
+            "verification": "v",
+        }
+    )
     assert "4.0" not in c["credit"] and c["licence_url"] is None
 
 
 def test_D22_aucune_validation_humaine_des_photos():
     texte = (RACINE / "skills/fiche/SKILL.md").read_text()
-    assert "validation appartient" not in texte and "statut: \"proposee\"" not in texte
+    assert "validation appartient" not in texte and 'statut: "proposee"' not in texte
 
 
 def test_D23_nd_redimensionnement_non_presente_comme_interdit():
@@ -213,6 +309,7 @@ def test_D23_nd_redimensionnement_non_presente_comme_interdit():
 
 def test_D24_migration_n_ecrase_pas_l_entree(tmp_path):
     from efr.cli import main
+
     entree = tmp_path / "f.json"
     entree.write_text(json.dumps(_fiche_nc()))
     avant = entree.read_bytes()
@@ -223,6 +320,7 @@ def test_D24_migration_n_ecrase_pas_l_entree(tmp_path):
 
 def test_D25_dossier_de_sortie_jamais_reutilise(tmp_path):
     from efr import fichiers
+
     a = fichiers.nouveau_dossier_sortie(tmp_path, "x")
     (a / "garde.txt").write_text("ne pas effacer")
     b = fichiers.nouveau_dossier_sortie(tmp_path, "x")
@@ -232,6 +330,7 @@ def test_D25_dossier_de_sortie_jamais_reutilise(tmp_path):
 def test_D26_telechargement_borne_et_https():
     from efr import reseau
     from efr.erreurs import Interdit
+
     for url in ("http://exemple.org/x", "https://127.0.0.1/x", "https://localhost/x", "https://10.0.0.1/x", "file:///etc/passwd"):
         with pytest.raises(Interdit):
             reseau.verifier_url(url)

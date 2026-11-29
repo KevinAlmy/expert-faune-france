@@ -15,8 +15,7 @@ from . import reutilisation
 
 ORDRE_GRAINS = ["masquee", "departement", "maille_10km", "commune", "maille_1km", "precise"]
 TAILLE_MIN_PHOTO = 640
-CRITERES_VISUELS = ("animal_sujet_principal", "net", "vivant", "milieu_naturel", "sans_personne", "sans_filigrane",
-                    "sans_site_sensible")
+CRITERES_VISUELS = ("animal_sujet_principal", "net", "vivant", "milieu_naturel", "sans_personne", "sans_filigrane", "sans_site_sensible")
 
 
 def decider_localisation(localisation: dict, profil: dict | None = None) -> dict:
@@ -26,20 +25,29 @@ def decider_localisation(localisation: dict, profil: dict | None = None) -> dict
 
     plafond = ((profil or PROFIL_PRUDENT).get("regles_diffusion") or {}).get("grain_localisation_maximal", "masquee")
     if localisation.get("regle_incertaine") or not connus:
-        return {"grain": "masquee", "motif": "règle de diffusion incertaine ou absente : localisation masquée",
-                "croisement_interdit": True}
-    grain = min(connus + [plafond], key=ORDRE_GRAINS.index)
-    return {"grain": grain, "motif": f"restriction de {localisation.get('source_restriction', 'la source')} et du profil",
-            "croisement_interdit": True}
+        return {"grain": "masquee", "motif": "règle de diffusion incertaine ou absente : localisation masquée", "croisement_interdit": True}
+    grain = min([*connus, plafond], key=ORDRE_GRAINS.index)
+    return {
+        "grain": grain,
+        "motif": f"restriction de {localisation.get('source_restriction', 'la source')} et du profil",
+        "croisement_interdit": True,
+    }
 
 
 def decider_photo(photo: dict, profil: dict, reg: dict | None = None) -> dict:
     """Décision automatique pour une photo candidate : ``retenue`` ou ``ecartee`` avec motif."""
     type_contenu = "image_modifiee" if photo.get("recadrage") else "image"
-    d = reutilisation.decider({**photo, "valeur": "image", "source": photo.get("source"),
-                               "url": photo.get("url_page") or photo.get("url_image"),
-                               "reutilisation": {"licence": photo.get("licence_libelle") or photo.get("licence"),
-                                                 "type_contenu": type_contenu}}, profil, reg)
+    d = reutilisation.decider(
+        {
+            **photo,
+            "valeur": "image",
+            "source": photo.get("source"),
+            "url": photo.get("url_page") or photo.get("url_image"),
+            "reutilisation": {"licence": photo.get("licence_libelle") or photo.get("licence"), "type_contenu": type_contenu},
+        },
+        profil,
+        reg,
+    )
     if not d["contenu_repris"]:
         return {"statut": "ecartee", "motif": d["motif"], "reutilisation": d}
     licence_code = str(photo.get("licence") or "")
@@ -61,8 +69,12 @@ def decider_photo(photo: dict, profil: dict, reg: dict | None = None) -> dict:
         return {"statut": "ecartee", "motif": "contrôle visuel : " + ", ".join(echecs)}
     if inconnus:
         return {"statut": "ecartee", "motif": "contrôle visuel incomplet : " + ", ".join(inconnus)}
-    return {"statut": "retenue", "motif": "licence compatible, auteur crédité, dimensions suffisantes, indice d'identité "
-            f"« {photo['identite']} », contrôle visuel complet", "reutilisation": d}
+    return {
+        "statut": "retenue",
+        "motif": "licence compatible, auteur crédité, dimensions suffisantes, indice d'identité "
+        f"« {photo['identite']} », contrôle visuel complet",
+        "reutilisation": d,
+    }
 
 
 def choisir_photos(candidates: list[dict], profil: dict, reg: dict | None = None, par_orientation: int = 3) -> dict:

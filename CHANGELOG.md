@@ -1,5 +1,19 @@
 # Journal des versions
 
+## 0.2.0 — révision complète du 29 novembre 2026 (non publiée)
+
+Révision après contre-analyse. Format de fiche 0.3 ; les fiches 0.1 et 0.2 se migrent sans nouvelle recherche (`efr.py migrer`).
+
+- **Architecture** : paquet Python `skills/fiche/efr` (règles pures, configuration validée, intégrations isolées) et commande unique `scripts/efr.py`. Les anciens scripts (`decider.py`, `obligations.py`, `reformulation.py`, `migrer.py`, `valider.py`, `photos.py`, `taxref.py`, `rendre.py`) sont remplacés.
+- **Droits** : registre v2 validé par schéma (hôte réel, chemin, DOI, portées, preuves lues et non lues) ; aucune autorisation implicite ; vérification de cohérence d'un identifiant explicite ; licences sans version inventée ; obligations complètes ; journal des usages (ajout seul, verrouillé) à la place des seuils qui autorisaient.
+- **Export public** : recalcul systématique, exclusion effective des contenus refusés, des extraits et de toute localisation précise ; obligations reconstruites après filtrage ; vérification de l'export par la chaîne elle-même.
+- **Preuves** : référence citée explicite, indépendance par origine (DOI ou premier auteur et année), compétence pour le fait précis, `plus_competente` seulement avec justification, preuves partielles, contextes normalisés et unités converties, valeurs textuelles traitées comme formulations, historique des remplacements par contexte.
+- **TAXREF** : prioritaire sans être exclusif ; le code P ne prouve pas l'indigénat ; désaccords entre référentiels conservés ; téléchargement avec contrôle d'empreinte et extraction sûre.
+- **Photos** : décision automatique retenue / écartée / « aucune photo fiable », sans validation humaine obligatoire ; indice d'identité jamais présenté comme une garantie ; contrôle visuel critère par critère.
+- **Contrôles** : traces liées à la version du script, à l'empreinte du document et à celle des affirmations ; une trace absente, périmée, vide ou en échec bloque la publication.
+- **Sécurité** : réseau HTTPS seulement, destinations internes refusées, redirections revérifiées, tailles bornées, Retry-After ; écritures atomiques dans un dossier neuf ; fiche fournie jamais modifiée ; extraction d'archive sûre ; HTML échappé.
+- **Qualité** : `./ci.sh` (format, lint, typage, registre, tests, couverture avec seuils bloquants par module, bandit, pip-audit, plugin) ; workflow GitHub sur Python 3.10 et 3.12 ; tests de non-régression D1 à D26 ; démonstration commerciale de bout en bout (`docs/demonstration/`) ; matrice et rapport de révision (`docs/revision/`).
+
 ## 0.1.0 — à publier
 
 Première version (V1 du cadrage v0.7).

@@ -12,9 +12,18 @@ from dataclasses import dataclass
 
 CODES = ("cc0", "pd", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa", "cc-by-nd", "cc-by-nc-nd", "lo", "gfdl", "arr", "inconnue")
 LIBELLES = {
-    "cc0": "CC0", "pd": "Domaine public", "cc-by": "CC BY", "cc-by-sa": "CC BY-SA", "cc-by-nc": "CC BY-NC",
-    "cc-by-nc-sa": "CC BY-NC-SA", "cc-by-nd": "CC BY-ND", "cc-by-nc-nd": "CC BY-NC-ND", "lo": "Licence Ouverte",
-    "gfdl": "GFDL", "arr": "Droits réservés", "inconnue": "Licence inconnue",
+    "cc0": "CC0",
+    "pd": "Domaine public",
+    "cc-by": "CC BY",
+    "cc-by-sa": "CC BY-SA",
+    "cc-by-nc": "CC BY-NC",
+    "cc-by-nc-sa": "CC BY-NC-SA",
+    "cc-by-nd": "CC BY-ND",
+    "cc-by-nc-nd": "CC BY-NC-ND",
+    "lo": "Licence Ouverte",
+    "gfdl": "GFDL",
+    "arr": "Droits réservés",
+    "inconnue": "Licence inconnue",
 }
 
 
@@ -103,5 +112,5 @@ def plus_permissive(mentions: list[str]) -> Licence:
     """Fichier proposé sous plusieurs licences au choix : la plus permissive réutilisable."""
     ordre = ["cc0", "pd", "cc-by", "lo", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa", "cc-by-nd", "cc-by-nc-nd", "gfdl", "arr", "inconnue"]
     lues = [lire(m) for m in mentions]
-    lues = [l for l in lues if l.connue] or [Licence("inconnue")]
-    return min(lues, key=lambda l: ordre.index(l.code))
+    lues = [x for x in lues if x.connue] or [Licence("inconnue")]
+    return min(lues, key=lambda x: ordre.index(x.code))

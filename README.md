@@ -1,97 +1,80 @@
 # Expert faune de France
 
-Un skill Claude Code qui **extrait et vérifie le maximum d'informations sur un animal de la faune sauvage de France métropolitaine** (Corse comprise) et vous **remet une fiche complète et sourcée** : mammifères, oiseaux, reptiles, amphibiens, poissons, espèces marines, insectes et autres invertébrés.
+Un skill Claude Code qui **extrait et vérifie le maximum d'informations sourcées sur un animal de la faune sauvage de France métropolitaine** (Corse comprise), tous groupes confondus, et remet une fiche structurée et une page lisible.
 
-Vous lui demandez un animal, avec vos critères si vous le souhaitez ; il cherche, vérifie et vous rend la fiche. **Il ne garde rien** : vous conservez vos fiches dans votre propre outil, vous choisissez les informations que vous gardez et vous validez les photos. Deux personnes qui l'utilisent obtiennent donc chacune leurs propres fiches.
+- **Sourcé.** Chaque information porte le document consulté, l'ouvrage cité, le fait que cet ouvrage a été lu ou non, le passage qui la soutient et ses limites. Aucune valeur n'est inventée.
+- **Réutilisable pour l'usage demandé.** Chaque contenu passe par un registre des ressources qui décide, ressource par ressource, de ce qui peut être repris (par exemple dans une application commerciale) et de ce qui ne garde que sa référence. L'export public n'expose que les contenus autorisés, avec leurs obligations d'attribution.
+- **Autonome, sans prétendre à l'infaillibilité.** Toutes les décisions sont automatiques et motivées : un champ incertain, contradictoire ou inutilisable ne bloque pas les autres ; une photo non fiable est écartée ; une fiche sans photo reste exploitable.
+- **Sans état.** Le skill ne garde aucune fiche : l'outil de l'utilisateur conserve les fiches, l'historique et le journal des usages (contrat : [docs/CONTRAT.md](docs/CONTRAT.md)).
 
-- **Identité et présence d'abord.** Une fiche naît dès que l'identité de l'espèce et sa présence à l'état sauvage sont étayées. Sinon, le skill rend une candidature, avec le motif et la preuve manquante.
-- **Une preuve par information.** Chaque information remonte à sa source d'origine, datée, territorialisée, avec ses conditions de réutilisation ; une section « Sources » numérotée termine chaque fiche.
-- **Le plus complet possible.** Reconnaissance, répartition, habitats, alimentation, reproduction, développement, comportements, activité, interactions, conservation, observation respectueuse. Sources de référence d'abord, puis sources de complément (Wikipédia…) pour les champs restés vides, toujours marquées comme telles ; textes toujours reformulés.
-- **Photos libres de droits proposées.** Jusqu'à trois par orientation (paysage, portrait), sous licence réutilisable, avec le crédit prêt à afficher ; une recommandée par orientation. Vous choisissez et validez.
-- **Entièrement automatique pendant l'extraction.** Chaque décision est expliquée ; quand les preuves manquent, le skill le dit et indique ce qui justifierait une nouvelle extraction.
+Méthode : [docs/cadrage-v0.7.md](docs/cadrage-v0.7.md). Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Révision du 29/11/2026 : [rapport](docs/revision/RAPPORT.md), [matrice](docs/revision/MATRICE.md), [démonstration commerciale](docs/demonstration/README.md).
 
-Méthode complète : [docs/cadrage-v0.7.md](docs/cadrage-v0.7.md).
+## Installer
 
-## Installation
-
-Dans Claude Code (terminal ou application de bureau, version 2.1.275 ou ultérieure) :
+Dans Claude Code (version 2.1.275 ou ultérieure) :
 
 ```
 /plugin install expert-faune-france --marketplace KevinAlmy/expert-faune-france
 ```
 
-Ou en deux étapes :
+Ou en deux étapes : `/plugin marketplace add KevinAlmy/expert-faune-france`, puis `/plugin install expert-faune-france@faune-france`.
 
-```
-/plugin marketplace add KevinAlmy/expert-faune-france
-/plugin install expert-faune-france@faune-france
-```
+Le skill a besoin de Python 3.10 ou ultérieur et du paquet `jsonschema` : `python3 -m pip install -r requirements.txt` (la validation est obligatoire : sans `jsonschema`, la publication s'arrête avec un message clair).
 
-Vérification : `/plugin`, onglet **Installed**, affiche `expert-faune-france` activé.
-
-> Les sessions cloud (claude.ai/code) ne chargent pas les plugins installés sur votre ordinateur. Pour les utiliser là, ouvrez une session sur ce dépôt : le skill y est disponible.
-
-## Utilisation
+## Utiliser
 
 ```
 /expert-faune-france:fiche Grenouille rousse
-/expert-faune-france:fiche Hérisson d'Europe, insiste sur l'alimentation et l'hibernation, usage commercial
+/expert-faune-france:fiche Hérisson d'Europe, usage commercial, insiste sur l'alimentation
 /expert-faune-france:fiche Brochet, territoire : Bretagne, 5 photos par orientation
-/expert-faune-france:fiche Rana temporaria, vérifie et enrichis ma fiche ./mes-fiches/grenouille-rousse.json
+/expert-faune-france:fiche Rana temporaria, vérifie et enrichis ./mes-fiches/grenouille-rousse.json
 ```
 
-Le skill écrit dans `./expert-faune-sortie/<animal>/` :
-- `fiche.json` : la fiche structurée (format : [`skills/fiche/schemas/`](skills/fiche/schemas/)), à importer dans votre outil ;
-- `fiche.html` : la même fiche, lisible dans un navigateur, avec les photos proposées et les sources.
+Chaque exécution crée un dossier neuf `expert-faune-sortie/<animal>/<horodatage>/` :
+- `fiche.json` : document de travail complet (y compris les références conservées sans reprise et leurs motifs) ;
+- `fiche-publique.json` : seul document publiable pour le profil d'usage ;
+- `fiche.html` : page lisible de l'export public (sources numérotées, conditions de réutilisation, photos retenues).
 
-Il répond aussi par une synthèse : sources consultées, décision et motif, informations par famille, photos recommandées, lacunes et pistes pour une prochaine extraction. Il efface ensuite ses fichiers temporaires : rien d'autre n'est conservé.
+Le profil d'usage se règle avec un fichier `profil-projet.json` (exemples dans `skills/fiche/config/`). Sans profil, le **profil prudent** s'applique : usage commercial supposé.
 
-Exemples réels : [`docs/exemples/`](docs/exemples/) et [`docs/essais-10/`](docs/essais-10/).
+## Commandes
 
-## Données
+Toutes les règles sont dans le paquet `skills/fiche/efr`, appelé par une seule commande :
 
-Le skill s'appuie sur l'**export officiel TAXREF** (MNHN, Licence Ouverte 2.0), non inclus dans ce dépôt. Il le télécharge lui-même si le réseau le permet et vérifie son empreinte (voir [`skills/fiche/config/taxref-v18.json`](skills/fiche/config/taxref-v18.json)). Vous pouvez aussi le placer vous-même :
+```
+python3 skills/fiche/scripts/efr.py --help
+```
 
-1. téléchargez `TAXREF_v18_2025.zip` depuis la page de téléchargement de PatriNat ;
-2. décompressez `TAXREFv18.txt` et `habitats_note.csv` dans `~/.expert-faune-france/taxref/v18/` (ou indiquez le dossier dans la variable `EXPERT_FAUNE_TAXREF`).
+`taxref`, `decider`, `photos`, `controler`, `recalculer`, `migrer`, `valider`, `publier`, `rendre`, `journal`, `registre`. Une fiche fournie en entrée n'est jamais réécrite.
 
-Les autres sources (Catalogue of Life, GBIF, littérature…) sont consultées selon l'accès réseau de votre environnement. Chaque exécution indique celles qui ont réellement été consultées.
+## Licences
 
-Quand les sources de référence ne suffisent pas, le skill complète les champs vides avec des **sources de complément** (Wikipédia et sites naturalistes), marquées comme telles. Les textes sont **toujours reformulés** (contrôle automatique) ; seuls les faits sont repris, avec leur source. La liste des sites et ce que chacun permet à grande échelle sont dans [`skills/fiche/reference/sources.md`](skills/fiche/reference/sources.md).
+- **Code et instructions** : licence MIT ([LICENSE](LICENSE)).
+- **Faits** : non appropriables par le droit d'auteur ; rapportés avec leurs sources.
+- **Contenus originaux** rédigés par le skill pour une fiche : droits éventuels de l'utilisateur qui les produit.
+- **Contenus tiers** : chacun garde sa licence. `reutilisation_fiche` liste ce que tout export doit afficher (auteur ou producteur, titre, source stable, jeu et version, date, licence exacte et son lien quand la version est connue, modifications, périmètre).
+- Le registre ([skills/fiche/config/ressources.json](skills/fiche/config/ressources.json)) indique pour chaque ressource ce qui a été lu, ce qui ne l'a pas été et ce qui reste à confirmer. Il ne constitue pas un avis juridique.
 
-## Afficher les sources dans une application
+## Contribuer et contrôler
 
-**Photos.** Chaque photo proposée porte `statut: "proposee"` ; votre outil la passe à `validee` ou `refusee` (champ `validation` : par qui, quand). N'affichez que des photos validées, avec leur `credit`.
+```
+python3 -m pip install -r requirements-dev.txt
+./ci.sh
+```
 
-Chaque information d'une fiche porte son ouvrage d'origine (`origine`), la page lue (`source`, `url`), la licence et la date. La page HTML en tire une section « Sources » numérotée ; une application peut faire de même avec la fonction `references()` de `skills/fiche/scripts/rendre.py`, ou en regroupant les affirmations par `origine`. Citer ces sources est une condition des licences ouvertes (CC BY, CC BY-SA).
+`ci.sh` enchaîne format, lint, typage statique, validation du registre, tests et couverture avec seuils bloquants, analyse de sécurité du code et audit des dépendances. Les contributions passent par pull request ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Contenu du dépôt
 
 | Chemin | Rôle |
 |---|---|
-| `skills/fiche/SKILL.md` | Procédure du skill |
-| `skills/fiche/reference/` | Décisions automatiques, méthode, enrichissement, sources |
-| `skills/fiche/schemas/` | Schémas JSON : fiche, candidature, affirmation, états, rapport d'exécution |
-| `skills/fiche/config/` | Table des codes TAXREF v18, exemple de profil de projet |
-| `skills/fiche/scripts/` | Recherche TAXREF, règles de décision exécutables, photos libres de droits, validation, contrôle de reformulation, page HTML |
-| `tests/` | Cas de test avec résultat attendu |
-| `docs/` | Cadrage de la méthode, exemples et essai sur 10 espèces |
+| `skills/fiche/SKILL.md` | Procédure suivie par Claude |
+| `skills/fiche/efr/` | Règles et outils (Python, bibliothèque standard + jsonschema) |
+| `skills/fiche/scripts/efr.py` | Point d'entrée unique des commandes |
+| `skills/fiche/reference/` | Décisions, sources et registre commentés, enrichissement, méthode |
+| `skills/fiche/schemas/` | Contrats JSON : fiche, candidature, affirmation, états, rapport d'exécution, registre, profil |
+| `skills/fiche/config/` | Registre des ressources, table TAXREF, profils d'exemple |
+| `tests/` | Cas de décision, non-régression, sécurité, publication, intégrations simulées, outils de mesure |
+| `docs/` | Cadrage, architecture, contrat, révision (matrice, preuves juridiques), exemples |
 
-## Contribuer
-
-Les contributions sont bienvenues par pull request : voir [CONTRIBUTING.md](CONTRIBUTING.md). Chaque contribution est relue avant fusion.
-
-## Licences et réutilisation
-
-- **Le code et les instructions du skill** sont sous licence MIT ([LICENSE](LICENSE)).
-- **Les fiches produites** appartiennent à leur utilisateur, sous les obligations des contenus qu'elles reprennent. Chaque fiche porte, dans `reutilisation_fiche`, tout ce qu'un export ou une application doit afficher : attributions et crédits (textes et photos), mentions de modification, contenus soumis au partage à l'identique (par exemple un texte adapté de Wikipédia, sous CC BY-SA 4.0), contenus non commerciaux, références conservées sans reprise. Les faits ne sont pas protégés par le droit d'auteur ; les droits sur les bases et les licences des textes, images et sons sont décidés ressource par ressource (`skills/fiche/config/ressources.json`).
-- **Profil commercial** : `skills/fiche/config/profil-commercial.exemple.json` écarte les contenus non commerciaux et les prélèvements dans des bases sous droits réservés ; un contenu aux droits indéterminés n'est pas repris, sa référence est conservée et une autre source est recherchée.
-- Le skill ne fournit pas d'avis juridique : le registre indique, pour chaque ressource, ce qui a été lu, ce qui ne l'a pas été et ce qui reste à confirmer.
-
-## Licence
-
-Code et instructions : [MIT](LICENSE). Les données consultées gardent leurs propres licences : voir [NOTICE.md](NOTICE.md).
-
----
-
-*Ce skill a été créé pour l’application Daffut. Nous le mettons à la disposition de toute personne souhaitant avoir accès à un expert en faune française.*
+Créé pour l'application Daffut et mis à disposition de toute personne souhaitant accéder à une expertise sourcée sur la faune française.

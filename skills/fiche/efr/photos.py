@@ -21,8 +21,11 @@ from pathlib import Path
 from . import licences, reseau
 from .erreurs import ErreurReseau
 
-LABELS_COMMONS = [("Assessments", 4.0, "Featured picture de Commons"), ("VI", 3.5, "Valued image de Commons"),
-                  ("QualityImage", 3.0, "Quality image de Commons")]
+LABELS_COMMONS = [
+    ("Assessments", 4.0, "Featured picture de Commons"),
+    ("VI", 3.5, "Valued image de Commons"),
+    ("QualityImage", 3.0, "Quality image de Commons"),
+]
 
 
 def _json(url: str) -> dict:
@@ -52,7 +55,7 @@ def licence_et_auteur_wikitexte(wikitexte: str) -> tuple[licences.Licence, str]:
 
 def url_miniature_commons(fichier: str, largeur: int = 1280) -> str:
     nom = fichier.replace(" ", "_")
-    h = hashlib.md5(nom.encode("utf-8")).hexdigest()
+    h = hashlib.md5(nom.encode("utf-8"), usedforsecurity=False).hexdigest()  # chemin Commons, pas un usage de sécurité
     q = urllib.parse.quote(nom)
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{largeur}px-{q}"
 
@@ -78,13 +81,19 @@ def infos_commons(fichier: str) -> dict:
     titre = urllib.parse.quote("File:" + fichier.replace(" ", "_"))
     infos: dict = {"url_page": f"https://commons.wikimedia.org/wiki/{titre}", "url_image": url_miniature_commons(fichier)}
     try:
-        api = _json("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
-                    f"&iiprop=extmetadata|size&titles={titre}")
+        api = _json(
+            f"https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles={titre}"
+        )
         ii = next(iter(api["query"]["pages"].values()))["imageinfo"][0]
         meta = ii.get("extmetadata", {})
         lic = licences.lire(meta.get("LicenseShortName", {}).get("value", ""))
-        infos.update(licence=lic, auteur=nettoyer_auteur(meta.get("Artist", {}).get("value", "")),
-                     largeur=ii.get("width"), hauteur=ii.get("height"), lecture="API Commons")
+        infos.update(
+            licence=lic,
+            auteur=nettoyer_auteur(meta.get("Artist", {}).get("value", "")),
+            largeur=ii.get("width"),
+            hauteur=ii.get("height"),
+            lecture="API Commons",
+        )
         return infos
     except (ErreurReseau, KeyError, StopIteration, json.JSONDecodeError):
         pass
@@ -99,8 +108,9 @@ def infos_commons(fichier: str) -> dict:
 
 def recherche_commons(requete: str, limite: int = 6) -> list[str]:
     try:
-        page = reseau.obtenir("https://commons.wikimedia.org/w/index.php?ns6=1&fulltext=1&limit=20&search="
-                              + urllib.parse.quote(requete)).texte()
+        page = reseau.obtenir(
+            "https://commons.wikimedia.org/w/index.php?ns6=1&fulltext=1&limit=20&search=" + urllib.parse.quote(requete)
+        ).texte()
     except ErreurReseau:
         return []
     vus: list[str] = []
@@ -129,10 +139,18 @@ def candidates_commons(nom: str) -> list[dict]:
     sortie = []
     for f, (rang, label) in list(candidats.items())[:12]:
         infos = infos_commons(f)
-        sortie.append({"source": "Wikimedia Commons", "titre": f, **infos, "rang_qualite": rang, "qualite": label,
-                       "identite": "indice_fort",
-                       "verification": f"fichier de la catégorie Commons « {categorie} » reliée à l'élément Wikidata {qid} "
-                                       f"(nom scientifique P225 « {nom} ») : indice fort, pas une garantie"})
+        sortie.append(
+            {
+                "source": "Wikimedia Commons",
+                "titre": f,
+                **infos,
+                "rang_qualite": rang,
+                "qualite": label,
+                "identite": "indice_fort",
+                "verification": f"fichier de la catégorie Commons « {categorie} » reliée à l'élément Wikidata {qid} "
+                f"(nom scientifique P225 « {nom} ») : indice fort, pas une garantie",
+            }
+        )
     return sortie
 
 
@@ -148,8 +166,10 @@ def auteur_inaturalist(photo: dict, observation: dict) -> str:
 def candidates_inaturalist(nom: str, commercial: bool) -> list[dict]:
     codes = ["cc0", "cc-by", "cc-by-sa"] + ([] if commercial else ["cc-by-nc", "cc-by-nc-sa"])
     try:
-        r = _json("https://api.inaturalist.org/v1/observations?quality_grade=research&order_by=votes&per_page=15"
-                  f"&photo_license={','.join(codes)}&taxon_name=" + urllib.parse.quote(nom))
+        r = _json(
+            "https://api.inaturalist.org/v1/observations?quality_grade=research&order_by=votes&per_page=15"
+            f"&photo_license={','.join(codes)}&taxon_name=" + urllib.parse.quote(nom)
+        )
     except ErreurReseau:
         return []
     sortie = []
@@ -163,20 +183,29 @@ def candidates_inaturalist(nom: str, commercial: bool) -> list[dict]:
             continue
         dims = p.get("original_dimensions") or {}
         fav = obs.get("faves_count") or 0
-        sortie.append({"source": "iNaturalist", "titre": f"Photo iNaturalist {p.get('id')}",
-                       "url_page": f"https://www.inaturalist.org/photos/{p.get('id')}",
-                       "url_image": (p.get("url") or "").replace("/square.", "/large."), "licence": lic,
-                       "auteur": auteur_inaturalist(p, obs), "largeur": dims.get("width"), "hauteur": dims.get("height"),
-                       "rang_qualite": 1.0 + min(fav, 20) / 5, "qualite": f"observation classée par votes ({fav} favoris)",
-                       "identite": "indice",
-                       "verification": f"observation iNaturalist {obs.get('id')} « qualité recherche » : indice, pas une garantie"})
+        sortie.append(
+            {
+                "source": "iNaturalist",
+                "titre": f"Photo iNaturalist {p.get('id')}",
+                "url_page": f"https://www.inaturalist.org/photos/{p.get('id')}",
+                "url_image": (p.get("url") or "").replace("/square.", "/large."),
+                "licence": lic,
+                "auteur": auteur_inaturalist(p, obs),
+                "largeur": dims.get("width"),
+                "hauteur": dims.get("height"),
+                "rang_qualite": 1.0 + min(fav, 20) / 5,
+                "qualite": f"observation classée par votes ({fav} favoris)",
+                "identite": "indice",
+                "verification": f"observation iNaturalist {obs.get('id')} « qualité recherche » : indice, pas une garantie",
+            }
+        )
     return sortie
 
 
-def orientation(l: int | None, h: int | None) -> str:
-    if not l or not h:
+def orientation(largeur: int | None, hauteur: int | None) -> str:
+    if not largeur or not hauteur:
         return "inconnue"
-    r = l / h
+    r = largeur / hauteur
     return "paysage" if r >= 1.2 else "portrait" if r <= 0.9 else "carre"
 
 
@@ -184,11 +213,25 @@ def fiche_candidate(c: dict) -> dict:
     lic: licences.Licence = c["licence"]
     auteur = c.get("auteur") or None
     credit = f"Photo : {auteur or 'auteur non indiqué'}, {lic.libelle}" + (f" ({lic.url})" if lic.url else "") + f", via {c['source']}"
-    return {"source": c["source"], "url_page": c["url_page"], "url_image": c["url_image"], "titre": c["titre"], "auteur": auteur,
-            "licence": lic.code, "licence_libelle": lic.libelle, "licence_url": lic.url, "largeur": c.get("largeur"),
-            "hauteur": c.get("hauteur"), "orientation_origine": orientation(c.get("largeur"), c.get("hauteur")),
-            "qualite": c.get("qualite"), "identite": c["identite"], "verification": c["verification"], "credit": credit,
-            "consulte_le": dt.date.today().isoformat(), "rang_qualite": c.get("rang_qualite", 1.0)}
+    return {
+        "source": c["source"],
+        "url_page": c["url_page"],
+        "url_image": c["url_image"],
+        "titre": c["titre"],
+        "auteur": auteur,
+        "licence": lic.code,
+        "licence_libelle": lic.libelle,
+        "licence_url": lic.url,
+        "largeur": c.get("largeur"),
+        "hauteur": c.get("hauteur"),
+        "orientation_origine": orientation(c.get("largeur"), c.get("hauteur")),
+        "qualite": c.get("qualite"),
+        "identite": c["identite"],
+        "verification": c["verification"],
+        "credit": credit,
+        "consulte_le": dt.date.today().isoformat(),
+        "rang_qualite": c.get("rang_qualite", 1.0),
+    }
 
 
 def chercher(nom: str, commercial: bool = True) -> list[dict]:

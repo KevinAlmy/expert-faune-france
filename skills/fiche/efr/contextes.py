@@ -14,21 +14,52 @@ from dataclasses import dataclass
 from .texte import normaliser
 
 UNITES: dict[str, tuple[str, float]] = {
-    "mm": ("longueur", 1.0), "cm": ("longueur", 10.0), "m": ("longueur", 1000.0), "km": ("longueur", 1e6),
-    "mg": ("masse", 0.001), "g": ("masse", 1.0), "kg": ("masse", 1000.0),
-    "h": ("duree", 1 / 24), "heure": ("duree", 1 / 24), "heures": ("duree", 1 / 24),
-    "j": ("duree", 1.0), "jour": ("duree", 1.0), "jours": ("duree", 1.0),
-    "semaine": ("duree", 7.0), "semaines": ("duree", 7.0), "mois": ("duree", 30.44),
-    "an": ("duree", 365.25), "ans": ("duree", 365.25), "annee": ("duree", 365.25), "annees": ("duree", 365.25),
-    "°c": ("temperature", 1.0), "c": ("temperature", 1.0),
-    "m2": ("surface", 1.0), "m²": ("surface", 1.0), "ha": ("surface", 1e4), "km2": ("surface", 1e6), "km²": ("surface", 1e6),
+    "mm": ("longueur", 1.0),
+    "cm": ("longueur", 10.0),
+    "m": ("longueur", 1000.0),
+    "km": ("longueur", 1e6),
+    "mg": ("masse", 0.001),
+    "g": ("masse", 1.0),
+    "kg": ("masse", 1000.0),
+    "h": ("duree", 1 / 24),
+    "heure": ("duree", 1 / 24),
+    "heures": ("duree", 1 / 24),
+    "j": ("duree", 1.0),
+    "jour": ("duree", 1.0),
+    "jours": ("duree", 1.0),
+    "semaine": ("duree", 7.0),
+    "semaines": ("duree", 7.0),
+    "mois": ("duree", 30.44),
+    "an": ("duree", 365.25),
+    "ans": ("duree", 365.25),
+    "annee": ("duree", 365.25),
+    "annees": ("duree", 365.25),
+    "°c": ("temperature", 1.0),
+    "c": ("temperature", 1.0),
+    "m2": ("surface", 1.0),
+    "m²": ("surface", 1.0),
+    "ha": ("surface", 1e4),
+    "km2": ("surface", 1e6),
+    "km²": ("surface", 1e6),
 }
 TERRITOIRES = {
-    "france": "france", "france metropolitaine": "france", "france hexagonale": "france hexagonale",
-    "france hexagonale et corse": "france", "metropole": "france", "hexagone": "france hexagonale", "corse": "corse",
+    "france": "france",
+    "france metropolitaine": "france",
+    "france hexagonale": "france hexagonale",
+    "france hexagonale et corse": "france",
+    "metropole": "france",
+    "hexagone": "france hexagonale",
+    "corse": "corse",
 }
-CAPTIVITE = {"captivite": "captivite", "captif": "captivite", "en captivite": "captivite", "elevage": "captivite",
-             "sauvage": "sauvage", "nature": "sauvage", "milieu naturel": "sauvage"}
+CAPTIVITE = {
+    "captivite": "captivite",
+    "captif": "captivite",
+    "en captivite": "captivite",
+    "elevage": "captivite",
+    "sauvage": "sauvage",
+    "nature": "sauvage",
+    "milieu naturel": "sauvage",
+}
 
 
 def normaliser_territoire(t: str | None) -> str | None:
@@ -59,7 +90,7 @@ def cle_contexte(a: dict) -> tuple:
 
 def decrire_contexte(cle: tuple) -> dict:
     noms = ("taxon", "territoire", "periode", "population", "stade_ou_saison", "condition")
-    return {n: v for n, v in zip(noms, cle) if v}
+    return {n: v for n, v in zip(noms, cle, strict=False) if v}
 
 
 @dataclass(frozen=True)
@@ -70,13 +101,13 @@ class Mesure:
     bas: float
     haut: float
 
-    def equivalente(self, autre: "Mesure", tolerance: float = 0.02) -> bool:
+    def equivalente(self, autre: Mesure, tolerance: float = 0.02) -> bool:
         if self.dimension != autre.dimension:
             return False
         echelle = max(abs(self.haut), abs(autre.haut), 1e-9)
         return abs(self.bas - autre.bas) <= tolerance * echelle and abs(self.haut - autre.haut) <= tolerance * echelle
 
-    def chevauche(self, autre: "Mesure") -> bool:
+    def chevauche(self, autre: Mesure) -> bool:
         return self.dimension == autre.dimension and self.bas <= autre.haut and autre.bas <= self.haut
 
 

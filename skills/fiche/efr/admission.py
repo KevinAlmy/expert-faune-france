@@ -7,6 +7,8 @@ d'absence. Les désaccords entre référentiels sont conservés.
 
 from __future__ import annotations
 
+from typing import Any
+
 IDENTITE_SUFFISANTE = {"taxref", "description_originale", "referentiel_groupe", "catalogue_of_life"}
 PRESENCE_SUFFISANTE = {
     "taxref",
@@ -30,7 +32,7 @@ DECLENCHEURS_REEXAMEN = [
 
 def _origines(preuves: list[dict]) -> set[str]:
     """Deux copies d'une même étude = une seule origine (section 8.3)."""
-    return {p.get("origine") or p.get("source") for p in preuves}
+    return {str(p.get("origine") or p.get("source")) for p in preuves}
 
 
 def _faits_identite(dossier: dict) -> tuple[str, list[dict]]:
@@ -51,17 +53,25 @@ def _faits_presence(dossier: dict) -> tuple[str, str | None, list[dict], str]:
             preuve = {**taxref, "type": "taxref", "origine": f"TAXREF v{taxref.get('version')}"}
             if taxref.get("origine"):
                 preuve["origine_biogeographique"] = taxref["origine"]
-            return "etablie", taxref.get("qualification"), [preuve], (
-                f"TAXREF v{taxref.get('version')} : code {taxref.get('code')} ({taxref.get('signification')})"
+            return (
+                "etablie",
+                taxref.get("qualification"),
+                [preuve],
+                (f"TAXREF v{taxref.get('version')} : code {taxref.get('code')} ({taxref.get('signification')})"),
             )
         alternatives = [p for p in presence.get("preuves", []) if p.get("type") in PRESENCE_SUFFISANTE and p.get("type") != "taxref"]
         if decision in ("exclusion", "candidature", "sans_statut") and alternatives:
             # Preuves alternatives pertinentes : examinées malgré le statut TAXREF, désaccord conservé.
             qualification = presence.get("qualification", "etablie")
             if qualification not in QUALIF_EXCLUES and qualification not in QUALIF_CANDIDATES:
-                return "etablie", qualification, alternatives, (
-                    f"présence étayée par {', '.join(sorted({p['type'] for p in alternatives}))} malgré TAXREF "
-                    f"v{taxref.get('version')} (code « {taxref.get('code')} ») : désaccord entre référentiels conservé"
+                return (
+                    "etablie",
+                    qualification,
+                    alternatives,
+                    (
+                        f"présence étayée par {', '.join(sorted({p['type'] for p in alternatives}))} malgré TAXREF "
+                        f"v{taxref.get('version')} (code « {taxref.get('code')} ») : désaccord entre référentiels conservé"
+                    ),
                 )
         if decision == "sans_statut":
             return "non_etablie", None, [], taxref.get("motif", "aucun statut TAXREF : absence de statut, pas preuve d'absence")
@@ -79,8 +89,11 @@ def _faits_presence(dossier: dict) -> tuple[str, str | None, list[dict], str]:
             return "exclue", None, [], f"présence qualifiée « {qualification} » : hors faune sauvage"
         if qualification in QUALIF_CANDIDATES:
             return "non_etablie", None, retenues, "présence douteuse"
-        return "etablie", qualification, retenues, "présence sauvage en métropole étayée par " + ", ".join(
-            sorted({p["type"] for p in retenues})
+        return (
+            "etablie",
+            qualification,
+            retenues,
+            "présence sauvage en métropole étayée par " + ", ".join(sorted({p["type"] for p in retenues})),
         )
     raisons = sorted({p.get("type", "inconnue") for p in ecartees})
     motif = "présence sauvage en métropole non démontrée"
@@ -143,7 +156,7 @@ def decider_admission(dossier: dict) -> dict:
             "declencheurs_reexamen": DECLENCHEURS_REEXAMEN,
         }
     voie = "taxref" if any(p.get("type") == "taxref" for p in preuves_pr) else "hors_taxref"
-    resultat = {
+    resultat: dict[str, Any] = {
         "decision": "creer_fiche",
         "voie": voie,
         "qualification": qualification,
@@ -154,8 +167,11 @@ def decider_admission(dossier: dict) -> dict:
         resultat["rapprochement_taxref_prevu"] = True
         taxref = (dossier.get("presence") or {}).get("taxref")
         if taxref:
-            resultat["desaccord_referentiels"] = {"referentiel": f"TAXREF v{taxref.get('version')}", "code": taxref.get("code"),
-                                                  "decision_referentiel": taxref.get("decision")}
+            resultat["desaccord_referentiels"] = {
+                "referentiel": f"TAXREF v{taxref.get('version')}",
+                "code": taxref.get("code"),
+                "decision_referentiel": taxref.get("decision"),
+            }
     return resultat
 
 
@@ -171,11 +187,13 @@ def decider_scission(dossier: dict) -> dict:
         if donnee.get("departageable") and donnee.get("vers"):
             donnees.append({"id": donnee["id"], "attribution": donnee["vers"], "motif": donnee.get("critere", "départageable")})
         else:
-            donnees.append({
-                "id": donnee["id"],
-                "attribution": scission["concept_historique"],
-                "motif": "impossible à départager : attribution historique conservée",
-            })
+            donnees.append(
+                {
+                    "id": donnee["id"],
+                    "attribution": scission["concept_historique"],
+                    "motif": "impossible à départager : attribution historique conservée",
+                }
+            )
     return {
         "decision": "scission",
         "concept_historique": {

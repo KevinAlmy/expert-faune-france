@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from efr.dossier import decider
 
 RACINE = Path(__file__).resolve().parent.parent

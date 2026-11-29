@@ -108,22 +108,39 @@ def decider_champ(champ: dict, profil: dict, reg: dict | None = None) -> dict:
 
     if champ.get("source_indisponible") and precedente:
         alertes.append("source habituelle indisponible : dernière valeur connue gardée comme candidate")
-        affirmations.append({"valeur": precedente.get("valeur"), "source": "valeur précédente", "origine": "valeur précédente",
-                             "cle_origine": "valeur-precedente", "nature_source": precedente.get("nature_preuve", "synthese"),
-                             "_precedente": True, "reutilisation": {"decision_connue": True}})
+        affirmations.append(
+            {
+                "valeur": precedente.get("valeur"),
+                "source": "valeur précédente",
+                "origine": "valeur précédente",
+                "cle_origine": "valeur-precedente",
+                "nature_source": precedente.get("nature_preuve", "synthese"),
+                "_precedente": True,
+                "reutilisation": {"decision_connue": True},
+            }
+        )
     for a in affirmations:
         if a.get("portee") == "groupe":
             sans_reprise.append({"origine": a.get("origine"), "source": a.get("source"), "motif": "information générale sur le groupe"})
             continue
         if a.get("verification_originale") == "non_soutenue":
-            sans_reprise.append({"origine": a.get("origine"), "source": a.get("source"), "motif": "l'ouvrage cité, lu, ne soutient pas la valeur"})
+            sans_reprise.append(
+                {"origine": a.get("origine"), "source": a.get("source"), "motif": "l'ouvrage cité, lu, ne soutient pas la valeur"}
+            )
             alertes.append(f"référence non soutenue : {a.get('origine')}")
             continue
         if not a.get("_precedente"):
             d = reutilisation.decider(a, profil, reg)
             if not d["contenu_repris"]:
-                sans_reprise.append({"origine": a.get("origine"), "source": a.get("source"), "url": a.get("url"),
-                                     "decision": d["decision"], "motif": d["motif"]})
+                sans_reprise.append(
+                    {
+                        "origine": a.get("origine"),
+                        "source": a.get("source"),
+                        "url": a.get("url"),
+                        "decision": d["decision"],
+                        "motif": d["motif"],
+                    }
+                )
                 continue
             ob = d.get("obligations") or {}
             if ob.get("attribution") or ob.get("partage_identique") or ob.get("mention_modification"):
@@ -135,8 +152,12 @@ def decider_champ(champ: dict, profil: dict, reg: dict | None = None) -> dict:
             continue
         retenues.append(effective)
 
-    sortie: dict[str, Any] = {"references_sans_reprise": sans_reprise, "alertes": alertes, "obligations": obligations,
-                              "chercher_alternative": bool(sans_reprise) and not retenues}
+    sortie: dict[str, Any] = {
+        "references_sans_reprise": sans_reprise,
+        "alertes": alertes,
+        "obligations": obligations,
+        "chercher_alternative": bool(sans_reprise) and not retenues,
+    }
     if not retenues:
         etat = "incertain" if partielles_non_isolees else "non_renseigne"
         return {"etat": etat, "valeurs": [], "divergences": [], "historique_valeurs": [], **sortie}
@@ -145,7 +166,9 @@ def decider_champ(champ: dict, profil: dict, reg: dict | None = None) -> dict:
     for a in retenues:
         contextes.setdefault(cle_contexte(a), []).append(a)
 
-    valeurs, divergences, historique = [], [], []
+    valeurs: list[dict[str, Any]] = []
+    divergences: list[dict[str, Any]] = []
+    historique: list[dict[str, Any]] = []
     contradictoire = incertain = False
     origines_min: int | None = None
     for cle, groupe in contextes.items():
@@ -158,28 +181,46 @@ def decider_champ(champ: dict, profil: dict, reg: dict | None = None) -> dict:
             c_aut = max(competence(a)[0] for c in conflits for a in c)
             if c_ret - c_aut >= ECART_DECISIF:
                 for c in conflits:
-                    divergences.append({"contexte": decrire_contexte(cle), "valeur_retenue": retenue[0]["valeur"],
-                                        "valeur_ecartee": c[0]["valeur"],
-                                        "sources_ecartees": sorted({str(a.get("origine") or a.get("source")) for a in c}),
-                                        "motif": "source plus compétente pour ce fait : " + ", ".join(competence(max(retenue, key=lambda a: competence(a)[0]))[1])})
+                    divergences.append(
+                        {
+                            "contexte": decrire_contexte(cle),
+                            "valeur_retenue": retenue[0]["valeur"],
+                            "valeur_ecartee": c[0]["valeur"],
+                            "sources_ecartees": sorted({str(a.get("origine") or a.get("source")) for a in c}),
+                            "motif": "source plus compétente pour ce fait : "
+                            + ", ".join(competence(max(retenue, key=lambda a: competence(a)[0]))[1]),
+                        }
+                    )
             else:
                 contradictoire = True
-                valeurs.append({"contexte": decrire_contexte(cle), "valeur": None,
-                                "valeurs_en_conflit": [{"valeur": c[0]["valeur"], "sources": sorted({str(a.get("origine") or a.get("source")) for a in c})}
-                                                       for c in [retenue, *conflits]]})
+                valeurs.append(
+                    {
+                        "contexte": decrire_contexte(cle),
+                        "valeur": None,
+                        "valeurs_en_conflit": [
+                            {"valeur": c[0]["valeur"], "sources": sorted({str(a.get("origine") or a.get("source")) for a in c})}
+                            for c in [retenue, *conflits]
+                        ],
+                    }
+                )
                 continue
         origines = {k for k in (cle_origine(a) for a in retenue) if k}
         if not origines or all(a.get("partielle") for a in retenue):
             incertain = True
         origines_min = len(origines) if origines_min is None else min(origines_min, len(origines))
         natures = sorted({nature(a) for a in retenue}, key=lambda n: -RANG[n])
-        valeurs.append({
-            "contexte": decrire_contexte(cle), "valeur": retenue[0]["valeur"],
-            "formulations": [c[0]["valeur"] for c in compatibles],
-            "origines": sorted(origines), "nature_preuve": natures[0], "limites": _limites(retenue),
-            "partielle": any(a.get("partielle") for a in retenue),
-        })
-        if precedente and not precedente.get("contexte") or (precedente and precedente.get("contexte") == decrire_contexte(cle)):
+        valeurs.append(
+            {
+                "contexte": decrire_contexte(cle),
+                "valeur": retenue[0]["valeur"],
+                "formulations": [c[0]["valeur"] for c in compatibles],
+                "origines": sorted(origines),
+                "nature_preuve": natures[0],
+                "limites": _limites(retenue),
+                "partielle": any(a.get("partielle") for a in retenue),
+            }
+        )
+        if (precedente and not precedente.get("contexte")) or (precedente and precedente.get("contexte") == decrire_contexte(cle)):
             ancienne = precedente.get("valeur")
             m_a, m_n = mesure(ancienne, precedente.get("unite")), mesure(retenue[0]["valeur"], retenue[0].get("unite"))
             identique = (m_a and m_n and m_a.equivalente(m_n)) or json_canonique(ancienne) == json_canonique(retenue[0]["valeur"])
@@ -187,13 +228,25 @@ def decider_champ(champ: dict, profil: dict, reg: dict | None = None) -> dict:
                 c_nouv = max(competence(a)[0] for a in retenue)
                 c_anc = int(precedente.get("competence", RANG.get(precedente.get("nature_preuve", "synthese"), 2) * 2))
                 if c_nouv > c_anc or precedente.get("retiree"):
-                    historique.append({"contexte": decrire_contexte(cle), "ancienne": ancienne, "nouvelle": retenue[0]["valeur"],
-                                       "preuves": sorted(origines), "motif": "preuve plus compétente" if c_nouv > c_anc else "ancienne source retirée"})
+                    historique.append(
+                        {
+                            "contexte": decrire_contexte(cle),
+                            "ancienne": ancienne,
+                            "nouvelle": retenue[0]["valeur"],
+                            "preuves": sorted(origines),
+                            "motif": "preuve plus compétente" if c_nouv > c_anc else "ancienne source retirée",
+                        }
+                    )
                 elif m_a and m_n and not m_a.chevauche(m_n):
                     contradictoire = True
-                    valeurs[-1] = {"contexte": decrire_contexte(cle), "valeur": None,
-                                   "valeurs_en_conflit": [{"valeur": ancienne, "sources": precedente.get("preuves", [])},
-                                                          {"valeur": retenue[0]["valeur"], "sources": sorted(origines)}]}
+                    valeurs[-1] = {
+                        "contexte": decrire_contexte(cle),
+                        "valeur": None,
+                        "valeurs_en_conflit": [
+                            {"valeur": ancienne, "sources": precedente.get("preuves", [])},
+                            {"valeur": retenue[0]["valeur"], "sources": sorted(origines)},
+                        ],
+                    }
 
     secondaire_seul = all(nature(a) == "secondaire" for a in retenues)
     sortie.update({"valeurs": valeurs, "divergences": divergences, "historique_valeurs": historique})

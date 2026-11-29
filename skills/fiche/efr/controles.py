@@ -29,7 +29,7 @@ def version_script() -> str:
 
 
 def _ngrammes(liste: list[str], n: int) -> set[tuple[str, ...]]:
-    return {tuple(liste[i:i + n]) for i in range(len(liste) - n + 1)}
+    return {tuple(liste[i : i + n]) for i in range(len(liste) - n + 1)}
 
 
 def plus_longue_reprise(valeur: str, source: list[str], index: set[tuple[str, ...]]) -> str:
@@ -38,9 +38,9 @@ def plus_longue_reprise(valeur: str, source: list[str], index: set[tuple[str, ..
     texte_source = " " + " ".join(source) + " "
     i = 0
     while i <= len(m) - SEUIL_MOTS:
-        if tuple(m[i:i + SEUIL_MOTS]) in index:
+        if tuple(m[i : i + SEUIL_MOTS]) in index:
             j = i + SEUIL_MOTS
-            while j < len(m) and f" {' '.join(m[i:j + 1])} " in texte_source:
+            while j < len(m) and f" {' '.join(m[i : j + 1])} " in texte_source:
                 j += 1
             if j - i > len(meilleure):
                 meilleure = m[i:j]
@@ -77,8 +77,7 @@ def examiner(fiche: dict, texte_document: str, url: str) -> dict:
     return {"paires": paires, "reprises": reprises, "texte_adapte_probable": proches}
 
 
-def tracer(fiche: dict, texte_document: str, url: str, profil_empreinte: str | None = None,
-           registre_empreinte: str | None = None) -> dict:
+def tracer(fiche: dict, texte_document: str, url: str, profil_empreinte: str | None = None, registre_empreinte: str | None = None) -> dict:
     """Exécute le contrôle, marque les valeurs proches comme texte adapté et ajoute la trace à la fiche."""
     r = examiner(fiche, texte_document, url)
     proches = {p["chemin"] for p in r["texte_adapte_probable"]} | {x["chemin"] for x in r["reprises"]}
@@ -86,16 +85,22 @@ def tracer(fiche: dict, texte_document: str, url: str, profil_empreinte: str | N
         if chemin in proches:
             a.setdefault("reutilisation", {})["type_contenu"] = "texte_adapte"
     trace = {
-        "controle": NOM, "statut": "execute",
-        "resultat": {"statut": "echoue" if r["reprises"] else ("vide" if not r["paires"] else "reussi"),
-                     "affirmations_examinees": len(r["paires"]), "reprises": r["reprises"],
-                     "texte_adapte_probable": r["texte_adapte_probable"]},
-        "script": "efr/controles.py", "version_script": version_script(),
+        "controle": NOM,
+        "statut": "execute",
+        "resultat": {
+            "statut": "echoue" if r["reprises"] else ("vide" if not r["paires"] else "reussi"),
+            "affirmations_examinees": len(r["paires"]),
+            "reprises": r["reprises"],
+            "texte_adapte_probable": r["texte_adapte_probable"],
+        },
+        "script": "efr/controles.py",
+        "version_script": version_script(),
         "parametres": {"seuil_mots": SEUIL_MOTS, "seuil_proximite": SEUIL_PROXIMITE},
         "document": {"url": url, "empreinte": empreinte(texte_document), "taille": len(texte_document.encode("utf-8"))},
         "chemins_examines": sorted(c for c, _ in r["paires"]),
         "empreinte_affirmations": empreinte_affirmations(r["paires"]),
-        "profil": profil_empreinte, "registre": registre_empreinte,
+        "profil": profil_empreinte,
+        "registre": registre_empreinte,
         "date": dt.date.today().isoformat(),
     }
     controles = fiche.setdefault("execution", {}).setdefault("controles", [])
@@ -107,21 +112,26 @@ def tracer(fiche: dict, texte_document: str, url: str, profil_empreinte: str | N
 def declarer_non_execute(fiche: dict, url: str, motif: str) -> None:
     controles = fiche.setdefault("execution", {}).setdefault("controles", [])
     controles[:] = [c for c in controles if not (c.get("controle") == NOM and (c.get("document") or {}).get("url") == url)]
-    controles.append({"controle": NOM, "statut": "non_execute", "document": {"url": url}, "motif": motif,
-                      "date": dt.date.today().isoformat()})
+    controles.append(
+        {"controle": NOM, "statut": "non_execute", "document": {"url": url}, "motif": motif, "date": dt.date.today().isoformat()}
+    )
 
 
 def documents_a_controler(fiche: dict) -> set[str]:
     """Documents secondaires dont la fiche reprend du contenu : ils exigent un contrôle."""
-    return {a["url"] for _, _, _, a in affirmations_de_champs(fiche)
-            if a.get("url") and nature(a) == "secondaire" and (a.get("reutilisation") or {}).get("contenu_repris", True)}
+    return {
+        a["url"]
+        for _, _, _, a in affirmations_de_champs(fiche)
+        if a.get("url") and nature(a) == "secondaire" and (a.get("reutilisation") or {}).get("contenu_repris", True)
+    }
 
 
 def verifier_traces(fiche: dict) -> list[str]:
     """Écarts : contrôle absent, périmé, vide, échoué ou déclaré sans trace complète."""
     ecarts = []
-    traces = {(c.get("document") or {}).get("url"): c for c in (fiche.get("execution") or {}).get("controles", [])
-              if c.get("controle") == NOM}
+    traces = {
+        (c.get("document") or {}).get("url"): c for c in (fiche.get("execution") or {}).get("controles", []) if c.get("controle") == NOM
+    }
     for url in sorted(documents_a_controler(fiche)):
         c = traces.get(url)
         if c is None:

@@ -1,0 +1,2550 @@
+{
+  "id": "EFF-TAXREF-60479",
+  "etat": "fiche_partielle",
+  "identite": {
+    "nom_retenu": "Pipistrellus pipistrellus",
+    "auteur": "(Schreber, 1774)",
+    "annee": 1774,
+    "rang": "ES",
+    "classification": {
+      "phylum": "Chordata",
+      "classe": "Mammalia",
+      "ordre": "Chiroptera",
+      "famille": "Vespertilionidae"
+    },
+    "noms_vernaculaires": [
+      "Pipistrelle commune"
+    ],
+    "synonymes": [
+      {
+        "nom": "Pipistrellus brachyotos",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus flavescens",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus genei",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus limbatus",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus melanopterus",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus murinus",
+        "auteur": "Gray",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Pipistrellus nigricans",
+        "auteur": "Bonaparte",
+        "source": "TAXREF v18"
+      },
+      {
+        "nom": "Vespertilio pipistrellus",
+        "auteur": "Schreber, 1774",
+        "source": "Wikipédia (fr et en), combinaison originale ; citée d'après le MDD et Schreber 1775 (complément, non confirmé par une source de référence ouverte)"
+      }
+    ],
+    "identifiants_externes": {
+      "taxref": {
+        "cd_nom": "60479",
+        "cd_ref": "60479",
+        "version": "18"
+      },
+      "catalogue_of_life": {
+        "id": "6VKNS",
+        "jeu": "3LR",
+        "version": "2026-11-11"
+      },
+      "gbif": {
+        "usageKey": 5218465,
+        "statut": "ACCEPTED"
+      }
+    },
+    "preuves": [
+      {
+        "source": "TAXREF v18, export officiel (TAXREFv18.txt)",
+        "origine": "TAXREF v18 (MNHN, PatriNat)",
+        "url": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+        "date_ou_version": "TAXREF v18 (fichiers du 2025-01-09)",
+        "etat": "documente",
+        "reutilisation": {
+          "licence": "Licence Ouverte 2.0 (Etalab)",
+          "contenu_repris": true
+        },
+        "consulte_le": "2026-11-27",
+        "valeur": "Pipistrellus pipistrellus (Schreber, 1774), rang espèce, nom retenu (CD_NOM = CD_REF = 60479) ; sous-espèce nominale P. p. pipistrellus (CD_NOM 60481) rattachée"
+      },
+      {
+        "source": "Catalogue of Life via ChecklistBank (jeu 3LR)",
+        "origine": "Catalogue of Life",
+        "url": "https://api.checklistbank.org/dataset/3LR/nameusage/search?q=Pipistrellus%20pipistrellus",
+        "date_ou_version": "2026-11-11",
+        "etat": "documente",
+        "reutilisation": {
+          "licence": "CC BY 4.0",
+          "contenu_repris": true
+        },
+        "consulte_le": "2026-11-27",
+        "valeur": "Pipistrellus pipistrellus (Schreber, 1774), nom accepté, identifiant 6VKNS"
+      }
+    ]
+  },
+  "presence": {
+    "territoire": "France métropolitaine, Corse comprise",
+    "qualification": "etablie",
+    "origine": "indigene",
+    "code_source": {
+      "referentiel": "TAXREF v18",
+      "colonne": "FR",
+      "code": "P",
+      "signification": "Présent (indigène ou indéterminé)"
+    },
+    "preuves": [
+      {
+        "source": "TAXREF v18, export officiel (TAXREFv18.txt)",
+        "origine": "TAXREF v18 (MNHN, PatriNat)",
+        "url": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+        "date_ou_version": "TAXREF v18 (fichiers du 2025-01-09)",
+        "etat": "documente",
+        "reutilisation": {
+          "licence": "Licence Ouverte 2.0 (Etalab)",
+          "contenu_repris": true
+        },
+        "consulte_le": "2026-11-27",
+        "valeur": "Colonne FR (France hexagonale et Corse) : code P, présent (indigène ou indéterminé)",
+        "territoire": "France hexagonale et Corse"
+      }
+    ]
+  },
+  "admission": {
+    "voie": "taxref",
+    "motif": "TAXREF v18 : espèce au nom retenu, colonne FR code P (Présent, indigène ou indéterminé), code admis par la table de correspondance v18",
+    "date": "2026-11-27"
+  },
+  "familles": {
+    "reconnaissance": {
+      "recherche": "recherche_partielle",
+      "justification": "Synthèse HMW 2019 lue ; ouvrages de détermination européens (Dietz et al.) et clés françaises non accessibles pendant cette exécution.",
+      "champs": {
+        "dimensions": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "masse": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "pelage_et_peau": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "criteres_distinctifs": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "formule_dentaire": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeur_synthese": []
+        },
+        "caryotype": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "especes_proches_et_limites": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "critères de terrain des ouvrages européens (Dietz et al.); variations selon l'âge"
+    },
+    "repartition": {
+      "recherche": "recherche_partielle",
+      "justification": "Aire mondiale et présence métropolitaine documentées ; atlas national et régionaux des chiroptères (SFEPM, INPN) inaccessibles.",
+      "champs": {
+        "presence_metropole": {
+          "affirmations": [
+            {
+              "source": "TAXREF v18, export officiel (TAXREFv18.txt)",
+              "origine": "TAXREF v18 (MNHN, PatriNat)",
+              "url": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+              "date_ou_version": "TAXREF v18 (fichiers du 2025-01-09)",
+              "etat": "documente",
+              "reutilisation": {
+                "licence": "Licence Ouverte 2.0 (Etalab)",
+                "decision": "autorise_sous_conditions",
+                "ressource": "taxref",
+                "jeu_origine": "taxref:v18",
+                "contenu_repris": true,
+                "motif": "TAXREF v18 (MNHN-PatriNat), export officiel : faits du référentiel, sous la même licence",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": "MNHN-PatriNat, TAXREF v18",
+                  "producteur": "MNHN-PatriNat (OFB, MNHN, CNRS, IRD)",
+                  "titre": "TAXREF v18 (MNHN, PatriNat)",
+                  "source_stable": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+                  "jeu_version": "18",
+                  "date_consultation": "2026-11-27",
+                  "licence": "Licence Ouverte 2.0",
+                  "lien_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "reference",
+              "territoire": "France hexagonale et Corse",
+              "valeur": "Présente et indigène (ou d'origine indéterminée) en France hexagonale et en Corse : code P de la colonne FR"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "TAXREF v18 (MNHN, PatriNat)",
+              "attribution": true,
+              "forme_attribution": "MNHN-PatriNat, TAXREF v18",
+              "producteur": "MNHN-PatriNat (OFB, MNHN, CNRS, IRD)",
+              "titre": "TAXREF v18 (MNHN, PatriNat)",
+              "source_stable": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip",
+              "jeu_version": "18",
+              "date_consultation": "2026-11-27",
+              "licence": "Licence Ouverte 2.0",
+              "lien_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "taxref"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "france"
+              },
+              "valeur": "Présente et indigène (ou d'origine indéterminée) en France hexagonale et en Corse : code P de la colonne FR",
+              "formulations": [],
+              "origines": [
+                "taxref v18 mnhn patrinat"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "france : Présente et indigène (ou d'origine indéterminée) en France hexagonale et en Corse : code P de la colonne FR"
+          ]
+        },
+        "aire_mondiale": {
+          "affirmations": [
+            {
+              "source": "Plazi, traitements « Order Chiroptera » (Mammal Species of the World), lus via l'API GBIF",
+              "origine": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "url": "https://api.gbif.org/v1/species/5218465/descriptions",
+              "date_ou_version": "2005 (MSW3)",
+              "reutilisation": {
+                "licence": "CC0 1.0 (Plazi)",
+                "decision": "autorise_sous_conditions",
+                "ressource": "gbif",
+                "jeu_origine": "gbif:https://api.gbif.org/v1/species/5218465/descriptions",
+                "contenu_repris": true,
+                "motif": "licence de l'élément (CC0 1.0) compatible avec l'usage",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": null,
+                  "producteur": "Fournisseurs de chaque jeu",
+                  "titre": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+                  "source_stable": "https://api.gbif.org/v1/species/5218465/descriptions",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "CC0 1.0",
+                  "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "reference",
+              "territoire": "aire mondiale (MSW3)",
+              "valeur": "Îles Britanniques, sud de la Scandinavie, Europe de l'Ouest jusqu'à la Volga et au Caucase, Maroc, Asie Mineure et Israël jusqu'au Cachemire, au Kazakhstan et au Xinjiang (synthèse antérieure à la séparation de P. pygmaeus)",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "attribution": true,
+              "forme_attribution": null,
+              "producteur": "Fournisseurs de chaque jeu",
+              "titre": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "source_stable": "https://api.gbif.org/v1/species/5218465/descriptions",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "CC0 1.0",
+              "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "gbif"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "aire mondiale msw3"
+              },
+              "valeur": "Îles Britanniques, sud de la Scandinavie, Europe de l'Ouest jusqu'à la Volga et au Caucase, Maroc, Asie Mineure et Israël jusqu'au Cachemire, au Kazakhstan et au Xinjiang (synthèse antérieure à la séparation de P. pygmaeus)",
+              "formulations": [],
+              "origines": [
+                "simmons:2005"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "aire mondiale msw3 : Îles Britanniques, sud de la Scandinavie, Europe de l'Ouest jusqu'à la Volga et au Caucase, Maroc, Asie Mineure et Israël jusqu'au Cachemire, au Kazakhstan et au Xinjiang (synthèse antérieure à la séparation de P. pygmaeus)"
+          ]
+        },
+        "localite_type": {
+          "affirmations": [
+            {
+              "source": "Plazi, traitements « Order Chiroptera » (Mammal Species of the World), lus via l'API GBIF",
+              "origine": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "url": "https://api.gbif.org/v1/species/5218465/descriptions",
+              "date_ou_version": "2005 (MSW3)",
+              "reutilisation": {
+                "licence": "CC0 1.0 (Plazi)",
+                "decision": "autorise_sous_conditions",
+                "ressource": "gbif",
+                "jeu_origine": "gbif:https://api.gbif.org/v1/species/5218465/descriptions",
+                "contenu_repris": true,
+                "motif": "licence de l'élément (CC0 1.0) compatible avec l'usage",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": null,
+                  "producteur": "Fournisseurs de chaque jeu",
+                  "titre": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+                  "source_stable": "https://api.gbif.org/v1/species/5218465/descriptions",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "CC0 1.0",
+                  "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "reference",
+              "territoire": "localité type",
+              "valeur": "France",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "attribution": true,
+              "forme_attribution": null,
+              "producteur": "Fournisseurs de chaque jeu",
+              "titre": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd.",
+              "source_stable": "https://api.gbif.org/v1/species/5218465/descriptions",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "CC0 1.0",
+              "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "gbif"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "localite type"
+              },
+              "valeur": "France",
+              "formulations": [],
+              "origines": [
+                "simmons:2005"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "localite type : France"
+          ]
+        },
+        "lignees_genetiques": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "abondance_france": {
+          "affirmations": [
+            {
+              "source": "Wikipédia (fr), article Pipistrellus pipistrellus (wikitexte)",
+              "origine": "Wikipédia (fr), sans référence citée pour cette phrase",
+              "url": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+              "date_ou_version": "version consultée le 2026-11-27",
+              "reutilisation": {
+                "licence": "CC BY-SA 4.0",
+                "decision": "autorise",
+                "ressource": "wikipedia",
+                "jeu_origine": "wikipedia:fr",
+                "contenu_repris": true,
+                "motif": "Wikipédia (toutes langues) : faits non protégés par le droit d'auteur ; les contributeurs renoncent aux droits sui generis qu'ils détiennent (conditions Wikimedia, §7a) — cette renonciation ne couvre que leurs propres droits",
+                "obligations": {
+                  "attribution": false,
+                  "forme_attribution": "citation recommandée : page et date",
+                  "producteur": "Contributeurs de Wikipédia (historique de chaque page)",
+                  "titre": "Wikipédia (fr), sans référence citée pour cette phrase",
+                  "source_stable": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence exigée pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "complement",
+              "reference_citee": false,
+              "territoire": "France",
+              "valeur": "Espèce fréquente dans toute la France, Corse incluse, y compris en altitude",
+              "etat": "incertain",
+              "nature_source": "secondaire"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "incertain",
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "france"
+              },
+              "valeur": "Espèce fréquente dans toute la France, Corse incluse, y compris en altitude",
+              "formulations": [],
+              "origines": [],
+              "nature_preuve": "secondaire",
+              "limites": [
+                "source secondaire sans ouvrage cité identifiable"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "nature_preuve": "secondaire",
+          "valeur_synthese": [
+            "france : Espèce fréquente dans toute la France, Corse incluse, y compris en altitude"
+          ]
+        }
+      },
+      "prochaine_piste": "atlas national et régionaux; répartition fine en Corse"
+    },
+    "habitats": {
+      "recherche": "recherche_partielle",
+      "justification": "Synthèse mondiale lue ; études françaises d'habitat non consultées (HAL et revues inaccessibles).",
+      "champs": {
+        "milieux": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "altitude": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "types_de_gites": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "milieux_de_chasse": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "études d'habitat en France; usage saisonnier détaillé"
+    },
+    "alimentation": {
+      "recherche": "recherche_partielle",
+      "justification": "Régime documenté par la synthèse HMW ; études françaises de régime (analyse de guano, métabarcodage) non consultées.",
+      "champs": {
+        "regime": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "methode_de_chasse": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "régime en France (guano, métabarcodage); variations saisonnières"
+    },
+    "reproduction": {
+      "recherche": "recherche_partielle",
+      "justification": "Calendrier général issu de HMW ; calendrier territorialisé pour la France non trouvé dans les sources accessibles ; publication de Sachteleben & von Helversen (PDF) refusée par le proxy.",
+      "champs": {
+        "maturite_sexuelle": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "accouplement": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "territoire_de_parade": {
+          "affirmations": [
+            {
+              "source": "Wikipédia (fr), article Pipistrellus pipistrellus (wikitexte)",
+              "origine": "Sachteleben J. & von Helversen O. 2006. Songflight behaviour and mating system of the pipistrelle bat (Pipistrellus pipistrellus) in an urban habitat. Acta Chiropterologica 8(2) : 391-401",
+              "url": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+              "date_ou_version": "version consultée le 2026-11-27",
+              "reutilisation": {
+                "licence": "CC BY-SA 4.0",
+                "decision": "autorise",
+                "ressource": "wikipedia",
+                "jeu_origine": "wikipedia:fr",
+                "contenu_repris": true,
+                "motif": "Wikipédia (toutes langues) : faits non protégés par le droit d'auteur ; les contributeurs renoncent aux droits sui generis qu'ils détiennent (conditions Wikimedia, §7a) — cette renonciation ne couvre que leurs propres droits",
+                "obligations": {
+                  "attribution": false,
+                  "forme_attribution": "citation recommandée : page et date",
+                  "producteur": "Contributeurs de Wikipédia (historique de chaque page)",
+                  "titre": "Sachteleben J. & von Helversen O. 2006. Songflight behaviour and mating system of the pipistrelle bat (Pipistrellus pipistrellus) in an urban habitat. Acta Chiropterologica 8(2) : 391-401",
+                  "source_stable": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence exigée pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "complement",
+              "reference_citee": true,
+              "territoire": "Bayreuth (Allemagne), milieu urbain",
+              "stade_ou_saison": "mi-juillet à fin octobre",
+              "valeur": "Territoires de parade d'environ 200 m de diamètre, tenus de mi-juillet à fin octobre, rapprochés en centre-ville sans se chevaucher",
+              "etat": "documente",
+              "nature_source": "secondaire"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "bayreuth allemagne milieu urbain",
+                "stade_ou_saison": "mi-juillet a fin octobre"
+              },
+              "valeur": "Territoires de parade d'environ 200 m de diamètre, tenus de mi-juillet à fin octobre, rapprochés en centre-ville sans se chevaucher",
+              "formulations": [],
+              "origines": [
+                "sachteleben:2006"
+              ],
+              "nature_preuve": "secondaire",
+              "limites": [
+                "ouvrage cité par une source secondaire, non consulté"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "nature_preuve": "secondaire",
+          "valeur_synthese": [
+            "bayreuth allemagne milieu urbain, mi-juillet a fin octobre : Territoires de parade d'environ 200 m de diamètre, tenus de mi-juillet à fin octobre, rapprochés en centre-ville sans se chevaucher"
+          ]
+        },
+        "colonies_de_mise_bas": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "portee_et_mise_bas": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "hybridation": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "calendrier territorialisé en France; gestation, stockage du sperme (source spécifique)"
+    },
+    "developpement": {
+      "recherche": "recherche_partielle",
+      "justification": "Données générales HMW ; pas de données de baguage françaises consultées.",
+      "champs": {
+        "envol_des_jeunes": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "longevite": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "croissance; données de baguage françaises; distinction sauvage/captivité de la longévité"
+    },
+    "comportements": {
+      "recherche": "recherche_partielle",
+      "justification": "Synthèse HMW lue ; publications originales sur la parade et le swarming inaccessibles.",
+      "champs": {
+        "domaine_vital_et_deplacements": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "sociabilite": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "vol": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "ecolocation": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "cris_sociaux": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "territorialité mesurée en France"
+    },
+    "activite": {
+      "recherche": "recherche_partielle",
+      "justification": "Rythme journalier et saisons documentés par HMW ; dates d'hibernation en France seulement par un complément.",
+      "champs": {
+        "activite_journaliere": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "hibernation": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "statut_migratoire": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "dates d'hibernation en France; influence de la température"
+    },
+    "interactions": {
+      "recherche": "recherche_partielle",
+      "justification": "Prédateurs et parasites non documentés par les sources de référence accessibles.",
+      "champs": {
+        "competition": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "predateurs": {
+          "affirmations": [
+            {
+              "source": "Wikipédia (fr), article Pipistrellus pipistrellus (wikitexte)",
+              "origine": "Wikipédia (fr), sans référence citée pour cette phrase",
+              "url": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+              "date_ou_version": "version consultée le 2026-11-27",
+              "reutilisation": {
+                "licence": "CC BY-SA 4.0",
+                "decision": "autorise",
+                "ressource": "wikipedia",
+                "jeu_origine": "wikipedia:fr",
+                "contenu_repris": true,
+                "motif": "Wikipédia (toutes langues) : faits non protégés par le droit d'auteur ; les contributeurs renoncent aux droits sui generis qu'ils détiennent (conditions Wikimedia, §7a) — cette renonciation ne couvre que leurs propres droits",
+                "obligations": {
+                  "attribution": false,
+                  "forme_attribution": "citation recommandée : page et date",
+                  "producteur": "Contributeurs de Wikipédia (historique de chaque page)",
+                  "titre": "Wikipédia (fr), sans référence citée pour cette phrase",
+                  "source_stable": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence exigée pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "niveau": "complement",
+              "reference_citee": false,
+              "valeur": "Le chat et la Fouine sont cités comme prédateurs susceptibles d'atteindre les gîtes",
+              "etat": "incertain",
+              "nature_source": "secondaire"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "incertain",
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {},
+              "valeur": "Le chat et la Fouine sont cités comme prédateurs susceptibles d'atteindre les gîtes",
+              "formulations": [],
+              "origines": [],
+              "nature_preuve": "secondaire",
+              "limites": [
+                "source secondaire sans ouvrage cité identifiable"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "nature_preuve": "secondaire",
+          "valeur_synthese": [
+            "Le chat et la Fouine sont cités comme prédateurs susceptibles d'atteindre les gîtes"
+          ]
+        }
+      },
+      "prochaine_piste": "prédateurs (source de référence); parasites; rôle écologique"
+    },
+    "conservation": {
+      "recherche": "recherche_partielle",
+      "justification": "Liste rouge France 2017 lue. Textes de protection (Légifrance, EUR-Lex) et Liste rouge mondiale (iucnredlist.org) inaccessibles : protection juridique non renseignée, jamais déduite de la menace. Listes rouges régionales non consultées.",
+      "champs": {
+        "liste_rouge_france": {
+          "affirmations": [
+            {
+              "source": "UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF)",
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "url": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "date_ou_version": "2017",
+              "reutilisation": {
+                "licence": "Droits réservés (UICN France) ; seuls catégorie, tendance et faits sont repris",
+                "decision": "autorise_sous_conditions",
+                "ressource": "uicn_france",
+                "jeu_origine": "liste_rouge:https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                "contenu_repris": true,
+                "motif": "Listes rouges nationales et régionales (UICN Comité français et partenaires) : catégorie et critères d'une évaluation publiée, cités avec leur référence ; les textes des rapports et les photos sont protégés (mentions légales)",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": "référence complète de l'évaluation",
+                  "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+                  "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+                  "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "territoire": "France métropolitaine",
+              "niveau": "reference",
+              "population": "population métropolitaine",
+              "valeur": "NT (Quasi menacée)",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "attribution": true,
+              "forme_attribution": "référence complète de l'évaluation",
+              "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+              "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "aucune licence pour des faits",
+              "lien_licence": null,
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "uicn_france"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "france",
+                "population": "population metropolitaine"
+              },
+              "valeur": "NT (Quasi menacée)",
+              "formulations": [],
+              "origines": [
+                "uicn:2017"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "france, population metropolitaine : NT (Quasi menacée)"
+          ]
+        },
+        "tendance_france": {
+          "affirmations": [
+            {
+              "source": "UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF)",
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "url": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "date_ou_version": "2017",
+              "reutilisation": {
+                "licence": "Droits réservés (UICN France) ; seuls catégorie, tendance et faits sont repris",
+                "decision": "autorise_sous_conditions",
+                "ressource": "uicn_france",
+                "jeu_origine": "liste_rouge:https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                "contenu_repris": true,
+                "motif": "Listes rouges nationales et régionales (UICN Comité français et partenaires) : catégorie et critères d'une évaluation publiée, cités avec leur référence ; les textes des rapports et les photos sont protégés (mentions légales)",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": "référence complète de l'évaluation",
+                  "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+                  "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+                  "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "territoire": "France métropolitaine",
+              "niveau": "reference",
+              "valeur": "En diminution (symbole de tendance du tableau de la Liste rouge)",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "attribution": true,
+              "forme_attribution": "référence complète de l'évaluation",
+              "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+              "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "aucune licence pour des faits",
+              "lien_licence": null,
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "uicn_france"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "france"
+              },
+              "valeur": "En diminution (symbole de tendance du tableau de la Liste rouge)",
+              "formulations": [],
+              "origines": [
+                "uicn:2017"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "france : En diminution (symbole de tendance du tableau de la Liste rouge)"
+          ]
+        },
+        "liste_rouge_mondiale": {
+          "affirmations": [
+            {
+              "source": "UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF)",
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "url": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "date_ou_version": "2017",
+              "reutilisation": {
+                "licence": "Droits réservés (UICN France) ; seuls catégorie, tendance et faits sont repris",
+                "decision": "autorise_sous_conditions",
+                "ressource": "uicn_france",
+                "jeu_origine": "liste_rouge:https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                "contenu_repris": true,
+                "motif": "Listes rouges nationales et régionales (UICN Comité français et partenaires) : catégorie et critères d'une évaluation publiée, cités avec leur référence ; les textes des rapports et les photos sont protégés (mentions légales)",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": "référence complète de l'évaluation",
+                  "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+                  "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+                  "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "territoire": "monde",
+              "niveau": "reference",
+              "valeur": "LC (Préoccupation mineure), telle que reportée dans le tableau de la Liste rouge France 2017",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "attribution": true,
+              "forme_attribution": "référence complète de l'évaluation",
+              "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+              "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "aucune licence pour des faits",
+              "lien_licence": null,
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "uicn_france"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "monde"
+              },
+              "valeur": "LC (Préoccupation mineure), telle que reportée dans le tableau de la Liste rouge France 2017",
+              "formulations": [],
+              "origines": [
+                "uicn:2017"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "monde : LC (Préoccupation mineure), telle que reportée dans le tableau de la Liste rouge France 2017"
+          ]
+        },
+        "menaces": {
+          "affirmations": [
+            {
+              "source": "UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF)",
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "url": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "date_ou_version": "2017",
+              "reutilisation": {
+                "licence": "Droits réservés (UICN France) ; seuls catégorie, tendance et faits sont repris",
+                "decision": "autorise_sous_conditions",
+                "ressource": "uicn_france",
+                "jeu_origine": "liste_rouge:https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                "contenu_repris": true,
+                "motif": "Listes rouges nationales et régionales (UICN Comité français et partenaires) : catégorie et critères d'une évaluation publiée, cités avec leur référence ; les textes des rapports et les photos sont protégés (mentions légales)",
+                "obligations": {
+                  "attribution": true,
+                  "forme_attribution": "référence complète de l'évaluation",
+                  "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+                  "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+                  "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+                  "jeu_version": null,
+                  "date_consultation": "2026-11-27",
+                  "licence": "aucune licence pour des faits",
+                  "lien_licence": null,
+                  "mention_modification": false,
+                  "partage_identique": false,
+                  "perimetre": "contenu repris",
+                  "usage_non_commercial_seulement": false
+                }
+              },
+              "consulte_le": "2026-11-27",
+              "territoire": "France métropolitaine",
+              "niveau": "reference",
+              "valeur": "L'usage important de pesticides réduit les insectes dont elle se nourrit ; l'espèce est citée parmi les mammifères encore répandus mais en net déclin.",
+              "etat": "documente"
+            }
+          ],
+          "historique_valeurs": [],
+          "etat": "documente",
+          "origines_independantes": 1,
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [
+            {
+              "origine": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "attribution": true,
+              "forme_attribution": "référence complète de l'évaluation",
+              "producteur": "UICN Comité français, PatriNat, sociétés savantes",
+              "titre": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine",
+              "source_stable": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+              "jeu_version": null,
+              "date_consultation": "2026-11-27",
+              "licence": "aucune licence pour des faits",
+              "lien_licence": null,
+              "mention_modification": false,
+              "partage_identique": false,
+              "perimetre": "contenu repris",
+              "usage_non_commercial_seulement": false,
+              "ressource": "uicn_france"
+            }
+          ],
+          "chercher_alternative": false,
+          "valeurs": [
+            {
+              "contexte": {
+                "territoire": "france"
+              },
+              "valeur": "L'usage important de pesticides réduit les insectes dont elle se nourrit ; l'espèce est citée parmi les mammifères encore répandus mais en net déclin.",
+              "formulations": [],
+              "origines": [
+                "uicn:2017"
+              ],
+              "nature_preuve": "inconnue",
+              "limites": [
+                "nature du document non renseignée"
+              ],
+              "partielle": false
+            }
+          ],
+          "divergences": [],
+          "valeur_synthese": [
+            "france : L'usage important de pesticides réduit les insectes dont elle se nourrit ; l'espèce est citée parmi les mammifères encore répandus mais en net déclin."
+          ]
+        },
+        "actions": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "protection_juridique": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeur_synthese": []
+        },
+        "sensibilite_diffusion": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": false,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "protection juridique (arrêté du 23 avril 2007, Directive Habitats annexe IV, Convention de Berne) — textes inaccessibles; évaluation mondiale UICN la plus récente; listes rouges régionales; tendances Vigie-Chiro"
+    },
+    "observation_respectueuse": {
+      "recherche": "recherche_partielle",
+      "justification": "Critères de détection acoustique et risques de dérangement documentés ; aucune recommandation d'observation propre à l'espèce trouvée : aucune n'est formulée.",
+      "champs": {
+        "detection_acoustique": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "confusions": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "periode_d_observation": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        },
+        "risques_de_derangement": {
+          "affirmations": [],
+          "historique_valeurs": [],
+          "etat": "non_renseigne",
+          "valeurs": [],
+          "divergences": [],
+          "references_sans_reprise": [
+            {
+              "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+              "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+              "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+              "decision": "indetermine",
+              "motif": "source absente du registre : droits non établis"
+            }
+          ],
+          "alertes": [],
+          "obligations": [],
+          "chercher_alternative": true,
+          "valeur_synthese": []
+        }
+      },
+      "prochaine_piste": "précautions documentées par les associations (SFEPM, plan national d'actions)"
+    }
+  },
+  "couverture": {
+    "date": "2026-11-27",
+    "passe_terminee": true,
+    "point_de_reprise": [],
+    "familles": {
+      "reconnaissance": {
+        "documentes": [
+          "dimensions",
+          "masse",
+          "pelage_et_peau",
+          "criteres_distinctifs",
+          "caryotype",
+          "especes_proches_et_limites"
+        ],
+        "lacunes": [
+          "critères de terrain des ouvrages européens (Dietz et al.)",
+          "variations selon l'âge"
+        ]
+      },
+      "repartition": {
+        "documentes": [
+          "presence_metropole",
+          "aire_mondiale",
+          "localite_type",
+          "lignees_genetiques",
+          "abondance_france"
+        ],
+        "lacunes": [
+          "atlas national et régionaux",
+          "répartition fine en Corse"
+        ]
+      },
+      "habitats": {
+        "documentes": [
+          "milieux",
+          "altitude",
+          "types_de_gites",
+          "milieux_de_chasse"
+        ],
+        "lacunes": [
+          "études d'habitat en France",
+          "usage saisonnier détaillé"
+        ]
+      },
+      "alimentation": {
+        "documentes": [
+          "regime",
+          "methode_de_chasse"
+        ],
+        "lacunes": [
+          "régime en France (guano, métabarcodage)",
+          "variations saisonnières"
+        ]
+      },
+      "reproduction": {
+        "documentes": [
+          "maturite_sexuelle",
+          "accouplement",
+          "territoire_de_parade",
+          "colonies_de_mise_bas",
+          "portee_et_mise_bas",
+          "hybridation"
+        ],
+        "lacunes": [
+          "calendrier territorialisé en France",
+          "gestation, stockage du sperme (source spécifique)"
+        ]
+      },
+      "developpement": {
+        "documentes": [
+          "envol_des_jeunes",
+          "longevite"
+        ],
+        "lacunes": [
+          "croissance",
+          "données de baguage françaises",
+          "distinction sauvage/captivité de la longévité"
+        ]
+      },
+      "comportements": {
+        "documentes": [
+          "domaine_vital_et_deplacements",
+          "sociabilite",
+          "vol",
+          "ecolocation",
+          "cris_sociaux"
+        ],
+        "lacunes": [
+          "territorialité mesurée en France"
+        ]
+      },
+      "activite": {
+        "documentes": [
+          "activite_journaliere",
+          "hibernation",
+          "statut_migratoire"
+        ],
+        "lacunes": [
+          "dates d'hibernation en France",
+          "influence de la température"
+        ]
+      },
+      "interactions": {
+        "documentes": [
+          "competition",
+          "predateurs"
+        ],
+        "lacunes": [
+          "prédateurs (source de référence)",
+          "parasites",
+          "rôle écologique"
+        ]
+      },
+      "conservation": {
+        "documentes": [
+          "liste_rouge_france",
+          "tendance_france",
+          "liste_rouge_mondiale",
+          "menaces",
+          "actions"
+        ],
+        "lacunes": [
+          "protection juridique (arrêté du 23 avril 2007, Directive Habitats annexe IV, Convention de Berne) — textes inaccessibles",
+          "évaluation mondiale UICN la plus récente",
+          "listes rouges régionales",
+          "tendances Vigie-Chiro"
+        ]
+      },
+      "observation_respectueuse": {
+        "documentes": [
+          "detection_acoustique",
+          "confusions",
+          "periode_d_observation",
+          "risques_de_derangement"
+        ],
+        "lacunes": [
+          "précautions documentées par les associations (SFEPM, plan national d'actions)"
+        ]
+      }
+    }
+  },
+  "historique": [
+    {
+      "date": "2026-11-27",
+      "decision": "creer_fiche",
+      "motif": "Admission voie TAXREF (code FR = P) ; nom fourni « Pipistrelle commune » = nom vernaculaire TAXREF unique",
+      "sources": [
+        "TAXREF v18"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "decision": "enrichir",
+      "motif": "Passe d'enrichissement complète sur les 11 familles ; lacunes listées",
+      "sources": [
+        "Liste rouge France 2017",
+        "HMW vol. 9 (Plazi)",
+        "MSW3 (Plazi)",
+        "Wikipédia fr/en (complément)"
+      ]
+    }
+  ],
+  "execution": {
+    "date": "2026-11-27",
+    "version_skill": "0.1.0",
+    "requete": "Pipistrelle commune",
+    "sources_consultees": [
+      {
+        "source": "TAXREF, export officiel local",
+        "version": "18",
+        "url": "https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip"
+      },
+      {
+        "source": "Catalogue of Life via ChecklistBank (jeu 3LR)",
+        "version": "2026-11-11",
+        "url": "https://api.checklistbank.org/dataset/3LR"
+      },
+      {
+        "source": "GBIF, backbone (species/match)",
+        "version": "consulté le 2026-11-27",
+        "url": "https://api.gbif.org/v1/species/match?name=Pipistrellus%20pipistrellus"
+      },
+      {
+        "source": "Plazi : HMW vol. 9 (2019) et MSW3 (2005), traitements lus via l'API GBIF",
+        "version": "2019 / 2005",
+        "url": "https://api.gbif.org/v1/species/5218465/descriptions"
+      },
+      {
+        "source": "UICN France et al., Liste rouge des mammifères de France métropolitaine",
+        "version": "2017",
+        "url": "https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf"
+      },
+      {
+        "source": "Wikipédia (fr) Pipistrellus pipistrellus, wikitexte (complément)",
+        "version": "2026-11-27",
+        "url": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw"
+      },
+      {
+        "source": "Wikipédia (en) Common pipistrelle, wikitexte (complément)",
+        "version": "2026-11-27",
+        "url": "https://en.wikipedia.org/w/index.php?title=Common_pipistrelle&action=raw"
+      },
+      {
+        "source": "Wikidata Q176901 (identifiants)",
+        "version": "2026-11-27",
+        "url": "https://www.wikidata.org/wiki/Q176901"
+      }
+    ],
+    "indisponibilites": [
+      {
+        "source": "Légifrance (arrêté du 23 avril 2007)",
+        "motif": "HTTP 403 (protection anti-robots), non contournée"
+      },
+      {
+        "source": "EUR-Lex (Directive 92/43/CEE)",
+        "motif": "connexion refusée par le proxy de l'environnement"
+      },
+      {
+        "source": "Liste rouge mondiale UICN (iucnredlist.org)",
+        "motif": "HTTP 403"
+      },
+      {
+        "source": "INPN, OpenObs, BDC Statuts, API TAXREF",
+        "motif": "hors ligne ou anti-robots (voir sources.md)"
+      },
+      {
+        "source": "HAL, SFEPM, plan national d'actions chiroptères, Vigie-Nature, EUROBATS, Conseil de l'Europe, EEA/EUNIS, Europe PMC",
+        "motif": "connexions refusées par le proxy de l'environnement (HTTP 403)"
+      },
+      {
+        "source": "Sachteleben & von Helversen 2006 (PDF pan-gmbh.com), clé Jussieu (abiris)",
+        "motif": "connexions refusées par le proxy"
+      },
+      {
+        "source": "EltonTraits (figshare), PanTHERIA (esapubs), Biodiversity Heritage Library, Plazi (site)",
+        "motif": "connexions refusées par le proxy"
+      }
+    ],
+    "controles": [
+      {
+        "controle": "similarite_textuelle",
+        "statut": "execute",
+        "resultat": {
+          "statut": "reussi",
+          "affirmations_examinees": 3,
+          "reprises": [],
+          "texte_adapte_probable": []
+        },
+        "script": "efr/controles.py",
+        "version_script": "d0442c3c7be4ca9f",
+        "parametres": {
+          "seuil_mots": 6,
+          "seuil_proximite": 0.3
+        },
+        "document": {
+          "url": "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw",
+          "empreinte": "9bfbf8705c28205435a0128705019d3c2cc0a6f92456d747a6d514e97ebb5360",
+          "taille": 22434
+        },
+        "chemins_examines": [
+          "/familles/interactions/champs/predateurs/affirmations[0]",
+          "/familles/repartition/champs/abondance_france/affirmations[0]",
+          "/familles/reproduction/champs/territoire_de_parade/affirmations[0]"
+        ],
+        "empreinte_affirmations": "2da76533116a732d9044ddcd9fd03c396bb02edf2998585e6316248dbaeea614",
+        "profil": null,
+        "registre": null,
+        "date": "2026-11-29"
+      }
+    ],
+    "usages": [
+      {
+        "jeu_origine": "taxref:v18",
+        "ressource": "taxref",
+        "operation": "reprise_de_fait",
+        "version": "TAXREF v18 (fichiers du 2025-01-09)",
+        "elements": [
+          "/familles/repartition/champs/presence_metropole/affirmations[0]"
+        ]
+      },
+      {
+        "jeu_origine": "gbif:https://api.gbif.org/v1/species/5218465/descriptions",
+        "ressource": "gbif",
+        "operation": "reprise_de_fait",
+        "version": "2005 (MSW3)",
+        "elements": [
+          "/familles/repartition/champs/aire_mondiale/affirmations[1]",
+          "/familles/repartition/champs/localite_type/affirmations[0]"
+        ]
+      },
+      {
+        "jeu_origine": "wikipedia:fr",
+        "ressource": "wikipedia",
+        "operation": "reprise_de_fait",
+        "version": "version consultée le 2026-11-27",
+        "elements": [
+          "/familles/repartition/champs/abondance_france/affirmations[0]",
+          "/familles/reproduction/champs/territoire_de_parade/affirmations[0]",
+          "/familles/interactions/champs/predateurs/affirmations[0]"
+        ]
+      },
+      {
+        "jeu_origine": "liste_rouge:https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf",
+        "ressource": "uicn_france",
+        "operation": "reprise_de_fait",
+        "version": "2017",
+        "elements": [
+          "/familles/conservation/champs/liste_rouge_france/affirmations[0]",
+          "/familles/conservation/champs/tendance_france/affirmations[0]",
+          "/familles/conservation/champs/liste_rouge_mondiale/affirmations[0]",
+          "/familles/conservation/champs/menaces/affirmations[0]"
+        ]
+      },
+      {
+        "jeu_origine": "inaturalist:photos",
+        "ressource": "iNaturalist",
+        "operation": "reproduction_d_image",
+        "version": null,
+        "elements": [
+          "/photos[0]"
+        ]
+      },
+      {
+        "jeu_origine": "inaturalist:photos",
+        "ressource": "iNaturalist",
+        "operation": "adaptation_d_image",
+        "version": null,
+        "elements": [
+          "/photos[1]"
+        ]
+      }
+    ],
+    "profil": {
+      "nom_projet": "projet-commercial",
+      "usage_commercial": true,
+      "empreinte": "76cb7a08645bb94a"
+    },
+    "registre": {
+      "verifie_le": "2026-11-28",
+      "empreinte": "8680486505305f59"
+    }
+  },
+  "photos": [
+    {
+      "source": "iNaturalist",
+      "url_page": null,
+      "url_image": "https://inaturalist-open-data.s3.amazonaws.com/photos/54139849/large.jpg",
+      "titre": "Photo iNaturalist 54139849",
+      "auteur": "Анатолий Озерной /Anatoly Ozernoy",
+      "licence": "cc-by-sa",
+      "licence_libelle": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "largeur": 2048,
+      "hauteur": 1536,
+      "qualite": "observation iNaturalist classée par votes (4 favoris)",
+      "credit": "Photo : Анатолий Озерной /Anatoly Ozernoy, CC BY-SA 4.0, via iNaturalist",
+      "verification": "observation iNaturalist « qualité recherche » : indice, pas une garantie",
+      "consulte_le": "2026-11-27",
+      "controle_visuel": {
+        "effectue": true,
+        "description": "Adulte posé sur un rebord, de face, oreilles et museau nets",
+        "animal_sujet_principal": true,
+        "net": true,
+        "vivant": true,
+        "milieu_naturel": true,
+        "sans_personne": true,
+        "sans_filigrane": true,
+        "sans_site_sensible": true,
+        "note": "contrôle visuel effectué le 2026-11-28 sur la planche des candidates ; critères ressaisis un par un"
+      },
+      "orientation_origine": "paysage",
+      "orientation": "paysage",
+      "identite": "indice",
+      "statut": "retenue",
+      "motif": "licence compatible, auteur crédité, dimensions suffisantes, indice d'identité « indice », contrôle visuel complet",
+      "recommandee": true,
+      "note": "lien vers l'observation retiré : sensibilité de l'espèce non établie comme nulle"
+    },
+    {
+      "source": "iNaturalist",
+      "url_page": null,
+      "url_image": "https://inaturalist-open-data.s3.amazonaws.com/photos/54139849/large.jpg",
+      "titre": "Photo iNaturalist 54139849",
+      "auteur": "Анатолий Озерной /Anatoly Ozernoy",
+      "licence": "cc-by-sa",
+      "licence_libelle": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "largeur": 2048,
+      "hauteur": 1536,
+      "qualite": "observation iNaturalist classée par votes (4 favoris)",
+      "credit": "Photo : Анатолий Озерной /Anatoly Ozernoy, CC BY-SA 4.0, via iNaturalist, recadrée",
+      "verification": "observation iNaturalist « qualité recherche » : indice, pas une garantie",
+      "consulte_le": "2026-11-27",
+      "controle_visuel": {
+        "effectue": true,
+        "description": "Même photo, recadrée sur l'animal",
+        "animal_sujet_principal": true,
+        "net": true,
+        "vivant": true,
+        "milieu_naturel": true,
+        "sans_personne": true,
+        "sans_filigrane": true,
+        "sans_site_sensible": true,
+        "note": "contrôle visuel effectué le 2026-11-28 sur la planche des candidates ; critères ressaisis un par un"
+      },
+      "recadrage": {
+        "x": 0.22,
+        "y": 0.0,
+        "largeur": 0.56,
+        "hauteur": 1.0
+      },
+      "orientation_origine": "paysage",
+      "orientation": "portrait",
+      "identite": "indice",
+      "statut": "retenue",
+      "motif": "licence compatible, auteur crédité, dimensions suffisantes, indice d'identité « indice », contrôle visuel complet",
+      "recommandee": true,
+      "note": "lien vers l'observation retiré : sensibilité de l'espèce non établie comme nulle"
+    }
+  ],
+  "aucune_photo_fiable": false,
+  "reutilisation_fiche": {
+    "profil": {
+      "nom_projet": "projet-commercial",
+      "usage_commercial": true
+    },
+    "attributions": [
+      {
+        "contenu": "/familles/repartition/champs/presence_metropole/affirmations[0]",
+        "texte": "TAXREF v18 (MNHN, PatriNat) — MNHN-PatriNat (OFB, MNHN, CNRS, IRD) — version 18 — TAXREF v18, export officiel (TAXREFv18.txt) — https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip — consulté le 2026-11-27 — licence Licence Ouverte 2.0",
+        "licence": "Licence Ouverte 2.0",
+        "lien_licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/repartition/champs/aire_mondiale/affirmations[0]",
+        "texte": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd. — Fournisseurs de chaque jeu — Plazi, traitements « Order Chiroptera » (Mammal Species of the World), lus via l'API GBIF — https://api.gbif.org/v1/species/5218465/descriptions — consulté le 2026-11-27 — licence CC0 1.0",
+        "licence": "CC0 1.0",
+        "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/repartition/champs/localite_type/affirmations[0]",
+        "texte": "Simmons N.B. 2005. Order Chiroptera. In Wilson & Reeder (dir.), Mammal Species of the World, 3e éd. — Fournisseurs de chaque jeu — Plazi, traitements « Order Chiroptera » (Mammal Species of the World), lus via l'API GBIF — https://api.gbif.org/v1/species/5218465/descriptions — consulté le 2026-11-27 — licence CC0 1.0",
+        "licence": "CC0 1.0",
+        "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/conservation/champs/liste_rouge_france/affirmations[0]",
+        "texte": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine — UICN Comité français, PatriNat, sociétés savantes — UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF) — https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf — consulté le 2026-11-27 — licence aucune licence pour des faits",
+        "licence": "aucune licence pour des faits",
+        "lien_licence": null,
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/conservation/champs/tendance_france/affirmations[0]",
+        "texte": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine — UICN Comité français, PatriNat, sociétés savantes — UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF) — https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf — consulté le 2026-11-27 — licence aucune licence pour des faits",
+        "licence": "aucune licence pour des faits",
+        "lien_licence": null,
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/conservation/champs/liste_rouge_mondiale/affirmations[0]",
+        "texte": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine — UICN Comité français, PatriNat, sociétés savantes — UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF) — https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf — consulté le 2026-11-27 — licence aucune licence pour des faits",
+        "licence": "aucune licence pour des faits",
+        "lien_licence": null,
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/familles/conservation/champs/menaces/affirmations[0]",
+        "texte": "UICN France, MNHN, SFEPM & ONCFS 2017, Liste rouge des mammifères de France métropolitaine — UICN Comité français, PatriNat, sociétés savantes — UICN France, MNHN, SFEPM & ONCFS (2017). La Liste rouge des espèces menacées en France – Mammifères de France métropolitaine (PDF) — https://uicn.fr/wp-content/uploads/2017/11/liste-rouge-mammiferes-de-france-metropolitaine.pdf — consulté le 2026-11-27 — licence aucune licence pour des faits",
+        "licence": "aucune licence pour des faits",
+        "lien_licence": null,
+        "modification": false,
+        "perimetre": "contenu repris"
+      },
+      {
+        "contenu": "/photos[0]",
+        "texte": "Photo : Анатолий Озерной /Anatoly Ozernoy, CC BY-SA 4.0, via iNaturalist",
+        "licence": "CC BY-SA 4.0",
+        "lien_licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": false,
+        "perimetre": "image"
+      },
+      {
+        "contenu": "/photos[1]",
+        "texte": "Photo : Анатолий Озерной /Anatoly Ozernoy, CC BY-SA 4.0, via iNaturalist, recadrée",
+        "licence": "CC BY-SA 4.0",
+        "lien_licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": true,
+        "perimetre": "image recadrée"
+      }
+    ],
+    "partage_identique": [
+      "/photos[1]"
+    ],
+    "non_commercial": [],
+    "references_sans_reprise": [
+      {
+        "chemin": "/familles/reconnaissance/champs/dimensions/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reconnaissance/champs/masse/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reconnaissance/champs/pelage_et_peau/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reconnaissance/champs/criteres_distinctifs/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reconnaissance/champs/caryotype/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reconnaissance/champs/especes_proches_et_limites/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/repartition/champs/aire_mondiale/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/repartition/champs/lignees_genetiques/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/habitats/champs/milieux/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/habitats/champs/altitude/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/habitats/champs/types_de_gites/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/habitats/champs/milieux_de_chasse/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/alimentation/champs/regime/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/alimentation/champs/methode_de_chasse/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reproduction/champs/maturite_sexuelle/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reproduction/champs/accouplement/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reproduction/champs/colonies_de_mise_bas/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reproduction/champs/portee_et_mise_bas/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/reproduction/champs/hybridation/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/developpement/champs/envol_des_jeunes/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/developpement/champs/longevite/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/comportements/champs/domaine_vital_et_deplacements/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/comportements/champs/sociabilite/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/comportements/champs/vol/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/comportements/champs/ecolocation/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/comportements/champs/cris_sociaux/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/activite/champs/activite_journaliere/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/activite/champs/hibernation/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/activite/champs/statut_migratoire/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/interactions/champs/competition/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/conservation/champs/menaces/affirmations[1]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/conservation/champs/actions/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/observation_respectueuse/champs/detection_acoustique/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/observation_respectueuse/champs/confusions/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/observation_respectueuse/champs/periode_d_observation/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      },
+      {
+        "chemin": "/familles/observation_respectueuse/champs/risques_de_derangement/affirmations[0]",
+        "origine": "Wilson D.E. & Mittermeier R.A. (dir.) 2019. Vespertilionidae. Handbook of the Mammals of the World, vol. 9 Bats. Lynx Edicions : 716-981",
+        "source": "Plazi, traitement taxonomique de Pipistrellus pipistrellus, lu via l'API GBIF (species/5218465/descriptions, jeu 45351c32-25dd-422c-bdb2-00e73deb4943)",
+        "url": "https://treatment.plazi.org/id/4C3D87E8FFF66A49FF7D97901916B32F",
+        "decision": "indetermine",
+        "motif": "source absente du registre : droits non établis"
+      }
+    ],
+    "licences": {
+      "code_et_instructions": "MIT (dépôt expert-faune-france)",
+      "faits": "les faits ne sont pas appropriables par le droit d'auteur ; ils sont rapportés avec leurs sources",
+      "contenus_originaux": "textes rédigés par le skill : droits éventuels de l'utilisateur qui les produit",
+      "contenus_tiers": "chaque contenu repris garde sa licence et ses obligations, listées ici"
+    }
+  },
+  "version_format": "0.3",
+  "export": {
+    "type": "public",
+    "genere_par": "expert-faune-france 0.2.0",
+    "genere_le": "2026-11-29",
+    "empreinte_fiche_source": "7eeccc7cd8378befe35c9322dc9878122b41e681172d96863a78defd505915ba",
+    "profil": {
+      "nom_projet": "projet-commercial",
+      "usage_commercial": true,
+      "empreinte": "76cb7a08645bb94a"
+    },
+    "registre": {
+      "verifie_le": "2026-11-28",
+      "empreinte": "8680486505305f59"
+    }
+  }
+}

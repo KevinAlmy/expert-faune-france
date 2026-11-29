@@ -4,7 +4,7 @@ est une erreur, jamais une validation réussie."""
 from __future__ import annotations
 
 import json
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +13,7 @@ from .erreurs import ErreurDependance
 DOSSIER = Path(__file__).resolve().parent.parent / "schemas"
 
 
-@lru_cache(maxsize=None)
+@cache
 def charger(nom: str) -> dict:
     return json.loads((DOSSIER / nom).read_text(encoding="utf-8"))
 

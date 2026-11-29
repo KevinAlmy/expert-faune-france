@@ -123,8 +123,11 @@ def resoudre(a: dict, registre: dict | None = None) -> Resolution:
         if explicite not in par_id:
             return Resolution(None, f"inconnu:{explicite}", f"ressource « {explicite} » absente du registre")
         if url and par_url and par_url[0]["id"] != explicite:
-            return Resolution(None, f"incoherent:{explicite}",
-                              f"identifiant « {explicite} » incohérent avec l'URL (reconnue comme « {par_url[0]['id']} »)")
+            return Resolution(
+                None,
+                f"incoherent:{explicite}",
+                f"identifiant « {explicite} » incohérent avec l'URL (reconnue comme « {par_url[0]['id']} »)",
+            )
         if url and not par_url:
             return Resolution(None, f"incoherent:{explicite}", f"identifiant « {explicite} » non confirmé par l'URL {hote(url)}")
         r = par_id[explicite]
@@ -132,5 +135,6 @@ def resoudre(a: dict, registre: dict | None = None) -> Resolution:
     if par_url:
         r = par_url[0]
         return Resolution(r, jeu_origine(r, a), f"reconnue par {'le DOI' if d or doi(url) else 'l’hôte'} {hote(url) or d}")
-    return Resolution(None, f"inconnu:{hote(url) or a.get('origine') or a.get('source') or '?'}",
-                      "source absente du registre : droits non établis")
+    return Resolution(
+        None, f"inconnu:{hote(url) or a.get('origine') or a.get('source') or '?'}", "source absente du registre : droits non établis"
+    )

@@ -76,7 +76,7 @@ def verifier_url(url: str) -> str:
 
 
 class _SansRedirection(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+    def redirect_request(self, *args, **kwargs):
         return None
 
 
@@ -101,7 +101,7 @@ def obtenir(url: str, types: tuple[str, ...] | None = None, taille_max: int = TA
         entetes = {"User-Agent": AGENT, "Accept-Encoding": "identity"}
         if plage:
             entetes["Range"] = plage
-        requete = urllib.request.Request(courant, headers=entetes)
+        requete = urllib.request.Request(courant, headers=entetes)  # noqa: S310 - HTTPS et hôte public vérifiés par verifier_url
         try:
             with _ouvreur.open(requete, timeout=DELAI) as r:
                 longueur = r.headers.get("Content-Length")
@@ -135,6 +135,6 @@ def obtenir(url: str, types: tuple[str, ...] | None = None, taille_max: int = TA
             if 500 <= e.code < 600:
                 raise Panne(f"erreur du serveur (HTTP {e.code})", courant) from e
             raise Refus(f"réponse inattendue (HTTP {e.code})", courant) from e
-        except (urllib.error.URLError, TimeoutError, ConnectionError, socket.timeout) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             raise Panne(f"connexion impossible : {getattr(e, 'reason', e)}", courant) from e
     raise Interdit("trop de redirections", url)

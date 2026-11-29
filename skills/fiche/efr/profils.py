@@ -12,9 +12,14 @@ from pathlib import Path
 from . import schemas
 from .erreurs import ErreurConfiguration
 
-PROFIL_PRUDENT: dict = {"nom_projet": "profil prudent (aucun profil fourni)", "version": "2", "usage_commercial": True,
-                        "accepter_nd_sans_modification": False, "seuil_alerte_prelevements": None,
-                        "regles_diffusion": {"grain_localisation_maximal": "maille_10km"}}
+PROFIL_PRUDENT: dict = {
+    "nom_projet": "profil prudent (aucun profil fourni)",
+    "version": "2",
+    "usage_commercial": True,
+    "accepter_nd_sans_modification": False,
+    "seuil_alerte_prelevements": None,
+    "regles_diffusion": {"grain_localisation_maximal": "maille_10km"},
+}
 
 
 def valider(profil: dict) -> dict:

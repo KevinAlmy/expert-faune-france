@@ -12,16 +12,22 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
-from contextlib import contextmanager
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 from .affirmations import parcourir
 from .erreurs import ErreurFichier
 
-OPERATIONS = {"fait": "reprise_de_fait", "texte_adapte": "adaptation_de_texte", "texte": "reprise_de_texte",
-              "donnee": "extraction_de_donnees", "image": "reproduction_d_image", "image_modifiee": "adaptation_d_image",
-              "son": "reproduction_de_son"}
+OPERATIONS = {
+    "fait": "reprise_de_fait",
+    "texte_adapte": "adaptation_de_texte",
+    "texte": "reprise_de_texte",
+    "donnee": "extraction_de_donnees",
+    "image": "reproduction_d_image",
+    "image_modifiee": "adaptation_d_image",
+    "son": "reproduction_de_son",
+}
 
 
 def usages(fiche: dict) -> list[dict]:
@@ -33,13 +39,13 @@ def usages(fiche: dict) -> list[dict]:
             continue
         op = OPERATIONS.get(reut.get("type_contenu", "fait"), "reprise_de_fait")
         cle = (reut.get("jeu_origine"), reut.get("ressource"), op, a.get("date_ou_version"))
-        u = resultat.setdefault(cle, {"jeu_origine": cle[0], "ressource": cle[1], "operation": op, "version": cle[3],
-                                      "elements": []})
+        u = resultat.setdefault(cle, {"jeu_origine": cle[0], "ressource": cle[1], "operation": op, "version": cle[3], "elements": []})
         u["elements"].append(chemin)
     for i, p in enumerate(fiche.get("photos") or []):
         cle = (p.get("url_page"), p.get("source"), "adaptation_d_image" if p.get("recadrage") else "reproduction_d_image", None)
-        resultat.setdefault(cle, {"jeu_origine": p.get("url_page"), "ressource": p.get("source"), "operation": cle[2],
-                                  "version": None, "elements": []})["elements"].append(f"/photos[{i}]")
+        resultat.setdefault(
+            cle, {"jeu_origine": p.get("url_page"), "ressource": p.get("source"), "operation": cle[2], "version": None, "elements": []}
+        )["elements"].append(f"/photos[{i}]")
     return list(resultat.values())
 
 
@@ -99,5 +105,8 @@ def alertes(cumuls: dict[str, dict], profil: dict) -> list[str]:
     seuil = profil.get("seuil_alerte_prelevements")
     if seuil is None:
         return []
-    return [f"{jeu} : {c['fiches']} fiches utilisent ce jeu (seuil d'alerte {seuil}) — indicateur de gestion, pas un seuil légal"
-            for jeu, c in cumuls.items() if c["fiches"] > seuil]
+    return [
+        f"{jeu} : {c['fiches']} fiches utilisent ce jeu (seuil d'alerte {seuil}) — indicateur de gestion, pas un seuil légal"
+        for jeu, c in cumuls.items()
+        if c["fiches"] > seuil
+    ]

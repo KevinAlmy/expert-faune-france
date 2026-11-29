@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from efr import profils, registre, schemas
 from efr.erreurs import ErreurConfiguration
 

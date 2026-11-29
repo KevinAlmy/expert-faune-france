@@ -14,7 +14,9 @@
 
 8. **Révision du 28 novembre 2026 (relecture externe).** Les sources secondaires ne sont plus écartées d'office : chaque valeur est comparée par contexte et par compétence, les divergences sont conservées et tout remplacement est historisé. Chaque information distingue le document consulté, l'ouvrage cité, sa consultation effective, le passage et le niveau de preuve ; deux sources secondaires réellement indépendantes peuvent corroborer. La catégorie « usage ponctuel » est remplacée par une décision de réutilisation motivée par ressource et par usage (registre des ressources, prélèvements cumulés par jeu d'origine, profil commercial, obligations portées par les exports). Le contrôle des six mots est un détecteur de similarité, pas une garantie ; chaque contrôle annoncé laisse une trace vérifiable. Reprendre des faits de Wikipédia n'impose pas la CC BY-SA à toute une base (renonciation des contributeurs à leurs droits sui generis) ; un texte adapté reste sous CC BY-SA.
 
-Les décisions du skill restent entièrement automatiques (principe 5). La validation humaine porte seulement sur ce que l'utilisateur choisit de garder et d'afficher dans son propre outil.
+9. **Révision du 29 novembre 2026 (contre-analyse).** Aucune autorisation implicite : une source inconnue, une portée non décrite ou une licence inconnue ne sont pas reprises ; une base sous droits réservés n'est jamais reprise automatiquement, et un seuil n'est qu'un indicateur de gestion. Les ressources sont reconnues par hôte réel, chemin et DOI. L'export public exclut effectivement tout contenu non autorisé et toute localisation précise. Les photos sont décidées automatiquement (retenue, écartée, aucune photo fiable), sans validation humaine obligatoire ; un indice d'identification n'est pas une garantie. TAXREF reste prioritaire sans être exclusif : un statut vide, négatif ou ancien n'empêche pas l'examen de preuves alternatives, et le code P ne prouve pas l'indigénat. Identifiants : rattachements versionnés, contrat explicite avec l'outil de l'utilisateur (docs/CONTRAT.md).
+
+Les décisions du skill restent entièrement automatiques (principe 5), sans être présentées comme infaillibles. La validation humaine porte seulement sur ce que l'utilisateur choisit de garder et d'afficher dans son propre outil.
 
 ## 1. Principes directeurs
 
@@ -566,4 +568,4 @@ Références conservées du cadrage précédent.
 
 ---
 
-*Ce skill a été créé pour l’application Daffut. Nous le mettons à la disposition de toute personne souhaitant avoir accès à un expert en faune française.*
+Créé pour l'application Daffut et mis à disposition de toute personne souhaitant accéder à une expertise sourcée sur la faune française.

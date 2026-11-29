@@ -8,6 +8,7 @@ import zipfile
 from email.message import Message
 
 import pytest
+
 from efr import fichiers, journal, reseau
 from efr.erreurs import Absence, ErreurFichier, Interdit, Limitation, Panne, Refus
 
@@ -142,20 +143,46 @@ def test_dossier_execution_supprime(tmp_path):
 
 def test_journal_ecritures_concurrentes(tmp_path):
     j = tmp_path / "usages.jsonl"
-    fiches = [{"id": f"EFF-{i}", "familles": {"f": {"champs": {"c": {"affirmations": [
-        {"valeur": "x", "source": "W", "url": "https://fr.wikipedia.org/wiki/X", "origine": "A",
-         "reutilisation": {"contenu_repris": True, "jeu_origine": "wikipedia:fr", "ressource": "wikipedia", "type_contenu": "fait"}}]}}}}}
-        for i in range(20)]
+    fiches = [
+        {
+            "id": f"EFF-{i}",
+            "familles": {
+                "f": {
+                    "champs": {
+                        "c": {
+                            "affirmations": [
+                                {
+                                    "valeur": "x",
+                                    "source": "W",
+                                    "url": "https://fr.wikipedia.org/wiki/X",
+                                    "origine": "A",
+                                    "reutilisation": {
+                                        "contenu_repris": True,
+                                        "jeu_origine": "wikipedia:fr",
+                                        "ressource": "wikipedia",
+                                        "type_contenu": "fait",
+                                    },
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+        }
+        for i in range(20)
+    ]
     threads = [threading.Thread(target=journal.ajouter, args=(j, f)) for f in fiches]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
-    lignes = [json.loads(l) for l in j.read_text().splitlines()]
+    lignes = [json.loads(x) for x in j.read_text().splitlines()]
     assert len(lignes) == 20 and journal.cumul(j)["wikipedia:fr"]["fiches"] == 20
     assert journal.ajouter(j, fiches[0]) == 0, "reprise après interruption : pas de doublon"
 
 
 def test_journal_alertes_sans_autorisation():
-    alertes = journal.alertes({"site:x": {"fiches": 12, "elements": 30, "operations": []}}, {"usage_commercial": True, "seuil_alerte_prelevements": 10})
+    alertes = journal.alertes(
+        {"site:x": {"fiches": 12, "elements": 30, "operations": []}}, {"usage_commercial": True, "seuil_alerte_prelevements": 10}
+    )
     assert alertes and "pas un seuil légal" in alertes[0]

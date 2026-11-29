@@ -1,0 +1,387 @@
+{
+ "migrees/brochet": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Northern_pike&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 18,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Esox_lucius&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 17,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/brochet/20261129-111501",
+  "temps_s": {
+   "migration": 0.017,
+   "controles": 0.025,
+   "recalcul_validation_publication": 0.056
+  },
+  "echecs_controle": []
+ },
+ "migrees/ecrevisse": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Austropotamobius_pallipes&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 5,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=%C3%89crevisse_%C3%A0_pattes_blanches&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 19,
+    "reprises": 0,
+    "texte_adapte_probable": 3,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/ecrevisse/20261129-111501",
+  "temps_s": {
+   "migration": 0.014,
+   "controles": 0.01,
+   "recalcul_validation_publication": 0.063
+  },
+  "echecs_controle": []
+ },
+ "migrees/escargot": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Helix_pomatia&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 17,
+    "reprises": 0,
+    "texte_adapte_probable": 1,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Helix_pomatia&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 9,
+    "reprises": 0,
+    "texte_adapte_probable": 3,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/escargot/20261129-111501",
+  "temps_s": {
+   "migration": 0.012,
+   "controles": 0.007,
+   "recalcul_validation_publication": 0.058
+  },
+  "echecs_controle": []
+ },
+ "migrees/grenouille-rousse": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/wiki/Common_frog": {
+    "statut": "reussi",
+    "affirmations_examinees": 12,
+    "reprises": 0,
+    "texte_adapte_probable": 1,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/wiki/Grenouille_rousse": {
+    "statut": "reussi",
+    "affirmations_examinees": 16,
+    "reprises": 0,
+    "texte_adapte_probable": 1,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/grenouille-rousse/20261129-111501",
+  "temps_s": {
+   "migration": 0.013,
+   "controles": 0.014,
+   "recalcul_validation_publication": 0.067
+  },
+  "echecs_controle": []
+ },
+ "migrees/herisson": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=European_hedgehog&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 4,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Erinaceus_europaeus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 16,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/herisson/20261129-111502",
+  "temps_s": {
+   "migration": 0.021,
+   "controles": 0.018,
+   "recalcul_validation_publication": 0.103
+  },
+  "echecs_controle": []
+ },
+ "migrees/lezard": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Podarcis_muralis&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 6,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=L%C3%A9zard_des_murailles&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 34,
+    "reprises": 0,
+    "texte_adapte_probable": 4,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/lezard/20261129-111502",
+  "temps_s": {
+   "migration": 0.02,
+   "controles": 0.048,
+   "recalcul_validation_publication": 0.105
+  },
+  "echecs_controle": []
+ },
+ "migrees/lucane": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Lucanus_cervus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 17,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Lucanus_cervus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 10,
+    "reprises": 0,
+    "texte_adapte_probable": 1,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/lucane/20261129-111502",
+  "temps_s": {
+   "migration": 0.043,
+   "controles": 0.008,
+   "recalcul_validation_publication": 0.102
+  },
+  "echecs_controle": []
+ },
+ "migrees/machaon": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/wiki/Papilio_machaon": {
+    "statut": "reussi",
+    "affirmations_examinees": 18,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/wiki/Machaon_(papillon)": {
+    "statut": "reussi",
+    "affirmations_examinees": 15,
+    "reprises": 0,
+    "texte_adapte_probable": 1,
+    "texte": "cache"
+   },
+   "https://www.wikidata.org/wiki/Q179530": {
+    "statut": "reussi",
+    "affirmations_examinees": 1,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/machaon/20261129-111502",
+  "temps_s": {
+   "migration": 0.01,
+   "controles": 0.125,
+   "recalcul_validation_publication": 0.052
+  },
+  "echecs_controle": []
+ },
+ "migrees/mesange": {
+  "groupe": "migrees",
+  "controles": {
+   "https://fr.wikipedia.org/w/index.php?title=M%C3%A9sange_charbonni%C3%A8re&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 45,
+    "reprises": 0,
+    "texte_adapte_probable": 5,
+    "texte": "cache"
+   },
+   "https://www.wikidata.org/wiki/Q25485": {
+    "statut": "reussi",
+    "affirmations_examinees": 3,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/mesange/20261129-111502",
+  "temps_s": {
+   "migration": 0.015,
+   "controles": 0.13,
+   "recalcul_validation_publication": 0.059
+  },
+  "echecs_controle": []
+ },
+ "migrees/pipistrelle": {
+  "groupe": "migrees",
+  "controles": {
+   "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 3,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/pipistrelle/20261129-111502",
+  "temps_s": {
+   "migration": 0.006,
+   "controles": 0.005,
+   "recalcul_validation_publication": 0.031
+  },
+  "echecs_controle": []
+ },
+ "migrees/salamandre": {
+  "groupe": "migrees",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=Fire_salamander&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 7,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Salamandra_salamandra&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 25,
+    "reprises": 0,
+    "texte_adapte_probable": 2,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/migrees/salamandre/20261129-111502",
+  "temps_s": {
+   "migration": 0.013,
+   "controles": 0.021,
+   "recalcul_validation_publication": 0.066
+  },
+  "echecs_controle": []
+ },
+ "recherches/herisson": {
+  "groupe": "recherches",
+  "controles": {
+   "https://en.wikipedia.org/w/index.php?title=European_hedgehog&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 4,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   },
+   "https://fr.wikipedia.org/w/index.php?title=Erinaceus_europaeus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 16,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/recherches/herisson/20261129-111503",
+  "temps_s": {
+   "migration": 0.025,
+   "controles": 0.017,
+   "recalcul_validation_publication": 0.105
+  },
+  "echecs_controle": []
+ },
+ "recherches/mesange": {
+  "groupe": "recherches",
+  "controles": {
+   "https://fr.wikipedia.org/w/index.php?title=M%C3%A9sange_charbonni%C3%A8re&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 45,
+    "reprises": 0,
+    "texte_adapte_probable": 5,
+    "texte": "cache"
+   },
+   "https://www.wikidata.org/wiki/Q25485": {
+    "statut": "reussi",
+    "affirmations_examinees": 3,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/recherches/mesange/20261129-111503",
+  "temps_s": {
+   "migration": 0.022,
+   "controles": 0.149,
+   "recalcul_validation_publication": 0.082
+  },
+  "echecs_controle": []
+ },
+ "recherches/pipistrelle": {
+  "groupe": "recherches",
+  "controles": {
+   "https://fr.wikipedia.org/w/index.php?title=Pipistrellus_pipistrellus&action=raw": {
+    "statut": "reussi",
+    "affirmations_examinees": 4,
+    "reprises": 0,
+    "texte_adapte_probable": 0,
+    "texte": "cache"
+   }
+  },
+  "erreurs_reseau": [],
+  "ecarts_validation": [],
+  "sortie": "/tmp/claude-0/-workspace/b8744ad9-7148-53d1-ad13-453d766c65dc/scratchpad/demo/sortie/recherches/pipistrelle/20261129-111503",
+  "temps_s": {
+   "migration": 0.016,
+   "controles": 0.005,
+   "recalcul_validation_publication": 0.067
+  },
+  "echecs_controle": []
+ }
+}

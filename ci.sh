@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Contrôle complet et reproductible : format, lint, typage, registre, tests et couverture,
+# sécurité (bandit, pip-audit), validation du plugin. Échoue au premier écart.
+# Préalable : python3 -m pip install -r requirements-dev.txt
+set -euo pipefail
+cd "$(dirname "$0")"
+COUV="$(mktemp -t couverture-XXXXXX.json)"
+trap 'rm -f "$COUV"' EXIT
+
+echo "== format";   ruff format --check skills/fiche tests
+echo "== lint";     ruff check skills/fiche tests
+echo "== typage";   mypy
+echo "== registre"; python3 -I skills/fiche/scripts/efr.py registre
+echo "== tests";    python3 -m pytest -q --cov --cov-report=term --cov-report="json:$COUV"
+echo "== seuils";   python3 tests/outils/seuils_couverture.py "$COUV"
+echo "== sécurité"; bandit -q -r skills/fiche/efr
+echo "== dépendances"; pip-audit -r requirements.txt --progress-spinner off
+if command -v claude >/dev/null 2>&1; then echo "== plugin"; claude plugin validate .; fi
+echo "✔ contrôle complet réussi"

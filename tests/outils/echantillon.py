@@ -29,8 +29,8 @@ import unicodedata
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RACINE / "skills" / "fiche" / "scripts"))
-from reformulation import affirmations  # noqa: E402
+sys.path.insert(0, str(RACINE / "skills" / "fiche"))
+from efr.affirmations import parcourir as affirmations  # noqa: E402
 
 
 def normaliser(t: str) -> list[str]:
@@ -63,17 +63,25 @@ def tirer(dossier: Path, par_fiche: int, graine: int, cache: Path) -> list[dict]
         eligibles = []
         for chemin, a in affirmations(doc):
             url = a.get("url") or ""
-            texte_f = cache / (hashlib.md5(url.encode()).hexdigest() + ".txt")
+            texte_f = cache / (hashlib.md5(url.encode(), usedforsecurity=False).hexdigest() + ".txt")
             if url and texte_f.exists() and texte_f.stat().st_size > 500 and "/familles/" in chemin:
                 eligibles.append((chemin, a, texte_f))
         for chemin, a, texte_f in rnd.sample(eligibles, min(par_fiche, len(eligibles))):
             texte = texte_f.read_text(encoding="utf-8")
-            tirage.append({
-                "fiche": f.stem, "chemin": chemin, "valeur": a["valeur"], "url": a["url"], "origine": a.get("origine"),
-                "empreinte_document": hashlib.sha256(texte.encode()).hexdigest(),
-                "passages_candidats": candidats(json.dumps(a["valeur"], ensure_ascii=False), texte),
-                "jugement": None, "passage_retenu": None, "commentaire": None,
-            })
+            tirage.append(
+                {
+                    "fiche": f.stem,
+                    "chemin": chemin,
+                    "valeur": a["valeur"],
+                    "url": a["url"],
+                    "origine": a.get("origine"),
+                    "empreinte_document": hashlib.sha256(texte.encode()).hexdigest(),
+                    "passages_candidats": candidats(json.dumps(a["valeur"], ensure_ascii=False), texte),
+                    "jugement": None,
+                    "passage_retenu": None,
+                    "commentaire": None,
+                }
+            )
     return tirage
 
 
@@ -82,8 +90,11 @@ def bilan(fichier: Path) -> dict:
     compte: dict[str, int] = {}
     for it in items:
         compte[it["jugement"] or "non_juge"] = compte.get(it["jugement"] or "non_juge", 0) + 1
-    return {"total": len(items), "jugements": compte,
-            "soutenues_ou_partielles": round(100 * (compte.get("soutenue", 0) + compte.get("partielle", 0)) / max(len(items), 1), 1)}
+    return {
+        "total": len(items),
+        "jugements": compte,
+        "soutenues_ou_partielles": round(100 * (compte.get("soutenue", 0) + compte.get("partielle", 0)) / max(len(items), 1), 1),
+    }
 
 
 def main(argv: list[str]) -> int:

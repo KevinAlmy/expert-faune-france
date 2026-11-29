@@ -20,13 +20,18 @@ STATUTS_ANCIENS = {"proposee", "validee", "refusee"}
 
 
 def _photo(p: dict) -> dict:
-    nouvelle = {k: v for k, v in p.items() if k not in ("role", "statut", "recommandee", "motif_recommandation", "validation", "orientation")}
+    nouvelle = {
+        k: v for k, v in p.items() if k not in ("role", "statut", "recommandee", "motif_recommandation", "validation", "orientation")
+    }
     nouvelle["orientation"] = p.get("orientation") if p.get("orientation") in ("paysage", "portrait") else p.get("role")
     verif = str(p.get("verification") or "")
     nouvelle["identite"] = "indice_fort" if "Wikidata" in verif else "indice" if "iNaturalist" in verif else "inconnue"
     ancien = p.get("controle_visuel")
-    nouvelle["controle_visuel"] = ancien if isinstance(ancien, dict) else {
-        "effectue": False, "description": ancien, "note": "contrôle antérieur non détaillé critère par critère : à refaire"}
+    nouvelle["controle_visuel"] = (
+        ancien
+        if isinstance(ancien, dict)
+        else {"effectue": False, "description": ancien, "note": "contrôle antérieur non détaillé critère par critère : à refaire"}
+    )
     return nouvelle
 
 
@@ -44,7 +49,9 @@ def migrer(fiche: dict, profil: dict, reg: dict | None = None) -> dict:
         doc["photos_candidates"] = [_photo(p) for p in doc["photos"]]
         doc["photos"] = []
     anciennes = (doc.get("execution") or {}).get("controles", [])
-    doc.setdefault("execution", {})["controles"] = [c for c in anciennes if c.get("empreinte_affirmations") or c.get("statut") == "non_execute"]
+    doc.setdefault("execution", {})["controles"] = [
+        c for c in anciennes if c.get("empreinte_affirmations") or c.get("statut") == "non_execute"
+    ]
     publication.recalculer(doc, profil, reg)
     couverts = {(c.get("document") or {}).get("url") for c in doc["execution"]["controles"]}
     for url in sorted(controles.documents_a_controler(doc) - couverts):

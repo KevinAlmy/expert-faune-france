@@ -19,15 +19,21 @@ from typing import Any
 
 from . import licences, registre
 
-PORTEE_PAR_TYPE = {"fait": "faits", "texte_adapte": "texte", "texte": "texte", "donnee": "donnees",
-                   "image": "images", "image_modifiee": "images", "son": "sons"}
+PORTEE_PAR_TYPE = {
+    "fait": "faits",
+    "texte_adapte": "texte",
+    "texte": "texte",
+    "donnee": "donnees",
+    "image": "images",
+    "image_modifiee": "images",
+    "son": "sons",
+}
 MODIFIE = {"texte_adapte", "image_modifiee"}
 
 
 def _decision(base: dict, decision: str, motif: str, **extra: Any) -> dict:
     repris = decision in ("autorise", "autorise_sous_conditions")
-    return {**base, "decision": decision, "contenu_repris": repris, "motif": motif,
-            "chercher_alternative": not repris, **extra}
+    return {**base, "decision": decision, "contenu_repris": repris, "motif": motif, "chercher_alternative": not repris, **extra}
 
 
 def _obligations(portee: dict, lic: licences.Licence | None, type_contenu: str, a: dict, r: dict | None) -> dict:
@@ -56,8 +62,12 @@ def decider(a: dict, profil: dict, reg: dict | None = None) -> dict:
     reut = a.get("reutilisation") or {}
     type_contenu = reut.get("type_contenu", "fait")
     res = registre.resoudre(a, reg)
-    base = {"ressource": res.ressource["id"] if res.ressource else None, "jeu_origine": res.jeu_origine,
-            "type_contenu": type_contenu, "resolution": res.motif}
+    base = {
+        "ressource": res.ressource["id"] if res.ressource else None,
+        "jeu_origine": res.jeu_origine,
+        "type_contenu": type_contenu,
+        "resolution": res.motif,
+    }
     if res.ressource is None:
         return _decision(base, "indetermine", res.motif)
     r = res.ressource
@@ -80,12 +90,24 @@ def decider(a: dict, profil: dict, reg: dict | None = None) -> dict:
         if lic.non_commerciale and commercial:
             return _decision(base, "refuse", f"licence {lic.libelle} : usage non commercial seulement")
         if lic.sans_modification and (type_contenu in MODIFIE or not profil.get("accepter_nd_sans_modification")):
-            return _decision(base, "refuse", f"licence {lic.libelle} : "
-                             + ("adaptation ou recadrage interdits" if type_contenu in MODIFIE
-                                else "contenu sans modification exclu par politique de simplicité du profil"))
+            return _decision(
+                base,
+                "refuse",
+                f"licence {lic.libelle} : "
+                + (
+                    "adaptation ou recadrage interdits"
+                    if type_contenu in MODIFIE
+                    else "contenu sans modification exclu par politique de simplicité du profil"
+                ),
+            )
         obligations = _obligations(portee, lic, type_contenu, a, r)
-        return _decision(base, "autorise_sous_conditions" if obligations["attribution"] or obligations["partage_identique"] else "autorise",
-                         f"licence de l'élément ({lic.libelle}) compatible avec l'usage", licence=lic.libelle, obligations=obligations)
+        return _decision(
+            base,
+            "autorise_sous_conditions" if obligations["attribution"] or obligations["partage_identique"] else "autorise",
+            f"licence de l'élément ({lic.libelle}) compatible avec l'usage",
+            licence=lic.libelle,
+            obligations=obligations,
+        )
 
     if politique == "indeterminee":
         return _decision(base, "indetermine", f"{r['nom']} : {portee['fondement']}")

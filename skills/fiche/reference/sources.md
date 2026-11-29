@@ -27,82 +27,55 @@ La présence d'une référence bibliographique ne permet jamais de déclarer l'i
 
 ### Similarité textuelle
 
-`scripts/reformulation.py` est un **détecteur de similarité**, pas une garantie juridique. Il signale toute suite d'au moins six mots identiques au document consulté (la valeur est alors réécrite) et mesure la proximité de structure : une valeur proche est marquée `texte_adapte` et porte les obligations de la licence du texte (attribution, mention de modification, partage à l'identique). Une reformulation peut rester une adaptation protégée ; une courte expression factuelle peut au contraire être librement utilisable. Le contrôle porte sur le texte complet et brut du document consulté et sa trace est enregistrée (`--enregistrer`).
+`efr/controles.py` (commande `efr.py controler`) est un **détecteur de similarité, pas une validation juridique** :
+- six mots identiques ne sont pas une frontière juridique : une suite de six mots repris du document est signalée et la valeur doit être réécrite ;
+- la proximité de structure (part de triplets de mots communs ≥ 0,3) est une heuristique non calibrée : une valeur proche est marquée `texte_adapte` et porte les obligations de la licence du texte ;
+- une paraphrase ou une traduction peut rester une adaptation protégée ; une expression factuelle commune peut être signalée sans être protégée.
+
+La trace d'un contrôle relie le script et sa version, l'empreinte du document lu, les affirmations examinées (chemins et empreinte de leurs valeurs), le profil et le registre. La publication la recalcule : un contrôle absent, périmé (valeurs modifiées), vide (zéro affirmation) ou échoué bloque la publication ; un contrôle impossible est déclaré « non exécuté » avec son motif.
 
 ### Réutilisation : une décision par ressource et par usage
 
-Le registre `config/ressources.json` décrit chaque ressource par **jeu d'origine** (le même jeu diffusé par plusieurs sites reste un seul jeu) et par portée (faits, texte, données, images, sons) : licence ou autre fondement, attribution, modification, partage à l'identique, usage commercial, droits sur la base, conditions d'accès automatisé, date de vérification et pages réellement lues. `decider.decider_reutilisation` en tire, pour chaque contenu, une décision motivée :
+Le registre `config/ressources.json` (format 2, validé) décrit chaque ressource par **jeu d'origine** et par **portée** (faits, texte, données, images, sons) : licence ou autre fondement, attribution, modification, partage à l'identique, usage commercial, droits sur la base, conditions d'accès automatisé, pages officielles lues ou non lues. Une ressource n'est reconnue que par l'**hôte réel** de l'URL (exact, ou sous-domaine si le registre l'autorise), son **chemin** et son **DOI** ; aucun mot-clé (« article », « revue », « bulletin ») n'en tient lieu, et une licence n'est jamais étendue à tout un domaine. Les décisions sont décrites dans `decisions.md`, section « Réutilisation ».
 
-| Politique de la ressource | Décision |
-|---|---|
-| `libre` (domaine public, CC0, faits sans droit de base opposable) | Contenu repris |
-| `conditions` (Licence Ouverte, CC BY, CC BY-SA, informations publiques) | Contenu repris ; obligations portées par la fiche et ses exports |
-| `reference_seulement` (droits réservés sur la base) | Contenu repris seulement si le cumul des prélèvements dans ce jeu, sur l'ensemble des fiches de l'utilisateur, reste sous le seuil fixé par son profil (0 par défaut) ; sinon référence conservée, autre source recherchée |
-| `indeterminee` | Référence conservée, contenu non repris, autre source recherchée, réexamen |
-| Droits fixés par élément (fichier Commons, photo iNaturalist, jeu GBIF, ouvrage BHL) | Licence de l'élément : NC refusée en profil commercial ; ND refusée si le contenu est adapté ou recadré |
-
-Quelques champs prélevés dans chacune de milliers de fiches peuvent constituer une extraction répétée et systématique d'une base protégée (directive 96/9/CE, art. 7(5)). Le skill ne garde rien : c'est l'outil de l'utilisateur qui additionne les prélèvements (`obligations.py cumul <dossier>`) et les fournit à l'exécution suivante (`--cumul`).
+Quelques champs prélevés dans chacune de milliers de fiches peuvent constituer une extraction répétée et systématique d'une base protégée (directive 96/9/CE, art. 7(5), texte non relu depuis l'environnement). C'est pourquoi une ressource sous droits réservés n'est **jamais** reprise automatiquement. Le **journal des usages** (`efr.py journal`) enregistre, dans l'outil de l'utilisateur, les jeux d'origine, versions, éléments et opérations de chaque fiche ; ses seuils ne produisent que des alertes de gestion. Rendre le skill sans état n'annule pas les actes d'extraction : le journal les trace.
 
 ### Wikipédia : ce qui s'applique réellement
 
-- **Faits** (une taille, une date de ponte) : non protégés par le droit d'auteur ; les contributeurs renoncent à leurs droits sui generis sur les bases couverts par CC BY-SA 4.0 (conditions d'utilisation de Wikimedia, §7a : « Where you own Sui Generis Database Rights covered by CC BY-SA 4.0, you waive these rights »). Reprendre des faits de Wikipédia n'impose donc pas la CC BY-SA à la base de fiches. La citation reste une bonne pratique.
-- **Texte adapté** (une description reformulée trop près du texte) : c'est un matériel adapté au sens de CC BY-SA 4.0 (§1). Il porte attribution (lien vers la page, §7g des conditions Wikimedia ; §3(a) de la licence), mention de la modification et licence CC BY-SA pour **ce texte** (§3(b)), pas pour le reste de la fiche.
-- La clause §4 de la licence (une base qui reprend une part substantielle d'une base sous CC BY-SA devient matériel adapté) ne joue que pour des droits sui generis effectivement détenus ; ceux des contributeurs sont renoncés. Un profil peut fixer `seuil_part_substantielle` pour être alerté par prudence.
-- **Images** : chacune a sa propre licence (Commons).
+- **Faits** (une taille, une date de ponte) : non protégés par le droit d'auteur. Les contributeurs renoncent aux droits sui generis **qu'ils détiennent** (conditions d'utilisation de Wikimedia, §7a : « Where you own Sui Generis Database Rights covered by CC BY-SA 4.0, you waive these rights ») ; cette renonciation ne couvre pas les droits de tiers (texte importé, citation d'un autre ouvrage).
+- **Texte adapté** : un texte qui reprend l'expression protégée d'un article est un matériel adapté (CC BY-SA 4.0, §1) ; le périmètre dépend de l'œuvre adaptée, pas du découpage en champs JSON. Il porte attribution (lien vers la page et son historique, §7g des conditions ; §3(a) de la licence), mention de modification et licence CC BY-SA pour cette œuvre adaptée (§3(b)). Le partage à l'identique ne s'étend pas au logiciel ni aux faits.
+- **Section 4 de la licence** (base qui reprend une part substantielle d'une base sous CC BY-SA) : ne s'applique qu'à des droits sui generis effectivement détenus et licenciés ; elle est à apprécier selon ces conditions réelles, pas présumée.
+- **Images** : licence propre à chaque fichier (Commons).
 
-### Ressources évaluées
+### Ressources évaluées (registre du 28/11/2026)
 
-| Ressource | Statut vérifié le 28/11/2026 | Usage |
+| Ressource | Ce qui a été vérifié | Décision |
 |---|---|---|
-| Wikipédia, Wikidata, Commons | Conditions Wikimedia lues ; Wikidata CC0 ; Commons : licence par fichier, sans garantie de la Fondation | Faits libres ; texte adapté sous obligations ; images selon leur licence |
-| BHL | Droits fixés ouvrage par ouvrage : domaine public, ou sous droits et presque toujours CC BY-NC-SA 4.0 | Selon l'ouvrage : en profil commercial, seuls les ouvrages du domaine public sont repris |
-| AVONET (oiseaux) | Article sous CC BY ; licence du dépôt de données non lue (figshare protégé contre les robots) | Indéterminé : référence et piste ; à reprendre quand la licence du dépôt est lue |
-| AmphiBIO (amphibiens) | Dépôt non lu (figshare protégé contre les robots) | Indéterminé |
-| EltonTraits 1.0 (régime des oiseaux et mammifères) | « Copyright Authors », aucune licence ouverte (archive ESA) | Référence seulement ; aide à cibler les publications d'origine |
-| PanTHERIA (mammifères) | « Copyright Authors », aucune licence ouverte (archive ESA) | Référence seulement |
-| Sites naturalistes sous droits réservés | Droits réservés | Référence seulement (cumul sous le seuil du profil) |
+| TAXREF v18 | Licence Ouverte 2.0 annoncée par la documentation de l'export ; page Etalab non lue | Conditions (mention de la source et de la version), limitées à l'export identifié |
+| Catalogue of Life (jeu 3LR) | API ChecklistBank : « cc by », version 2026-11-11 ; version de la licence non indiquée | Conditions ; les autres jeux de ChecklistBank ne sont pas couverts |
+| GBIF, iNaturalist | Licence par jeu, observation ou média (le jeu iNaturalist RG sur GBIF est CC BY-NC 4.0) ; conditions générales non lues (403) | Licence de chaque élément ; aucune généralisation |
+| Wikipédia, Wikidata, Commons | Conditions Wikimedia, Wikidata:Licensing, réutilisation Commons lus | Faits libres ; textes sous CC BY-SA ; données Wikidata CC0 ; images par fichier |
+| BHL | Statut de droits par ouvrage | Licence de chaque ouvrage ; faits libres |
+| BDC Statuts, sensibilité, DHFF (PatriNat) | Aucune licence affichée ; fondement « informations publiques » (CRPA, art. L321-1 et suivants, non relu) ; éléments compilés gardant les droits de leurs producteurs | Faits : conditions (mention de la source) ; données : indéterminées |
+| Listes rouges France (UICN CF) | Mentions légales lues : photos et graphismes protégés | Catégories et critères : faits libres avec référence ; textes et photos : non repris |
+| Liste rouge mondiale (UICN) | Conditions non lues (403) | Indéterminée |
+| AVONET | DataCite : CC BY 4.0 (dépôt 10.6084/m9.figshare.16586228, v7) | Conditions (attribution) |
+| AmphiBIO | DataCite : CC BY 4.0 (10.6084/m9.figshare.4644424, v4) | Conditions (attribution) |
+| EltonTraits 1.0, PanTHERIA | DataCite : CC BY 3.0 US (collections figshare des articles d'*Ecology*) ; l'archive ESA indique « Copyright Authors » | Conditions (attribution) ; les deux mentions sont conservées |
+| Publications identifiées par DOI | Faits non protégés ; texte selon la licence de l'article | Faits libres avec référence ; texte selon l'élément |
+| Sites naturalistes sous droits réservés | Droits réservés | Jamais repris automatiquement ; référence conservée |
+| OpenObs, ABC, OFB, SINP, Plazi | Non inscrits : à rattacher au jeu et au producteur exacts avant tout usage | Indéterminés |
 
-Exclus : contenus payants ou derrière un compte, réseaux sociaux, sites qui interdisent la collecte automatisée ; aucune protection anti-robots n'est contournée. Accès aux sites Wikimedia : User-Agent descriptif avec contact (`ExpertFauneFranceBot/0.1 (https://github.com/KevinAlmy/expert-faune-france)`), requêtes en série, recul en cas de refus.
+Les preuves officielles lues (métadonnées DataCite, Crossref, ChecklistBank, GBIF) sont conservées dans `docs/revision/preuves-juridiques/`. Accès aux sites Wikimedia : User-Agent descriptif avec contact (`ExpertFauneFranceBot`), requêtes en série, recul en cas de refus ; aucune protection anti-robots contournée.
 
-### Références juridiques consultées
+### Références juridiques
 
-Lues le 28/11/2026 : conditions d'utilisation de Wikimedia (§7) ; licences CC BY-SA 4.0 et CC BY 4.0 (textes juridiques, §1 à §4 et §8) ; Wikidata:Licensing ; Commons:Reusing content outside Wikimedia ; politique User-Agent de Wikimedia et API:Etiquette ; page « Copyright and Reuse » de BHL ; métadonnées de licence du Catalogue of Life (API ChecklistBank) et du jeu iNaturalist sur GBIF ; pages des archives ESA d'EltonTraits et PanTHERIA.
-Non lues (accès automatisé refusé) : directive 96/9/CE sur EUR-Lex, Code des relations entre le public et l'administration sur Légifrance, conditions d'iNaturalist, de GBIF et du Catalogue of Life, Licence Ouverte sur le site d'Etalab, dépôts figshare d'AVONET et d'AmphiBIO, Plazi. Les règles qui s'y appuient restent marquées « à confirmer » dans le registre.
+Lues : conditions d'utilisation de Wikimedia (§7) ; CC BY-SA 4.0 et CC BY 4.0 (§1 à §4, §8) ; Wikidata:Licensing ; Commons:Reusing content outside Wikimedia ; politique User-Agent de Wikimedia et API:Etiquette ; BHL « Copyright and Reuse » ; mentions légales d'uicn.fr ; métadonnées DataCite et Crossref citées ci-dessus.
+Non lues (accès automatisé refusé) : directive 96/9/CE (EUR-Lex), CRPA (Légifrance), conditions d'iNaturalist, de GBIF, du Catalogue of Life et de la Liste rouge mondiale, Licence Ouverte (Etalab), Plazi. Les règles qui s'y appuient restent marquées « à confirmer » dans le registre. Rien de ce document n'est un avis juridique.
 
 ## Photos
 
-But : deux belles photos par espèce, une en paysage et une en portrait (`scripts/photos.py`, étape 4 bis de `SKILL.md`).
-
-| Source | Pourquoi | Licence | Identification de l'espèce |
-|---|---|---|---|
-| Wikimedia Commons : *Featured pictures*, *Valued images*, *Quality images* de la catégorie de l'espèce | Photos primées ou validées par des jurys (qualité technique, valeur d'illustration) | Par fichier : CC0, domaine public, CC BY, CC BY-SA le plus souvent | Catégorie Commons reliée à l'élément Wikidata vérifié par le nom scientifique |
-| Wikidata, image principale (P18) | Image choisie pour représenter l'espèce | Celle du fichier Commons | Élément Wikidata vérifié par le nom scientifique |
-| iNaturalist, observations « qualité recherche » classées par favoris | Grand choix, photos récentes, souvent en milieu naturel | Par photo ; seules CC0, CC BY, CC BY-SA (et NC sans usage commercial) sont demandées | Espèce validée par plusieurs observateurs |
-
-Le contrôle visuel est obligatoire : les photos les plus appréciées ne sont pas toujours des portraits de l'animal (animal tenu en main, proie, cadrage lointain).
-
-**Banques d'images (Unsplash, Pexels, Pixabay)** : non utilisées en V1.
-- Les photos y sont souvent très belles et utilisables commercialement sans crédit obligatoire. Elles sont sous les licences propres à chaque site, pas sous Creative Commons. Ces licences interdisent notamment de constituer une collection qui concurrencerait le service.
-- Mais l'espèce n'y est pas identifiée : les mots-clés disent « grenouille » ou « lézard », sans validation. Le risque d'une mauvaise espèce sur la fiche est élevé.
-- Leur API demande une clé personnelle, et Unsplash impose d'afficher les images depuis ses serveurs.
-- Elles pourront être ajoutées en dernier recours, avec le contrôle visuel et une mention « identification non vérifiée ».
-
-
-
-État constaté lors de la construction du skill (27/11/2026). À revérifier à chaque usage.
-
-| Source | Accès | Licence | État constaté |
-|---|---|---|---|
-| TAXREF v18, export officiel | `https://assets.patrinat.fr/files/referentiel/TAXREF_v18_2025.zip` (empreinte dans `config/taxref-v18.json`) | Licence Ouverte 2.0 (Etalab) | Téléchargé et vérifié |
-| TAXREF, service web (`taxref.mnhn.fr/api`) | API documentée | Licence Ouverte 2.0 | Refuse les accès automatisés (protection anti-robots) : ne pas contourner ; utiliser l'export |
-| Catalogue of Life via ChecklistBank | `https://api.checklistbank.org/` (jeu `3LR`) | CC BY 4.0 | Accessible ; version 2026-11-11 constatée |
-| GBIF (occurrences, noms) | `https://api.gbif.org/v1/` | Par enregistrement : CC0, CC BY, CC BY-NC | Accessible ; licence à lire sur chaque enregistrement |
-| GBIF, copie de TAXREF (jeu `0e61f8fe-7d25-4f81-ada7-d970bbb2c6d6`) | API GBIF | CC BY 4.0 | Ancienne (03/2025), **sans statut de présence** : identité seulement |
-| INPN, OpenObs, BDC Statuts | Sites et exports PatriNat | Selon la ressource | Hors ligne fin novembre 2026 (incident de sécurité signalé par le mainteneur) ; BDC disponible en export sur la page PatriNat (licence à vérifier avant usage) |
-| Listes rouges (UICN France, régionales, mondiale) | Sites des évaluateurs | À vérifier par ressource | Non vérifié : conditions de réutilisation à contrôler avant reprise |
-| iNaturalist | Directement ou via GBIF | Observations et médias sous licences distinctes | Non vérifié directement ; via GBIF, dédupliquer par identifiant d'origine |
-| Atlas de la biodiversité communale (ABC) | Rapports et jeux des producteurs | Selon le producteur | Piste documentaire : une fiche de projet ne prouve rien sur une espèce |
-| Littérature (HAL, revues) | API HAL, sites des revues | Selon l'éditeur | Lire le contenu avant toute affirmation |
+Candidates collectées par `efr.py photos` (`efr/photos.py`), classées par qualité : photos primées de Wikimedia Commons (*Featured*, *Valued*, *Quality images*) de la catégorie reliée à l'élément Wikidata de l'espèce, puis observations iNaturalist « qualité recherche » les plus appréciées. Chaque candidate porte sa licence (sans version inventée), son auteur, ses dimensions et un **indice** d'identité (`indice_fort` ou `indice`, jamais une garantie). La décision est automatique (`decisions.md`, « Photos »), après un contrôle visuel détaillé critère par critère ; les licences ND sont exclues par politique de simplicité (un redimensionnement purement technique reste permis par les licences CC 4.0, §2(a)(4), mais un recadrage est une adaptation). Les banques d'images (Unsplash, Pexels, Pixabay) ne sont pas utilisées : licences propres à chaque site et espèce non identifiée.
 
 ## Origine des preuves
 

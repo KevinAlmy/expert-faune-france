@@ -67,8 +67,10 @@ def cmd_controler(a: argparse.Namespace) -> int:
     trace = controles.tracer(fiche, texte, a.url)
     fichiers.ecrire_json(sortie, fiche, interdits=(Path(a.fiche),))
     r = trace["resultat"]
-    print(f"{'✘' if r['statut'] == 'echoue' else '✔'} {r['affirmations_examinees']} valeur(s) examinée(s) ; "
-          f"{len(r['reprises'])} reprise(s) ; {len(r['texte_adapte_probable'])} texte(s) adapté(s) probable(s) ; statut {r['statut']}")
+    print(
+        f"{'✘' if r['statut'] == 'echoue' else '✔'} {r['affirmations_examinees']} valeur(s) examinée(s) ; "
+        f"{len(r['reprises'])} reprise(s) ; {len(r['texte_adapte_probable'])} texte(s) adapté(s) probable(s) ; statut {r['statut']}"
+    )
     for x in r["reprises"]:
         print(f"   - {x['chemin']} : « {x['reprise']} »")
     return 1 if r["statut"] == "echoue" else 0
@@ -116,8 +118,10 @@ def cmd_publier(a: argparse.Namespace) -> int:
     fichiers.ecrire_json(dossier_sortie / "fiche.json", travail, interdits=(Path(a.fiche),))
     fichiers.ecrire_json(dossier_sortie / "fiche-publique.json", public, interdits=(Path(a.fiche),))
     fichiers.ecrire_atomique(dossier_sortie / "fiche.html", html.rendre(public), interdits=(Path(a.fiche),))
-    print(f"✔ {dossier_sortie} : fiche.json (travail), fiche-publique.json et fiche.html (publiables pour le profil "
-          f"« {profil.get('nom_projet')} »)")
+    print(
+        f"✔ {dossier_sortie} : fiche.json (travail), fiche-publique.json et fiche.html (publiables pour le profil "
+        f"« {profil.get('nom_projet')} »)"
+    )
     return 0
 
 
@@ -153,30 +157,53 @@ def analyseur() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="efr", description=f"Expert faune de France {VERSION}")
     sp = p.add_subparsers(dest="commande", required=True)
     s = sp.add_parser("decider", help="décisions sur un dossier de preuves")
-    s.add_argument("dossier"); s.set_defaults(f=cmd_decider)
+    s.add_argument("dossier")
+    s.set_defaults(f=cmd_decider)
     s = sp.add_parser("taxref", help="export TAXREF local")
     s.add_argument("action", choices=["cherche", "compte", "telecharger"])
-    s.add_argument("--export"); s.add_argument("--nom"); s.add_argument("--destination"); s.set_defaults(f=cmd_taxref)
+    s.add_argument("--export")
+    s.add_argument("--nom")
+    s.add_argument("--destination")
+    s.set_defaults(f=cmd_taxref)
     s = sp.add_parser("photos", help="photos candidates (sans décision)")
-    s.add_argument("--nom", required=True); s.add_argument("--profil"); s.add_argument("--telecharger"); s.set_defaults(f=cmd_photos)
+    s.add_argument("--nom", required=True)
+    s.add_argument("--profil")
+    s.add_argument("--telecharger")
+    s.set_defaults(f=cmd_photos)
     s = sp.add_parser("controler", help="contrôle de similarité tracé")
-    s.add_argument("fiche"); s.add_argument("--document", required=True); s.add_argument("--url", required=True)
-    s.add_argument("--sortie"); s.set_defaults(f=cmd_controler)
+    s.add_argument("fiche")
+    s.add_argument("--document", required=True)
+    s.add_argument("--url", required=True)
+    s.add_argument("--sortie")
+    s.set_defaults(f=cmd_controler)
     for nom, f, aide in (("recalculer", cmd_recalculer, "recalcule les états dérivés"), ("migrer", cmd_migrer, "migre une fiche ancienne")):
         s = sp.add_parser(nom, help=aide)
-        s.add_argument("fiche"); s.add_argument("--profil"); s.add_argument("--sortie"); s.set_defaults(f=f)
+        s.add_argument("fiche")
+        s.add_argument("--profil")
+        s.add_argument("--sortie")
+        s.set_defaults(f=f)
     s = sp.add_parser("valider", help="schéma et invariants")
-    s.add_argument("fichiers", nargs="+"); s.set_defaults(f=cmd_valider)
+    s.add_argument("fichiers", nargs="+")
+    s.set_defaults(f=cmd_valider)
     s = sp.add_parser("publier", help="export public JSON et HTML dans un dossier neuf")
-    s.add_argument("fiche"); s.add_argument("--profil"); s.add_argument("--racine", default="expert-faune-sortie")
-    s.add_argument("--nom", required=True); s.set_defaults(f=cmd_publier)
+    s.add_argument("fiche")
+    s.add_argument("--profil")
+    s.add_argument("--racine", default="expert-faune-sortie")
+    s.add_argument("--nom", required=True)
+    s.set_defaults(f=cmd_publier)
     s = sp.add_parser("rendre", help="page HTML d'un export public")
-    s.add_argument("fiche"); s.add_argument("-o", "--sortie", required=True); s.set_defaults(f=cmd_rendre)
+    s.add_argument("fiche")
+    s.add_argument("-o", "--sortie", required=True)
+    s.set_defaults(f=cmd_rendre)
     s = sp.add_parser("journal", help="journal des usages (outil de l'utilisateur)")
-    s.add_argument("action", choices=["ajouter", "cumul"]); s.add_argument("--journal", required=True)
-    s.add_argument("--fiche"); s.add_argument("--profil"); s.set_defaults(f=cmd_journal)
+    s.add_argument("action", choices=["ajouter", "cumul"])
+    s.add_argument("--journal", required=True)
+    s.add_argument("--fiche")
+    s.add_argument("--profil")
+    s.set_defaults(f=cmd_journal)
     s = sp.add_parser("registre", help="valide le registre des ressources")
-    s.add_argument("--chemin"); s.set_defaults(f=cmd_registre)
+    s.add_argument("--chemin")
+    s.set_defaults(f=cmd_registre)
     return p
 
 

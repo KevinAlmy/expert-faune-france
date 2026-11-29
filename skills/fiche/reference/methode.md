@@ -4,15 +4,15 @@ Résumé opérationnel du cadrage v0.7 (sections 6 à 9, 11 et 13). En cas de do
 
 ## Identité stable (§6)
 
-Chaque fiche porte un identifiant interne `EFF-…`, attribué à la création, jamais réutilisé, indépendant des noms et des identifiants externes. Elle conserve le nom retenu (auteur, année), les anciens noms et synonymes avec leur source, les identifiants externes avec leur version (TAXREF CD_NOM et CD_REF, Catalogue of Life, GBIF) et l'historique des rapprochements (date, décision, motif, sources).
+La fiche porte un identifiant déduit de l'espèce (`EFF-TAXREF-<CD_REF>`, ou un identifiant de candidature hors TAXREF). Elle conserve le nom retenu (auteur, année), les anciens noms et synonymes avec leur source, les **rattachements versionnés** (TAXREF CD_NOM et CD_REF et version, Catalogue of Life et version, GBIF) et les désaccords entre référentiels.
 
-Avant toute création : comparer aux fiches **et** aux candidatures existantes par nom retenu, synonymes, combinaison originale, auteur, année et identifiants externes.
+Le skill ne stocke rien : l'identifiant interne pérenne, le rapprochement avec les fiches déjà conservées et l'historique appartiennent à l'outil de l'utilisateur (`docs/CONTRAT.md`). Quand une fiche existante est fournie, elle sert de point de départ et n'est jamais modifiée sur place.
 
 ## Admission (§7)
 
 Deux faits distincts : **identité** et **présence à l'état sauvage** en France métropolitaine, Corse comprise. Tous les autres champs peuvent rester « non renseignés ».
 
-Voie 1, TAXREF : espèces au rang ES, nom accepté (CD_NOM = CD_REF), code de la colonne `FR` admis par la table de correspondance de la version. Les taxons infraspécifiques sont conservés séparément et reliés à leur espèce.
+Voie 1, TAXREF : espèces au rang ES, nom accepté (CD_NOM = CD_REF), code de la colonne `FR` admis par la table de correspondance de la version. Les taxons infraspécifiques sont conservés séparément et reliés à leur espèce. TAXREF est prioritaire sans être exclusif : un statut vide, négatif ou ancien n'empêche pas l'examen de preuves alternatives (`efr/admission.py`) ; l'absence de statut ne prouve pas l'absence ; le code P (présent) ne prouve pas l'indigénat ; un désaccord entre référentiels est conservé (`desaccord_referentiels`).
 
 Voie 2, hors TAXREF : admission immédiate si une source compétente établit identité et présence (voir `decisions.md`). Une même description originale peut établir les deux faits. Une occurrence d'agrégateur (GBIF, OpenObs, iNaturalist) n'étaye la présence qu'après remontée au producteur, au spécimen ou à l'observation d'origine, et vérification de la localisation, du caractère sauvage, de la détermination, de la date et de l'indépendance.
 
@@ -42,7 +42,9 @@ Ordre : exports officiels et jeux ouverts ; API documentées ; pages ciblées ; 
 - GBIF : licence vérifiée **par enregistrement** (un même jeu mêle CC0, CC BY et CC BY-NC).
 - iNaturalist : droits des observations et des médias distincts.
 - Listes rouges, BDC Statuts, textes, médias : conditions de la ressource précise.
+- Aucune autorisation implicite : une ressource est reconnue dans le registre (`config/ressources.json`) par son hôte réel, son chemin et son DOI ; une ressource inconnue, une portée non décrite ou une licence sans version connue donnent une décision « indéterminée » ou « refusée » (`efr/reutilisation.py`).
 - Droits incertains : référence et lien conservés, contenu non repris.
+- Les seuils de volume du journal des usages sont des alertes de gestion, jamais des autorisations.
 - Usage commercial déclaré dans le profil : contenus NC exclus de cet usage.
 - Rien sous accès restreint n'est versé dans un dépôt public.
 

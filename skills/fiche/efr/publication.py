@@ -17,17 +17,43 @@ import copy
 import datetime as dt
 from typing import Any
 
-from . import VERSION, diffusion, registre, reutilisation
+from . import VERSION, diffusion, journal, registre, reutilisation
 from .affirmations import parcourir
 from .erreurs import ErreurValidation
 from .preuves import decider_champ
 from .texte import empreinte, json_canonique
 
-DERIVES_CHAMP = ("etat", "valeur_synthese", "valeurs", "divergences", "references_sans_reprise", "references_conservees",
-                 "alertes", "nature_preuve", "niveau", "limites", "obligations", "origines_independantes",
-                 "chercher_alternative", "ecartes")
-CLES_LOCALISATION = {"coordonnees", "latitude", "longitude", "lat", "lon", "lng", "gps", "exif", "localisation_precise",
-                     "adresse", "geometrie", "geometry", "wkt"}
+DERIVES_CHAMP = (
+    "etat",
+    "valeur_synthese",
+    "valeurs",
+    "divergences",
+    "references_sans_reprise",
+    "references_conservees",
+    "alertes",
+    "nature_preuve",
+    "niveau",
+    "limites",
+    "obligations",
+    "origines_independantes",
+    "chercher_alternative",
+    "ecartes",
+)
+CLES_LOCALISATION = {
+    "coordonnees",
+    "latitude",
+    "longitude",
+    "lat",
+    "lon",
+    "lng",
+    "gps",
+    "exif",
+    "localisation_precise",
+    "adresse",
+    "geometrie",
+    "geometry",
+    "wkt",
+}
 REUTILISABLE = ("autorise", "autorise_sous_conditions")
 
 
@@ -71,8 +97,7 @@ def recalculer(fiche: dict, profil: dict, reg: dict | None = None) -> dict:
                 entree["valeur_precedente"] = precedente
             r = decider_champ(entree, profil, reg)
             champ.update({k: v for k, v in r.items() if k != "historique_valeurs"})
-            champ["historique_valeurs"] = historique + [
-                {**h, "date": dt.date.today().isoformat()} for h in r.get("historique_valeurs", [])]
+            champ["historique_valeurs"] = historique + [{**h, "date": dt.date.today().isoformat()} for h in r.get("historique_valeurs", [])]
             champ["valeur_synthese"] = synthese(r["valeurs"])
     if "photos" in fiche:
         candidates = fiche.get("photos_candidates", fiche["photos"])
@@ -82,8 +107,12 @@ def recalculer(fiche: dict, profil: dict, reg: dict | None = None) -> dict:
         fiche["photos_ecartees"] = choix["ecartees"]
         fiche["aucune_photo_fiable"] = choix["aucune_photo_fiable"]
     fiche["reutilisation_fiche"] = obligations_fiche(fiche, profil)
-    fiche.setdefault("execution", {})["profil"] = {"nom_projet": profil.get("nom_projet"), "usage_commercial": profil["usage_commercial"],
-                                                   "empreinte": empreinte(json_canonique(profil))[:16]}
+    fiche.setdefault("execution", {})["usages"] = journal.usages(fiche)
+    fiche.setdefault("execution", {})["profil"] = {
+        "nom_projet": profil.get("nom_projet"),
+        "usage_commercial": profil["usage_commercial"],
+        "empreinte": empreinte(json_canonique(profil))[:16],
+    }
     fiche["execution"]["registre"] = {"verifie_le": reg["verifie_le"], "empreinte": empreinte(json_canonique(reg))[:16]}
     return fiche
 
@@ -93,37 +122,76 @@ def obligations_fiche(fiche: dict, profil: dict) -> dict:
     for chemin, a in parcourir(fiche.get("familles") or {}, "/familles"):
         reut = a.get("reutilisation") or {}
         if not reut.get("contenu_repris"):
-            sans.append({"chemin": chemin, "origine": a.get("origine"), "source": a.get("source"), "url": a.get("url"),
-                         "decision": reut.get("decision"), "motif": reut.get("motif")})
+            sans.append(
+                {
+                    "chemin": chemin,
+                    "origine": a.get("origine"),
+                    "source": a.get("source"),
+                    "url": a.get("url"),
+                    "decision": reut.get("decision"),
+                    "motif": reut.get("motif"),
+                }
+            )
             continue
         ob = reut.get("obligations") or {}
         if ob.get("attribution"):
-            attributions.append({"contenu": chemin, "texte": texte_attribution(a, ob), "licence": ob.get("licence"),
-                                 "lien_licence": ob.get("lien_licence"), "modification": bool(ob.get("mention_modification")),
-                                 "perimetre": ob.get("perimetre")})
+            attributions.append(
+                {
+                    "contenu": chemin,
+                    "texte": texte_attribution(a, ob),
+                    "licence": ob.get("licence"),
+                    "lien_licence": ob.get("lien_licence"),
+                    "modification": bool(ob.get("mention_modification")),
+                    "perimetre": ob.get("perimetre"),
+                }
+            )
         if ob.get("partage_identique"):
             partage.append(chemin)
         if ob.get("usage_non_commercial_seulement"):
             nc.append(chemin)
     for i, p in enumerate(fiche.get("photos") or []):
-        attributions.append({"contenu": f"/photos[{i}]", "texte": p.get("credit", ""), "licence": p.get("licence_libelle"),
-                             "lien_licence": p.get("licence_url"), "modification": bool(p.get("recadrage")),
-                             "perimetre": "image recadrée" if p.get("recadrage") else "image"})
+        attributions.append(
+            {
+                "contenu": f"/photos[{i}]",
+                "texte": p.get("credit", ""),
+                "licence": p.get("licence_libelle"),
+                "lien_licence": p.get("licence_url"),
+                "modification": bool(p.get("recadrage")),
+                "perimetre": "image recadrée" if p.get("recadrage") else "image",
+            }
+        )
         if p.get("recadrage") and str(p.get("licence", "")).endswith("-sa"):
             partage.append(f"/photos[{i}]")
-    return {"profil": {"nom_projet": profil.get("nom_projet"), "usage_commercial": profil["usage_commercial"]},
-            "attributions": attributions, "partage_identique": partage, "non_commercial": nc,
-            "references_sans_reprise": sans,
-            "licences": {"code_et_instructions": "MIT (dépôt expert-faune-france)",
-                         "faits": "les faits ne sont pas appropriables par le droit d'auteur ; ils sont rapportés avec leurs sources",
-                         "contenus_originaux": "textes rédigés par le skill : droits éventuels de l'utilisateur qui les produit",
-                         "contenus_tiers": "chaque contenu repris garde sa licence et ses obligations, listées ici"}}
+    return {
+        "profil": {"nom_projet": profil.get("nom_projet"), "usage_commercial": profil["usage_commercial"]},
+        "attributions": attributions,
+        "partage_identique": partage,
+        "non_commercial": nc,
+        "references_sans_reprise": sans,
+        "licences": {
+            "code_et_instructions": "MIT (dépôt expert-faune-france)",
+            "faits": "les faits ne sont pas appropriables par le droit d'auteur ; ils sont rapportés avec leurs sources",
+            "contenus_originaux": "textes rédigés par le skill : droits éventuels de l'utilisateur qui les produit",
+            "contenus_tiers": "chaque contenu repris garde sa licence et ses obligations, listées ici",
+        },
+    }
 
 
 def texte_attribution(a: dict, ob: dict) -> str:
-    parties = [p for p in (ob.get("titre") or a.get("origine"), ob.get("producteur"), ob.get("jeu_version") and f"version {ob['jeu_version']}",
-                           a.get("source"), ob.get("source_stable"), ob.get("date_consultation") and f"consulté le {ob['date_consultation']}",
-                           ob.get("licence") and f"licence {ob['licence']}", ob.get("mention_modification") and "modifié") if p]
+    parties = [
+        p
+        for p in (
+            ob.get("titre") or a.get("origine"),
+            ob.get("producteur"),
+            ob.get("jeu_version") and f"version {ob['jeu_version']}",
+            a.get("source"),
+            ob.get("source_stable"),
+            ob.get("date_consultation") and f"consulté le {ob['date_consultation']}",
+            ob.get("licence") and f"licence {ob['licence']}",
+            ob.get("mention_modification") and "modifié",
+        )
+        if p
+    ]
     return " — ".join(str(p) for p in parties)
 
 
@@ -133,6 +201,27 @@ def _nettoyer_localisation(objet: Any) -> Any:
     if isinstance(objet, list):
         return [_nettoyer_localisation(v) for v in objet]
     return objet
+
+
+def _nettoyer_photos(travail: dict) -> dict:
+    """Retire des photos publiées le fichier local et, par prudence, la référence à l'observation.
+
+    Une observation iNaturalist peut mener à un lieu précis : son lien et son numéro ne sont
+    publiés que si l'espèce est explicitement déclarée non sensible (``diffusion.espece_sensible``).
+    """
+    non_sensible = (travail.get("diffusion") or {}).get("espece_sensible") is False
+    for p in travail.get("photos") or []:
+        p.pop("fichier_local", None)
+        if not non_sensible and "inaturalist" in str(p.get("url_page", "")):
+            p["url_page"] = None
+            p["verification"] = "observation iNaturalist « qualité recherche » : indice, pas une garantie"
+            p["note"] = "lien vers l'observation retiré : sensibilité de l'espèce non établie comme nulle"
+    if not non_sensible:
+        # Le journal des usages se tient avec la fiche de travail ; l'export public n'en garde que le jeu.
+        for u in (travail.get("execution") or {}).get("usages") or []:
+            if "inaturalist.org/photos" in str(u.get("jeu_origine", "")):
+                u["jeu_origine"] = "inaturalist:photos"
+    return travail
 
 
 def export_public(fiche: dict, profil: dict, reg: dict | None = None) -> dict:
@@ -154,18 +243,22 @@ def export_public(fiche: dict, profil: dict, reg: dict | None = None) -> dict:
         for p in (travail.get(cle) or {}).get("preuves", []):
             if isinstance(p.get("passage"), dict):
                 p["passage"].pop("extrait", None)
+    # Les chemins ont changé après filtrage : obligations recalculées sur le contenu publié,
+    # références sans reprise conservées depuis le document de travail.
+    sans_reprise = (travail.get("reutilisation_fiche") or {}).get("references_sans_reprise", [])
+    travail["reutilisation_fiche"] = {**obligations_fiche(travail, profil), "references_sans_reprise": sans_reprise}
     travail.pop("photos_candidates", None)
     travail.pop("photos_ecartees", None)
-    sensible = bool((travail.get("diffusion") or {}).get("espece_sensible"))
-    for p in travail.get("photos") or []:
-        p.pop("fichier_local", None)
-        if sensible and "inaturalist" in str(p.get("url_page", "")):
-            p["url_page"] = None
-            p["note"] = "lien vers l'observation retiré : espèce sensible"
+    _nettoyer_photos(travail)
     public = _nettoyer_localisation(travail)
-    public["export"] = {"type": "public", "genere_par": f"expert-faune-france {VERSION}", "genere_le": dt.date.today().isoformat(),
-                        "empreinte_fiche_source": empreinte(json_canonique(fiche)), "profil": travail["execution"]["profil"],
-                        "registre": travail["execution"]["registre"]}
+    public["export"] = {
+        "type": "public",
+        "genere_par": f"expert-faune-france {VERSION}",
+        "genere_le": dt.date.today().isoformat(),
+        "empreinte_fiche_source": empreinte(json_canonique(fiche)),
+        "profil": travail["execution"]["profil"],
+        "registre": travail["execution"]["registre"],
+    }
     ecarts = verifier_export_public(public)
     if ecarts:
         raise ErreurValidation("export public non conforme : " + " ; ".join(ecarts[:5]))
@@ -182,7 +275,9 @@ def verifier_export_public(public: dict) -> list[str]:
         if isinstance(a.get("passage"), dict) and "extrait" in a["passage"]:
             ecarts.append(f"{chemin} : extrait de document présent")
         ob = reut.get("obligations") or {}
-        if ob.get("attribution") and not any(x["contenu"] == chemin for x in (public.get("reutilisation_fiche") or {}).get("attributions", [])):
+        if ob.get("attribution") and not any(
+            x["contenu"] == chemin for x in (public.get("reutilisation_fiche") or {}).get("attributions", [])
+        ):
             ecarts.append(f"{chemin} : attribution exigée absente de l'export")
     for nom_f, famille in (public.get("familles") or {}).items():
         for nom_c, champ in (famille.get("champs") or {}).items():
@@ -197,6 +292,8 @@ def verifier_export_public(public: dict) -> list[str]:
         if str(p.get("licence")) not in ("cc0", "pd") and not p.get("credit"):
             ecarts.append(f"/photos[{i}] : crédit absent")
     texte = json_canonique(public)
+    if (public.get("diffusion") or {}).get("espece_sensible") is not False and "inaturalist.org/photos/" in texte:
+        ecarts.append("référence à une observation iNaturalist présente alors que l'espèce n'est pas déclarée non sensible")
     for cle in CLES_LOCALISATION:
         if f'"{cle}":' in texte:
             ecarts.append(f"clé de localisation « {cle} » présente")

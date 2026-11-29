@@ -1,0 +1,4 @@
+# Dépendances d'exécution du skill (validation obligatoire des fiches).
+# jsonschema : validation JSON Schema 2020-12 (MIT), maintenu par la Python Software Foundation community.
+jsonschema>=4.18,<5
+referencing>=0.30,<1

@@ -59,7 +59,9 @@ def invariants(document: dict) -> list[str]:
                     ecarts.append(f"{base}/affirmations[{i}] : contenu non commercial dans un profil commercial")
     for i, p in enumerate(document.get("photos") or []):
         r = p.get("recadrage")
-        if r and not (0 <= r["x"] < 1 and 0 <= r["y"] < 1 and 0 < r["largeur"] <= 1 - r["x"] + 1e-9 and 0 < r["hauteur"] <= 1 - r["y"] + 1e-9):
+        if r and not (
+            0 <= r["x"] < 1 and 0 <= r["y"] < 1 and 0 < r["largeur"] <= 1 - r["x"] + 1e-9 and 0 < r["hauteur"] <= 1 - r["y"] + 1e-9
+        ):
             ecarts.append(f"/photos[{i}] : recadrage hors de l'image")
         if p.get("licence") not in ("cc0", "pd") and not p.get("credit"):
             ecarts.append(f"/photos[{i}] : crédit absent")

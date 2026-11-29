@@ -1,5 +1,7 @@
 # Expert faune de France — dossier de code
 
+> **Document figé, dépassé depuis la révision du 29 novembre 2026.** Il reproduit le code de la version 0.1 tel qu'il a été transmis pour la contre-analyse. Le code actuel est dans `skills/fiche/efr` ; les écarts relevés et leur correction sont décrits dans `docs/revision/`.
+
 Document généré le 28 novembre 2026 depuis la branche `claude/skill-v0.1` du dépôt `KevinAlmy/expert-faune-france`. Chaque fichier est précédé d'une ligne qui explique son rôle. Les fiches produites et le cadrage complet ne sont pas inclus (voir le résumé).
 
 ## Sommaire
