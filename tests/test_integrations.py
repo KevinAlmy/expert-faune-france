@@ -231,7 +231,7 @@ def test_mesurer_ne_confond_pas_deux_fichiers_de_meme_nom(tmp_path, capsys):
     import json
     from pathlib import Path
 
-    spec = importlib.util.spec_from_file_location("mesurer", Path(__file__).parent / "outils" / "mesurer.py")
+    spec = importlib.util.spec_from_file_location("mesurer", Path(__file__).parent / "mesures" / "mesurer.py")
     assert spec and spec.loader
     mesurer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mesurer)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Seuils de couverture bloquants, posés au niveau atteint (ils ne font que monter).
 
-Usage : python3 tests/outils/seuils_couverture.py coverage.json
+Usage : python3 tests/mesures/seuils_couverture.py coverage.json
 Priorité aux modules critiques (règles de preuve, de réutilisation, de diffusion et d'export).
 """
 

@@ -1,6 +1,6 @@
 """Démonstration de bout en bout en profil commercial, avec mesure des temps.
 
-Usage : python3 -I tests/outils/demo.py <dossier> [<cache des textes>]
+Usage : python3 -I tests/mesures/demo.py <dossier> [<cache des textes>]
 <dossier>/entrees/{migrees,recherches}/*.json ; sorties dans <dossier>/sortie, bilan dans <dossier>/bilan.json.
 
 Pour chaque fiche : migration (sans nouvelle recherche) ; relecture du texte brut de chaque
@@ -17,14 +17,14 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 RACINE = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RACINE / "skills" / "fiche"))
+sys.path.insert(0, str(RACINE / "outils"))
 from efr import controles, fichiers, html, migration, profils, publication, reseau, validation  # noqa: E402
 from efr.erreurs import ErreurReseau  # noqa: E402
 
 D = Path(sys.argv[1])
 CACHE = Path(sys.argv[2]) if len(sys.argv) > 2 else D / "cache"
 CACHE.mkdir(parents=True, exist_ok=True)
-PROFIL = profils.charger(RACINE / "skills" / "fiche" / "config" / "profil-commercial.exemple.json")
+PROFIL = profils.charger(RACINE / "outils" / "config" / "profil-commercial.exemple.json")
 CRITERES = {
     k: True for k in ("animal_sujet_principal", "net", "vivant", "milieu_naturel", "sans_personne", "sans_filigrane", "sans_site_sensible")
 }

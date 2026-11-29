@@ -1,0 +1,157 @@
+# Méthode détaillée
+
+À charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.
+
+## 1. Résoudre le taxon
+
+1. Cherche le nom dans **TAXREF** (référentiel taxonomique national, MNHN-PatriNat) : nom accepté, auteur et année, rang, synonymes, identifiants CD_NOM et CD_REF, version consultée.
+2. Si le taxon est absent, anciennement exclu ou récemment révisé : Catalogue of Life (en précisant le jeu et sa version), référentiel spécialisé du groupe, publication taxonomique. TAXREF n'est pas une condition d'existence.
+3. Note le rapprochement : quelle source donne quel nom, et tout désaccord entre référentiels. **N'invente jamais un identifiant TAXREF** : s'il n'est pas lu, il est absent.
+
+| Situation | Conduite |
+|---|---|
+| Ancien nom rattaché sans ambiguïté à un seul taxon | Utiliser le nom accepté et mentionner le synonyme avec sa source |
+| Homonymie (même nom, auteurs différents) non levée par auteur et année | Ne rien rattacher ; présenter les hypothèses |
+| Nom vernaculaire partagé par plusieurs espèces | Lister les espèces possibles ; demander ou annoncer l'hypothèse retenue |
+| Séparation (scission) d'une espèce | Examiner chaque taxon issu séparément. Une donnée ancienne n'est attribuée à l'un d'eux que si sa source permet de les départager ; sinon, l'attribuer au concept ancien |
+| Regroupement (fusion) | Nom retenu conservé, autres noms en synonymes |
+| Deux référentiels divergent | Nom du référentiel français pour le contexte français ; l'autre est une hypothèse documentée |
+| Sous-espèce | Traitée séparément et reliée à son espèce ; jamais confondue avec elle |
+
+Une correspondance textuelle de nom ne suffit jamais à fusionner deux taxons.
+
+## 2. Présence en France métropolitaine
+
+Existence et présence sont deux faits distincts. Une espèce mondiale n'est pas présente en France sans preuve.
+
+**Établissent seuls la présence** :
+- TAXREF, avec un code de présence admis ;
+- une description originale documentant un spécimen sauvage en métropole ;
+- un atlas ;
+- une publication avec spécimens ou observations localisés ;
+- une occurrence remontée à son producteur et vérifiée (lieu, caractère sauvage, détermination, date, indépendance).
+
+**Insuffisants seuls** : un catalogue mondial, une carte de répartition non sourcée, un site généraliste, une occurrence d'agrégateur (GBIF, OpenObs, iNaturalist) non remontée à son origine.
+
+Distingue toujours l'animal sauvage de l'animal captif ou échappé.
+
+### Codes de présence TAXREF (version 18, colonne « FR » : France hexagonale et Corse)
+
+Significations recopiées de la documentation officielle de l'export TAXREF v18 (`statuts_note.csv`, `TAXREFv18.pdf`). Pour une autre version, relis la table de cette version.
+
+| Code | Signification officielle | Lecture pour la réponse |
+|---|---|---|
+| P | Présent (indigène ou indéterminé) | Présence établie ; **l'origine n'est pas déduite du code** (P ne prouve pas l'indigénat) |
+| E | Endémique | Présence établie, indigène |
+| S | Subendémique | Présence établie, indigène |
+| C | Cryptogène | Présence établie, origine indéterminée |
+| I | Introduit | Présence établie, espèce introduite |
+| J | Introduit envahissant | Introduite et envahissante |
+| B | Occasionnel | Présence occasionnelle |
+| W | Disparu | Présence historique |
+| Y | Introduit éteint | Historique (introduite) |
+| Z | Endémique éteint | Historique (indigène) |
+| D | Douteux | Présence non démontrée |
+| G | ADN environnemental uniquement | Présence non démontrée par un spécimen ou une observation |
+| M | Introduit non établi (domestique, échappé) | Pas de population sauvage établie |
+| Q | Mentionné par erreur | Non présente selon TAXREF |
+| A | Absent | Non présente selon TAXREF |
+| X | Éteint (globalement) | Espèce éteinte |
+| (vide) | Aucun statut pour ce territoire | **Absence de statut, pas preuve d'absence** |
+
+Un code vide, négatif (A, Q, X, M) ou ancien n'empêche pas d'examiner des preuves plus récentes ou alternatives. Si elles établissent la présence, présente-les en conservant le désaccord avec TAXREF et sa version.
+
+## 3. Chercher selon la question
+
+La source compétente dépend du point traité (tableau dans `sources.md`). Cherche avec le nom accepté, les synonymes et les termes spécialisés, en français et dans d'autres langues si utile. Remonte toujours au **producteur** et à la **référence d'origine** : un portail, un organisme ou un programme n'est pas un jeu homogène. Les mêmes données peuvent circuler par OpenObs, l'INPN et GBIF.
+
+## 4. Enregistrer une preuve
+
+Pour toute information importante, garde :
+- le **document consulté** : titre, producteur, adresse stable, date de consultation, version ou date du document ;
+- sa **nature** :
+  - primaire : étude, description originale, jeu de mesures ;
+  - synthèse : référentiel, atlas, revue scientifique ;
+  - secondaire : page qui relaie un autre ouvrage, comme Wikipédia ou un site naturaliste ;
+- l'**ouvrage cité** par ce document pour cette information, s'il y en a un, et si tu l'as **lu ou non** ;
+- le **contexte** : territoire, période, saison, sexe, âge ou stade, population, sauvage ou captif, méthode, unités ;
+- ce que la source **soutient exactement**, et ses limites.
+
+Une page secondaire qui cite un ouvrage ne prouve pas que l'ouvrage dit cela. Si l'ouvrage original peut lever un doute, cherche-le par une voie autorisée (accès ouvert, HAL, BHL selon ses droits) ; sinon, garde l'information avec la mention « ouvrage cité non consulté ».
+
+## 5. Comparer les preuves
+
+### Même valeur, contexte différent ?
+
+Avant de conclure à une contradiction, compare :
+- les unités (90 mm = 9 cm) et les intervalles (deux plages qui se chevauchent sont compatibles) ;
+- le sexe, l'âge ou le stade ;
+- la région, la saison, l'année ;
+- la population ;
+- la méthode.
+
+Des valeurs de contextes différents ne se contredisent pas : présente-les ensemble, chacune avec son contexte. Deux formulations différentes d'un même fait ne sont pas une contradiction.
+
+### Corroboration
+
+Une information est **corroborée** quand au moins deux sources concordantes ont des origines indépendantes.
+- Une source qui contredit ne compte jamais comme soutien.
+- L'origine se reconnaît au DOI, sinon au premier auteur et à l'année. Deux portails, deux traductions ou deux paraphrases d'une même étude font **une seule origine**.
+- Une page secondaire sans référence explicite ne compte pas pour la corroboration.
+- Origine inconnue : ne pas affirmer l'indépendance.
+
+### Compétence
+
+Pour départager des valeurs vraiment incompatibles, juge la compétence pour **ce fait précis** :
+- nature de la source (primaire, puis synthèse, puis secondaire) ;
+- méthode décrite ;
+- ouvrage original lu et concordant ;
+- pertinence géographique et temporelle ;
+- source rétractée ou corrigée, à écarter.
+
+Une source n'est déclarée « plus compétente » qu'avec un **motif écrit** (par exemple : étude de terrain en France contre moyenne mondiale). Une étude primaire isolée ne l'emporte pas mécaniquement sur une synthèse rigoureuse. Une source récente n'est pas automatiquement meilleure.
+
+Si l'écart de compétence est net, retiens la meilleure valeur et mentionne la divergence avec sa source. Sinon, le point est **contradictoire** : présente les valeurs et leurs sources, sans voter à la majorité ni éliminer la source minoritaire.
+
+### Preuve partielle, source indisponible, valeur précédente
+
+- **Preuve partielle** : retiens seulement la partie soutenue, et dis ce qui reste non établi.
+- **Source indisponible** : signale-la. La dernière valeur connue reste une candidate, avec cette limite. Les nouvelles preuves sont examinées normalement.
+- **Fiche ou affirmation fournie par l'utilisateur** : remplace une valeur seulement si la nouvelle preuve est plus compétente pour le même contexte, ou si l'ancienne est retirée. Indique l'ancienne valeur, la nouvelle, les preuves et le motif.
+
+## 6. États d'une information
+
+| État | Sens |
+|---|---|
+| Établie | Une source compétente soutient la valeur pour ce contexte |
+| Corroborée | Au moins deux sources concordantes, d'origines indépendantes |
+| Incertaine | Source seulement secondaire sans référence, preuve partielle, ou ouvrage cité non lu sur un point fragile |
+| Contradictoire | Valeurs incompatibles pour le même contexte, sans écart de compétence net |
+| Non renseignée | Aucune source trouvée ou accessible |
+| Hors contexte | Information vraie ailleurs (autre région, captivité, autre espèce du groupe) mais pas pour la question posée |
+
+Ces états qualifient la **connaissance**. Ils sont distincts du **droit de réutiliser** le contenu (`droits-et-ethique.md`).
+
+**Ne remplissent jamais un point propre à l'espèce** :
+- une information générale sur le groupe (à citer comme contexte seulement) ;
+- une valeur obtenue en captivité présentée comme sauvage ;
+- une moyenne nationale fabriquée à partir de valeurs régionales ;
+- un souvenir non sourcé.
+
+## 7. Identification prudente
+
+1. Note ce qui est observable sur l'image ou dans la description : taille, couleurs, motifs, forme, comportement, milieu, lieu et date approximatifs.
+2. Propose des **hypothèses** classées, avec les caractères discriminants qui les soutiennent ou les affaiblissent.
+3. Cite les **confusions possibles** et le caractère qui permettrait de trancher : vue de dessous, chant, période, région.
+4. Donne une confiance **qualitative** (forte, moyenne, faible), jamais un pourcentage inventé.
+5. **Abstiens-toi** si les éléments ne suffisent pas, en disant ce qui manque. Certains groupes ne se déterminent pas sur photo (examen sous loupe, génitalia, ADN) : dis-le.
+
+Une catégorie d'images ou une observation validée par une communauté est un **indice**, jamais une garantie d'identité.
+
+## 8. Observations, saisonnalité et tendances
+
+- Un pic de signalements décrit d'abord l'effort d'observation, pas forcément l'activité de l'animal.
+- Une absence de signalement n'est pas une absence de l'animal.
+- Un signalement daté prouve la présence, pas la reproduction.
+- Une tendance exige une méthode (suivi standardisé, évaluation publiée).
+- Une recommandation d'observation garde son territoire, sa période, ses sources et ses limites.

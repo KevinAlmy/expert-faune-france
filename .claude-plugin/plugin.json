@@ -1,7 +1,7 @@
 {
   "name": "expert-faune-france",
-  "description": "Fiches sourcées sur la faune sauvage de France métropolitaine, Corse comprise : identité, présence, enrichissement et traçabilité de chaque information.",
-  "version": "0.1.0",
+  "description": "Méthode d'expertise naturaliste sourcée sur la faune sauvage de France métropolitaine, Corse comprise : questions, vérifications, identifications prudentes, fiches et catalogues.",
+  "version": "1.0.0",
   "author": {
     "name": "KevinAlmy",
     "url": "https://github.com/KevinAlmy"
@@ -9,5 +9,11 @@
   "homepage": "https://github.com/KevinAlmy/expert-faune-france",
   "repository": "https://github.com/KevinAlmy/expert-faune-france",
   "license": "MIT",
-  "keywords": ["faune", "biodiversité", "taxref", "naturaliste", "france"]
+  "keywords": [
+    "faune",
+    "biodiversité",
+    "taxref",
+    "naturaliste",
+    "france"
+  ]
 }

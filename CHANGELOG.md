@@ -1,5 +1,28 @@
 # Journal des versions
 
+## 1.0.0 — 29 novembre 2026 (non publiée) — rupture de périmètre
+
+Application de la spécification v1.0 (`docs/SPECIFICATION-v1.0.md`). Le skill devient une méthode d'expertise sans script obligatoire, sans base, sans format imposé et sans publication. Détail élément par élément : `MIGRATION.md`.
+
+- Nouveau skill `expert-faune`, qui remplace `fiche` :
+  - `SKILL.md` concis : capacités de l'environnement, 8 règles absolues, méthode courte, réponse proportionnée ;
+  - références chargées à la demande : `methode.md`, `sources.md`, `droits-et-ethique.md`, `formats.md` ;
+  - 8 exemples couvrant 8 groupes animaux.
+- Règles des versions 0.x réexprimées en méthode :
+  - corroboration par origines indépendantes ;
+  - compétence motivée ;
+  - contextes et unités ;
+  - preuves partielles ;
+  - TAXREF prioritaire et non exclusif, avec la table des codes v18 ;
+  - aucune autorisation implicite ;
+  - photos et localisations protectrices ;
+  - aucune validation humaine imposée.
+- Code des versions 0.x déplacé dans `outils/` avec tous ses tests. Il ne fait plus partie du skill. Ses limites connues restent à traiter par tout consommateur qui le réutilise.
+- Nouveaux :
+  - tests de structure du skill (`tests/test_skill.py`) ;
+  - évaluations (`evaluations/` : 15 scénarios, grille, outil d'exécution sur le skill installé, résultats versionnés).
+- Documentation des versions 0.x regroupée dans `docs/historique-0.x/`.
+
 ## 0.2.0 — révision complète du 29 novembre 2026 (non publiée)
 
 Révision après contre-analyse. Format de fiche 0.3 ; les fiches 0.1 et 0.2 se migrent sans nouvelle recherche (`efr.py migrer`).

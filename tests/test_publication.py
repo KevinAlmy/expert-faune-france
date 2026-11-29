@@ -237,7 +237,7 @@ def test_attribution_absente_de_l_export_detectee():
 
 
 def test_migration_ancienne_fiche_reelle():
-    ancienne = json.loads((Path(__file__).resolve().parent.parent / "docs/exemples/grenouille-rousse.json").read_text())
+    ancienne = json.loads((Path(__file__).resolve().parent.parent / "docs/historique-0.x/exemples/grenouille-rousse.json").read_text())
     nouvelle = migration.migrer(ancienne, COMMERCIAL)
     assert ancienne != nouvelle and nouvelle["version_format"]
     for f in nouvelle["familles"].values():
@@ -332,7 +332,7 @@ def test_bhl_droits_par_ouvrage():
 
 def test_aucune_decision_n_attend_un_humain():
     sources = "".join(
-        p.read_text() for p in (Path(__file__).resolve().parent.parent / "skills/fiche/efr").glob("*.py") if p.name != "migration.py"
+        p.read_text() for p in (Path(__file__).resolve().parent.parent / "outils/efr").glob("*.py") if p.name != "migration.py"
     )
     for mot in ("validation_humaine", "en_attente_validation", "revue_manuelle", '"proposee"'):
         assert mot not in sources

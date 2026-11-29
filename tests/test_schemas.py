@@ -26,7 +26,7 @@ def test_registre_invalide_refuse(tmp_path):
 
 @pytest.mark.parametrize("nom", ["profil-commercial.exemple.json", "profil-projet.exemple.json"])
 def test_profils_exemples_valides(nom):
-    profils.charger(RACINE / "skills/fiche/config" / nom)
+    profils.charger(RACINE / "outils/config" / nom)
 
 
 @pytest.mark.parametrize("contenu", ["{", "[]", '{"usage_commercial": "oui"}', '{"usage_commercial": true, "inconnu": 1}', "{}"])

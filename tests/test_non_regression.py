@@ -1,4 +1,4 @@
-"""Un test par défaut confirmé lors de l'état des lieux (docs/revision/reproduction-avant.json).
+"""Un test par défaut confirmé lors de l'état des lieux (docs/historique-0.x/revision/reproduction-avant.json).
 
 Chaque test échouait avec le code précédent (reproduction enregistrée) et passe désormais.
 """
@@ -268,7 +268,7 @@ def test_D19_admission_alternative_malgre_taxref():
 
 
 def test_D19b_code_p_ne_deduit_pas_l_indigenat():
-    codes = json.loads((RACINE / "skills/fiche/config/taxref-v18.json").read_text())["codes"]
+    codes = json.loads((RACINE / "outils/config/taxref-v18.json").read_text())["codes"]
     assert "origine" not in codes["P"]
 
 
@@ -298,12 +298,12 @@ def test_D21_aucune_version_de_licence_inventee():
 
 
 def test_D22_aucune_validation_humaine_des_photos():
-    texte = (RACINE / "skills/fiche/SKILL.md").read_text()
+    texte = (RACINE / "skills/expert-faune/SKILL.md").read_text()
     assert "validation appartient" not in texte and 'statut: "proposee"' not in texte
 
 
 def test_D23_nd_redimensionnement_non_presente_comme_interdit():
-    sources = "".join(p.read_text() for p in (RACINE / "skills/fiche").rglob("*.py"))
+    sources = "".join(p.read_text() for p in (RACINE / "outils").rglob("*.py"))
     assert "recadrage et redimensionnement interdits" not in sources
 
 

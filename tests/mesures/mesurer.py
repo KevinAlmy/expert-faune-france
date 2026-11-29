@@ -2,7 +2,7 @@
 """Mesures séparées sur un lot de fiches : couverture des champs, provenance des preuves,
 erreurs détectées, incertitudes et réutilisabilité (profil fourni).
 
-Usage : python3 tests/outils/mesurer.py <dossier ou fichiers .json> [--json]
+Usage : python3 tests/mesures/mesurer.py <dossier ou fichiers .json> [--json]
 Les fiches doivent être au format courant (les recalculer ou migrer d'abord).
 """
 
@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills" / "fiche"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "outils"))
 from efr.affirmations import affirmations_de_champs, nature
 
 

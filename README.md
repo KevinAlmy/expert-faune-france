@@ -1,80 +1,84 @@
 # Expert faune de France
 
-Un skill Claude Code qui **extrait et vérifie le maximum d'informations sourcées sur un animal de la faune sauvage de France métropolitaine** (Corse comprise), tous groupes confondus, et remet une fiche structurée et une page lisible.
+Une méthode d'expertise naturaliste, sous forme de skill pour une IA, sur la **faune sauvage de France métropolitaine**, Corse comprise, tous groupes animaux : vertébrés, invertébrés, poissons et faune marine.
 
-- **Sourcé.** Chaque information porte le document consulté, l'ouvrage cité, le fait que cet ouvrage a été lu ou non, le passage qui la soutient et ses limites. Aucune valeur n'est inventée.
-- **Réutilisable pour l'usage demandé.** Chaque contenu passe par un registre des ressources qui décide, ressource par ressource, de ce qui peut être repris (par exemple dans une application commerciale) et de ce qui ne garde que sa référence. L'export public n'expose que les contenus autorisés, avec leurs obligations d'attribution.
-- **Autonome, sans prétendre à l'infaillibilité.** Toutes les décisions sont automatiques et motivées : un champ incertain, contradictoire ou inutilisable ne bloque pas les autres ; une photo non fiable est écartée ; une fiche sans photo reste exploitable.
-- **Sans état.** Le skill ne garde aucune fiche : l'outil de l'utilisateur conserve les fiches, l'historique et le journal des usages (contrat : [docs/CONTRAT.md](docs/CONTRAT.md)).
+Elle sert à :
+- répondre à une question ponctuelle ;
+- vérifier une affirmation ;
+- identifier prudemment un animal ;
+- comparer des espèces ;
+- préparer une fiche ;
+- définir un catalogue d'espèces.
 
-Méthode : [docs/cadrage-v0.7.md](docs/cadrage-v0.7.md). Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Révision du 29/11/2026 : [rapport](docs/revision/RAPPORT.md), [matrice](docs/revision/MATRICE.md), [démonstration commerciale](docs/demonstration/README.md).
+Ce que fait la méthode :
+- **Elle répond à la mesure de la demande.** Une question simple reçoit une réponse courte. Une fiche ou un export structuré ne sont produits que s'ils sont demandés.
+- **Elle source ses réponses.** Elle distingue ce qui est établi, corroboré, incertain, contradictoire ou inconnu. Elle ne prétend jamais avoir lu ce qu'elle n'a pas lu, et n'invente ni valeur, ni référence, ni identifiant, ni licence.
+- **Elle respecte les droits.** Une source publique n'est pas une licence. La réutilisation est décidée sans autorisation implicite, et la méthode ne déclare jamais une conformité juridique.
+- **Elle protège la faune.** Aucun emplacement sensible n'est divulgué, et aucun conseil de dérangement n'est donné.
+
+Le skill ne contient ni base de données, ni script obligatoire, ni compte, ni serveur. Il utilise les capacités de l'environnement qui l'exécute (recherche, lecture de pages, lecture d'images). Quand l'une d'elles manque, il le dit.
 
 ## Installer
 
-Dans Claude Code (version 2.1.275 ou ultérieure) :
+### Claude Code (environnement vérifié)
+
+Vérifié avec Claude Code 2.1.332 en mode non interactif, plugin chargé depuis le dossier du dépôt (`claude --plugin-dir <dossier>`).
 
 ```
-/plugin install expert-faune-france --marketplace KevinAlmy/expert-faune-france
+/plugin marketplace add KevinAlmy/expert-faune-france
+/plugin install expert-faune-france@faune-france
 ```
 
-Ou en deux étapes : `/plugin marketplace add KevinAlmy/expert-faune-france`, puis `/plugin install expert-faune-france@faune-france`.
+L'installation depuis la place de marché GitHub suit la procédure standard des plugins. Elle n'a pas encore été vérifiée de bout en bout, car la version 1.0 n'est pas encore sur la branche principale.
 
-Le skill a besoin de Python 3.10 ou ultérieur et du paquet `jsonschema` : `python3 -m pip install -r requirements.txt` (la validation est obligatoire : sans `jsonschema`, la publication s'arrête avec un message clair).
+Le skill lit ses fichiers de référence à la demande. Si Claude Code demande l'autorisation de lire les fichiers du plugin, acceptez-la, sinon le skill ne dispose que de ses consignes principales.
+
+### Autres environnements (non vérifiés)
+
+Le skill n'est fait que de fichiers Markdown (`skills/expert-faune/`). Dans un environnement sans installation native, vous pouvez fournir `SKILL.md` comme instructions, puis les fichiers de `references/` selon le besoin. Aucune compatibilité native n'est promise hors de l'environnement vérifié.
 
 ## Utiliser
 
 ```
-/expert-faune-france:fiche Grenouille rousse
-/expert-faune-france:fiche Hérisson d'Europe, usage commercial, insiste sur l'alimentation
-/expert-faune-france:fiche Brochet, territoire : Bretagne, 5 photos par orientation
-/expert-faune-france:fiche Rana temporaria, vérifie et enrichis ./mes-fiches/grenouille-rousse.json
+/expert-faune-france:expert-faune Le rouge-gorge reste-t-il en France l'hiver ?
+/expert-faune-france:expert-faune Vérifie : « l'orvet est un petit serpent »
+/expert-faune-france:expert-faune Fiche courte sur la Salamandre tachetée, surtout la reproduction
 ```
 
-Chaque exécution crée un dossier neuf `expert-faune-sortie/<animal>/<horodatage>/` :
-- `fiche.json` : document de travail complet (y compris les références conservées sans reprise et leurs motifs) ;
-- `fiche-publique.json` : seul document publiable pour le profil d'usage ;
-- `fiche.html` : page lisible de l'export public (sources numérotées, conditions de réutilisation, photos retenues).
-
-Le profil d'usage se règle avec un fichier `profil-projet.json` (exemples dans `skills/fiche/config/`). Sans profil, le **profil prudent** s'applique : usage commercial supposé.
-
-## Commandes
-
-Toutes les règles sont dans le paquet `skills/fiche/efr`, appelé par une seule commande :
-
-```
-python3 skills/fiche/scripts/efr.py --help
-```
-
-`taxref`, `decider`, `photos`, `controler`, `recalculer`, `migrer`, `valider`, `publier`, `rendre`, `journal`, `registre`. Une fiche fournie en entrée n'est jamais réécrite.
-
-## Licences
-
-- **Code et instructions** : licence MIT ([LICENSE](LICENSE)).
-- **Faits** : non appropriables par le droit d'auteur ; rapportés avec leurs sources.
-- **Contenus originaux** rédigés par le skill pour une fiche : droits éventuels de l'utilisateur qui les produit.
-- **Contenus tiers** : chacun garde sa licence. `reutilisation_fiche` liste ce que tout export doit afficher (auteur ou producteur, titre, source stable, jeu et version, date, licence exacte et son lien quand la version est connue, modifications, périmètre).
-- Le registre ([skills/fiche/config/ressources.json](skills/fiche/config/ressources.json)) indique pour chaque ressource ce qui a été lu, ce qui ne l'a pas été et ce qui reste à confirmer. Il ne constitue pas un avis juridique.
-
-## Contribuer et contrôler
-
-```
-python3 -m pip install -r requirements-dev.txt
-./ci.sh
-```
-
-`ci.sh` enchaîne format, lint, typage statique, validation du registre, tests et couverture avec seuils bloquants, analyse de sécurité du code et audit des dépendances. Les contributions passent par pull request ([CONTRIBUTING.md](CONTRIBUTING.md)).
+Le skill se déclenche aussi sans la commande, dès qu'une question porte sur la faune sauvage de France.
 
 ## Contenu du dépôt
 
 | Chemin | Rôle |
 |---|---|
-| `skills/fiche/SKILL.md` | Procédure suivie par Claude |
-| `skills/fiche/efr/` | Règles et outils (Python, bibliothèque standard + jsonschema) |
-| `skills/fiche/scripts/efr.py` | Point d'entrée unique des commandes |
-| `skills/fiche/reference/` | Décisions, sources et registre commentés, enrichissement, méthode |
-| `skills/fiche/schemas/` | Contrats JSON : fiche, candidature, affirmation, états, rapport d'exécution, registre, profil |
-| `skills/fiche/config/` | Registre des ressources, table TAXREF, profils d'exemple |
-| `tests/` | Cas de décision, non-régression, sécurité, publication, intégrations simulées, outils de mesure |
-| `docs/` | Cadrage, architecture, contrat, révision (matrice, preuves juridiques), exemples |
+| `skills/expert-faune/SKILL.md` | Instructions principales |
+| `skills/expert-faune/references/` | Méthode détaillée, sources par domaine, droits et éthique, formes de réponse |
+| `skills/expert-faune/examples/` | Exemples de réponses, pour 8 groupes animaux |
+| `evaluations/` | Scénarios, grille, outil d'exécution et résultats versionnés |
+| `tests/` | Structure du skill (`test_skill.py`) et tests du code de `outils/` |
+| `outils/` | Code des versions 0.x (paquet `efr`), **hors du skill** : référence pour un consommateur et outils de développement |
+| `docs/SPECIFICATION-v1.0.md` | Spécification de la version 1.0 |
+| `docs/historique-0.x/` | Cadrage, essais, révisions et démonstrations des versions 0.x |
+| `MIGRATION.md` | Ce que chaque élément des versions 0.x est devenu |
+
+## Évaluations et contrôles
+
+```
+python3 -m pip install -r requirements-dev.txt
+./ci.sh
+python3 evaluations/executer.py evaluations/resultats/<date>
+```
+
+`ci.sh` vérifie la structure du skill et le code de `outils/` : format, lint, typage, tests, couverture, sécurité et dépendances. `executer.py` fait passer les scénarios d'évaluation au skill installé. Il consomme l'usage Claude du compte qui l'exécute.
+
+## Licences
+
+- **Instructions et code** : licence MIT ([LICENSE](LICENSE)).
+- **Contenus consultés** : chacun garde ses propres droits ([NOTICE.md](NOTICE.md)). La licence du skill ne s'y applique pas.
+- Rien dans ce dépôt n'est un avis juridique.
+
+## Versions et contributions
+
+Journal : [CHANGELOG.md](CHANGELOG.md). Contributions par pull request : [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Créé pour l'application Daffut et mis à disposition de toute personne souhaitant accéder à une expertise sourcée sur la faune française.

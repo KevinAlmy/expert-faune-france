@@ -2,8 +2,8 @@
 """Échantillon reproductible d'affirmations, confrontées aux passages des documents consultés.
 
 Usage :
-  python3 tests/outils/echantillon.py tirer <dossier de fiches> --par-fiche 3 --graine 20261128 --textes <cache> > echantillon.json
-  python3 tests/outils/echantillon.py bilan echantillon-juge.json
+  python3 tests/mesures/echantillon.py tirer <dossier de fiches> --par-fiche 3 --graine 20261128 --textes <cache> > echantillon.json
+  python3 tests/mesures/echantillon.py bilan echantillon-juge.json
 
 `tirer` choisit, avec une graine fixe, des affirmations dont le document consulté peut
 être relu (texte brut mis en cache par la relance des contrôles), et propose pour chacune
@@ -29,7 +29,7 @@ import unicodedata
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RACINE / "skills" / "fiche"))
+sys.path.insert(0, str(RACINE / "outils"))
 from efr.affirmations import parcourir as affirmations  # noqa: E402
 
 

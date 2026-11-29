@@ -5,25 +5,27 @@ Les contributions sont bienvenues par pull request ; elles sont relues puis fusi
 ## Processus
 
 1. Une issue ou une description claire du changement voulu.
-2. Test d'abord : un cas dans `tests/cas/` pour une règle de décision, un test de non-régression pour un défaut, un test de sécurité pour une entrée externe.
-3. Code minimal dans le paquet `skills/fiche/efr`, puis refactorisation.
-4. `./ci.sh` doit réussir (format, lint, typage, registre, tests, couverture avec seuils bloquants, analyse de sécurité, audit des dépendances).
+2. Pour une règle du skill : modifier la référence concernée dans `skills/expert-faune/references/`, ajouter ou adapter un scénario dans `evaluations/scenarios.json` (et un exemple si la forme de réponse change).
+3. `./ci.sh` doit réussir : structure du skill, puis code de `outils/` (format, lint, typage, tests, couverture, sécurité, dépendances).
+4. Faire passer les scénarios concernés : `python3 evaluations/executer.py evaluations/resultats/<date> S01 …`, puis noter les résultats avec `evaluations/grille.md`.
 
-## Où placer le code
+## Où placer quoi
 
-| Type de code | Emplacement |
+| Contenu | Emplacement |
 |---|---|
-| Règles pures (preuves, réutilisation, admission, diffusion) | `efr/preuves.py`, `efr/reutilisation.py`, `efr/admission.py`, `efr/diffusion.py` |
-| Contrats et validation | `skills/fiche/schemas/`, `efr/schemas.py`, `efr/validation.py` |
-| Réseau et fichiers | `efr/reseau.py`, `efr/fichiers.py` (jamais d'accès direct ailleurs) |
-| Export | `efr/publication.py`, `efr/html.py` |
-| Commandes | `efr/cli.py` (appelle les fonctions ci-dessus, sans règle propre) |
-| Ressources et licences | `skills/fiche/config/ressources.json`, avec une preuve officielle pour chaque affirmation |
+| Instructions principales (courtes) | `skills/expert-faune/SKILL.md` |
+| Règles scientifiques | `skills/expert-faune/references/methode.md` |
+| Sources, domaines de compétence, constats sur les droits | `skills/expert-faune/references/sources.md` |
+| Réutilisation, photos, localisations, observation | `skills/expert-faune/references/droits-et-ethique.md` |
+| Formes de réponse | `skills/expert-faune/references/formats.md` |
+| Exemples (sans valeur ni référence inventées) | `skills/expert-faune/examples/` |
+| Code de production de fiches (hors skill) | `outils/` |
 
 ## Règles
 
 - Aucune dépendance nouvelle sans justification (besoin, poids, licence, maintenance) ; les dépendances d'exécution sont dans `requirements.txt`.
 - Aucun secret dans le dépôt, les messages ou les journaux.
-- Toute affirmation juridique du registre cite la page officielle lue, ou indique qu'elle n'a pas pu être lue.
-- Une méthode modifiée met à jour `docs/cadrage-v0.7.md` (section 0) et `CHANGELOG.md`.
+- Toute affirmation sur les droits d'une ressource cite la page officielle lue et sa date, ou indique qu'elle n'a pas pu être lue.
+- Le skill ne contient que du Markdown ; aucune commande ne doit y devenir obligatoire.
+- Une méthode modifiée met à jour `CHANGELOG.md` ; une rupture de périmètre met aussi à jour `MIGRATION.md`.
 - Messages de commit clairs, à l'impératif, en français.
