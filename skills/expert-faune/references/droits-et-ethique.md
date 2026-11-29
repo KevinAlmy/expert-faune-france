@@ -40,6 +40,8 @@ Pour chaque usage, la décision est l'une des suivantes :
 
 En cas de décision « non établi » ou « refusé » : chercher une alternative qualifiée, ou omettre l'élément concerné, en le disant, sans bloquer le reste de la réponse.
 
+Une alternative doit rester scientifiquement honnête. Par exemple, si tu proposes de **calculer une période (vol, ponte, présence) à partir d'occurrences** sous licence ouverte, signale ses biais dans la même réponse : effort d'observation inégal, niveau de validation des données, doublons, années et régions couvertes (`methode.md`, § 8). Une telle période décrit les données ; ce n'est pas un fait biologique établi.
+
 ## 3. Distinguer les contenus
 
 | Contenu | Repère |

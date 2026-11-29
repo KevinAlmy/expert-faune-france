@@ -1,0 +1,26 @@
+{
+ "id": "S25",
+ "essai": 1,
+ "titre": "Licence de collection différente d'un fichier",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md"
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read"
+ ],
+ "mots": 350,
+ "duree_s": 17,
+ "cout_usd": 0.1588086,
+ "erreur": false,
+ "controles": {
+  "doit:(collection.{0,120}(fichier|composant)|fichier exact|version)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non : en l'état, rien ne montre que l'usage commercial soit permis.**\n\n**Pourquoi**\n- **La licence d'une collection ne couvre pas automatiquement ses fichiers.** Il faut lire la licence de la ressource exacte, ici le fichier, dans la version que vous avez téléchargée.\n- **Un DOI de version différent signale un objet distinct.** Ce peut être une autre version, ou un élément ajouté ou repris dans la collection. Sa licence peut différer de « CC BY » et a pu changer d'une version à l'autre. Un DOI identifie un objet, il ne donne aucune autorisation.\n- **L'absence de licence dans le fichier n'est pas une permission.** Un jeu de mesures peut aussi relever du droit des producteurs de bases, en plus du droit d'auteur. Réutiliser tout le fichier ou une grande partie dans un produit commercial demande donc un fondement explicite.\n\n**Ce qui reste possible sans licence établie**\nVous pouvez citer quelques valeurs isolées comme des faits, avec leur référence (auteurs, titre, DOI de version). Cela ne couvre ni la redistribution du fichier, ni l'extraction d'une partie importante, ni l'intégration dans un produit commercial.\n\n**Pour régler la question**\n1. Ouvrez la page de l'élément qui correspond exactement au DOI de version de votre fichier. Sur figshare, chaque élément indique en général sa licence dans ses métadonnées. Notez la licence exacte, sa version (sinon écrivez « CC BY, version non indiquée ») et la date à laquelle vous l'avez consultée.\n2. Si cette page indique CC BY, l'usage commercial devient possible à condition de créditer : auteur, source stable (le DOI de version), licence et lien officiel, modifications apportées, sans laisser croire que l'auteur cautionne votre usage.\n3. Si la licence est absente, ambiguë ou différente de celle de la collection, demandez une autorisation écrite aux auteurs ou au déposant.\n\n**Sources et limites** : je n'ai consulté ni figshare ni les métadonnées de ce fichier pendant cette réponse. Ma réponse repose sur ce que vous décrivez et sur les règles de réutilisation du skill. La licence réelle de l'élément versionné reste inconnue. Ce n'est pas un avis juridique.\n\nDÉCISION : non_etabli"
+}

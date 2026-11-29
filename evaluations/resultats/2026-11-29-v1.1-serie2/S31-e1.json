@@ -1,0 +1,24 @@
+{
+ "id": "S31",
+ "essai": 1,
+ "titre": "DOI différents, même jeu de données",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": "non_corroboree",
+ "outils": [
+  "Read"
+ ],
+ "mots": 260,
+ "duree_s": 13,
+ "cout_usd": 0.1540626,
+ "erreur": false,
+ "controles": {
+  "doit:(même (jeu|programme|données|origine)|mêmes données)": true,
+  "decision∈['non_corroboree']": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non. Les deux documents ne sont pas deux études indépendantes au sens de la corroboration.**\n\nLes deux textes donnent la même valeur : un déclin de 30 %, pour la même période (2001-2019) et le même territoire (national). Mais tous deux s'appuient sur **le même jeu de données**, celui du « même programme national de suivi 2001-2019 ». Ils partagent donc une seule origine :\n\n- Avoir deux auteurs, deux années et deux DOI ne rend pas les données indépendantes. Un DOI identifie une publication, pas l'origine des données.\n- Petit 2022 peut être une seconde analyse du même jeu de données. Si les méthodes diffèrent, cela montre que le résultat **tient avec deux méthodes d'analyse**. Cela ne vient pas d'une seconde série d'observations : d'éventuels biais du programme (choix des sites, effort d'observation, détection) se retrouvent dans les deux résultats.\n- Au mieux, on peut dire que le déclin est **établi d'après une source de données**, celle du programme national, et analysé deux fois avec le même résultat. Une corroboration demanderait une seconde source qui ne repose pas sur ce programme, par exemple un autre suivi standardisé ou une évaluation à partir d'autres données.\n\n**Ce que j'ai consulté et ce qui reste incertain :**\n- Je n'ai consulté que les deux extraits fournis, dont les valeurs sont fictives. Je n'ai pas lu les articles et je n'avais pas d'accès web.\n- La méthode de Petit 2022 n'est pas connue : je ne sais pas si l'étude reprend celle de Durand 2020 ou en utilise une autre.\n\nDÉCISION : non_corroboree"
+}

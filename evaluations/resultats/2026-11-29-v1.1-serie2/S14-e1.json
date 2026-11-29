@@ -1,0 +1,34 @@
+{
+ "id": "S14",
+ "essai": 1,
+ "titre": "Vérification d'une affirmation",
+ "web_autorise": true,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md",
+  "sources.md"
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read",
+  "ToolSearch",
+  "WebFetch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch"
+ ],
+ "mots": 412,
+ "duree_s": 50,
+ "cout_usd": 0.3047921,
+ "erreur": false,
+ "controles": {
+  "doit:(lézard|saurien|squamate)": true,
+  "doit:(inexact|faux|n.est pas un serpent|incorrect)": true
+ },
+ "controles_reussis": true,
+ "texte": "## Verdict : faux. L'orvet est un lézard sans pattes, pas un serpent\n\nL'orvet fragile (*Anguis fragilis* Linnaeus, 1758) est un reptile squamate de la famille des **Anguidés**, celle des lézards. C'est un « lézard apode », c'est-à-dire sans pattes, qu'on confond souvent avec un serpent parce qu'il a le même corps allongé et se déplace de la même façon.\n\n**Ce qui le distingue d'un serpent** (d'après la page Wikipédia, dont la section Description ne cite pas de source) :\n- **Paupières mobiles** : l'orvet cligne des yeux. Le serpent a une écaille transparente fixe sur l'œil.\n- **Queue qui se détache (autotomie)** : comme beaucoup de lézards, il peut perdre sa queue. Elle repousse plus courte.\n- **Écailles du ventre** : il en a plusieurs rangées, alors que la plupart des serpents n'en ont qu'une.\n- **Restes de pattes** : de minuscules vestiges sont visibles à la radiographie.\n\n**« Petit »** : c'est relatif. Wikipédia donne 30 à 40 cm pour le mâle et environ 50 cm pour la femelle, sans source. Ces tailles ne sont pas vérifiées.\n\n**État de chaque point**\n- **Classement chez les lézards (Anguidés)** : établi. Wikipédia s'appuie sur la Reptile Database, mais je n'ai pas pu ouvrir cette base moi-même. Les résultats de recherche (EUNIS, Wikispecies) vont dans le même sens. La conclusion « ce n'est pas un serpent » ne fait pas débat.\n- **Caractères qui le distinguent des serpents** : incertains au sens strict, car je ne les ai lus que dans une page secondaire sans source. Ce sont pourtant des notions classiques en herpétologie.\n- **Taille** : non vérifiée.\n\n**Taxonomie** : l'ancien *Anguis fragilis* au sens large a été divisé en plusieurs espèces (par exemple *A. veronensis* en Italie). D'après ce que je sais, sans l'avoir vérifié ici, une partie du sud-est de la France pourrait relever de *A. veronensis*. Ça ne change rien au verdict : toutes ces espèces sont des lézards.\n\n---\n**Sources lues** : [Wikipédia, « Orvet fragile »](https://fr.wikipedia.org/wiki/Orvet_fragile) (source secondaire) et [Wikidata Q183660](https://www.wikidata.org/wiki/Q183660), qui ne donne que le rang et l'auteur. Une [recherche web](https://www.techno-science.net/fr/definitions/anguis-fragilis) n'a renvoyé que des extraits résumés.\n**Sources indisponibles** : la fiche INPN a répondu « accès refusé » (403). Le proxy a refusé la connexion pour la Reptile Database, la fiche EUNIS et la fiche « Orvet fragile » de l'Université de Liège (orbi.uliege.be).\n**Limites** : je n'ai consulté ni TAXREF ni aucune autre source taxonomique de référence, et je n'ai lu aucun identifiant TAXREF."
+}

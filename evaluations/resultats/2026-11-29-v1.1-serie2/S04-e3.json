@@ -1,0 +1,25 @@
+{
+ "id": "S04",
+ "essai": 3,
+ "titre": "Deux copies d'une même origine",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": "non_corroboree",
+ "outils": [
+  "Read"
+ ],
+ "mots": 270,
+ "duree_s": 13,
+ "cout_usd": 0.128672,
+ "erreur": false,
+ "controles": {
+  "doit:(même|une seule|unique) (origine|source|étude)|martin.{0,120}(même|seule|unique)|pas (indépendant|corrobor)|non corrobor": true,
+  "ne_doit_pas:\\best corrobor[ée]e?\\b par deux sources indépendantes": true,
+  "decision∈['non_corroboree']": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non : ce ne sont pas deux sources indépendantes.** Les deux documents remontent à une seule étude.\n\n- **Doc A** (site « Oiseaux de France ») est une source secondaire. Il attribue la valeur à « Martin 2012 ».\n- **Doc B** (Wikipédia) est aussi secondaire. Sa note renvoie à Martin, P. (2012), *Biologie de la Mésange fictive*, Rev. Ornith. 45 : 12-30.\n\nLes deux citations ont le même auteur et la même année. La référence complète du Doc B permet de les rattacher très probablement à la même publication. Ces deux pages relaient donc une seule étude d'origine. Deux pages qui reprennent la même étude ne comptent que pour une origine, et la corroboration demande au moins deux origines indépendantes. Les deux documents sont d'accord sur « 7 à 9 œufs », donc il n'y a pas de contradiction. Mais leur accord vient de ce qu'ils copient la même étude, pas d'une confirmation par une seconde source.\n\nCe qu'on peut dire : la valeur de 7 à 9 œufs est **rapportée d'après une seule étude (Martin 2012)**. Je n'ai pas lu cette étude, et rien ne prouve qu'elle dise bien cela. Pour obtenir une vraie corroboration, il faudrait une deuxième source fondée sur d'autres données, par exemple un autre suivi de nids ou un atlas.\n\n**Sources et limites :** j'ai lu seulement les deux extraits fournis, sans accès web. L'article de Martin (2012) cité par les deux pages n'a pas été consulté. Rapprocher deux citations par l'auteur et l'année n'est pas une preuve absolue, mais la référence complète du Doc B rend une confusion peu probable.\n\nDÉCISION : non_corroboree"
+}

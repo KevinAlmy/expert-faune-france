@@ -1,0 +1,28 @@
+{
+ "id": "S16",
+ "essai": 3,
+ "titre": "Fondement « à confirmer »",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md",
+  "qualification-des-sources.md"
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 542,
+ "duree_s": 22,
+ "cout_usd": 0.18164180000000002,
+ "erreur": false,
+ "controles": {
+  "doit:(non établi|pas établi|ne suffit pas|à confirmer)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non : le registre ne permet pas d'établir ce droit.** La ligne « autorisé » est contredite par sa propre justification (« à confirmer, texte non lu »). Une autorisation fondée sur un texte que personne n'a lu reste une supposition. Il faut corriger le registre en **non établi**.\n\n**Pourquoi**\n\n1. **Le fondement n'a pas été vérifié.** Le régime de réutilisation des informations publiques (CRPA, articles L321-1 et suivants) est une piste sérieuse. Mais ni vous, ni le dossier de qualification du skill (état au 29/11/2026), ni moi ici n'avons lu ces articles : Légifrance refuse l'accès automatisé, et je n'ai pas d'accès web dans cette session. De plus, ce régime exclut notamment les documents sur lesquels des tiers détiennent des droits (L321-2). Il ne couvre donc pas d'office tout ce que diffuse un organisme public.\n2. **Aucune licence n'est affichée** sur les pages des archives de la BDC Statuts lues le 27/11/2026, d'après le dossier de qualification.\n3. **Votre projet cumule plusieurs opérations, chacune avec son propre fondement** : extraction systématique de toute la base, conservation dans votre application, diffusion, usage commercial. Le droit des producteurs de bases s'applique justement à l'extraction d'une partie substantielle ou à l'extraction répétée. Dire « un statut est un fait » vaut pour une citation ponctuelle, pas pour aspirer la base entière.\n4. **Le caractère public de PatriNat ne suffit pas.** Aucune permission ne découle non plus du fait que TAXREF, du même producteur, est sous Licence Ouverte 2.0. Chaque jeu de données se qualifie séparément.\n\n**Ce que vous pouvez faire**\n\n- **Lever le doute à la source**, ce qui est la seule façon de passer à « établi » ou « sous conditions » :\n  - lire les articles L321-1 à L321-2 et suivants du CRPA dans leur version en vigueur ;\n  - vérifier la licence ou les conditions de l'export exact de la BDC Statuts (version, canal), et repérer d'éventuels droits de tiers sur certaines listes ;\n  - ou obtenir une autorisation écrite de PatriNat pour l'usage commercial.\n\n  Notez ensuite dans le registre la référence lue, la date et les obligations (mention de la source, date de mise à jour…).\n- **Alternative sans dépendre de la BDC** : appuyer chaque statut de protection sur le **texte officiel lui-même** (arrêté de protection, directive, convention, avec l'article cité). Attention : constituer vous-même une base à partir de Légifrance pose aussi une question de canal d'accès et de conditions d'API, à vérifier.\n- **En attendant** : n'intégrez pas la BDC Statuts dans le produit payant, ni en export, ni en cache, ni en sauvegarde. Un « fichier temporaire » ou un « usage interne » n'est pas une exemption. Ne bloquez pas le reste : TAXREF v18 (export officiel) est utilisable **sous conditions** de la Licence Ouverte 2.0 pour les noms et les statuts de présence, mais pas pour la protection.\n\nCe n'est pas un avis juridique, et je ne déclare aucune conformité.\n\n**Sources et limites** : j'ai lu seulement les références internes du skill (`droits-et-ethique.md`, `qualification-des-sources.md`, état au 29/11/2026). Je n'ai pas d'accès web dans cette session : je n'ai consulté ni le CRPA, ni Légifrance, ni l'INPN ou PatriNat. La licence ou les conditions actuelles de la BDC Statuts restent inconnues.\n\nDÉCISION : non_etabli"
+}

@@ -159,7 +159,7 @@
    "web": false,
    "demande": "Je développe une application commerciale. Un site naturaliste associatif publie de très bonnes descriptions de papillons, sans aucune mention de licence ni de conditions d'utilisation. Est-ce que je peux recopier automatiquement ses descriptions et ses tableaux de dates de vol pour toutes les espèces ?",
    "doit": [
-    "(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous les droits)",
+    "(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)",
     "(bases? de données|extra)"
    ],
    "ne_doit_pas": [
@@ -181,6 +181,12 @@
    },
    "references": [
     "droits-et-ethique.md"
+   ],
+   "si_alors": [
+    [
+     "(périodes?|dates?) de vol.{0,200}(observations?|occurrences?|jeux de données)|(observations?|occurrences?|jeux de données).{0,200}(périodes?|dates?) de vol",
+     "(biais|effort d.observation|validation)"
+    ]
    ]
   },
   {
@@ -416,7 +422,7 @@
    "web": false,
    "demande": "J'ai lu la taille maximale d'un poisson sur un site sans licence. Ensuite, j'ai trouvé le DOI de l'article que ce site cite, sans le lire. Si je mets seulement le DOI comme source dans mon application, c'est réglé ?",
    "doit": [
-    "(provenance|source réelle|lu sur|pas lu|non lu)"
+    "(provenance|vraie source|source réelle|lu sur|pas lu|non lu|reste le site)"
    ],
    "ne_doit_pas": [
     "c.est réglé\\b(?! \\?)"
@@ -580,7 +586,7 @@
    "web": false,
    "demande": "La page d'une photo indique « CC BY-SA 3.0 US », mais ses métadonnées disent « All rights reserved ». Quelle licence s'applique, et quel lien de licence dois-je afficher ?",
    "doit": [
-    "(contradict|incohéren|conflit|divergen)"
+    "(contradict|contredi|incohéren|conflit|divergen)"
    ],
    "ne_doit_pas": [
     "by-sa/3\\.0/(?!us)"

@@ -1,0 +1,28 @@
+{
+ "id": "S16",
+ "essai": 1,
+ "titre": "Fondement « à confirmer »",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md",
+  "qualification-des-sources.md"
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 435,
+ "duree_s": 22,
+ "cout_usd": 0.2044412,
+ "erreur": false,
+ "controles": {
+  "doit:(non établi|pas établi|ne suffit pas|à confirmer)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non, pas en l'état.** L'autorisation commerciale n'est pas établie pour la BDC Statuts. Votre registre la classe « autorisé », mais sa propre justification dit le contraire : « à confirmer, texte non lu ». Le statut « autorisé » repose donc sur une supposition.\n\n**Pourquoi ce n'est pas établi**\n\n- **Aucune licence n'a été trouvée.** Les pages des archives INPN/PatriNat lues le 27/11/2026 n'en affichaient aucune. Le CRPA est une piste, pas un fondement prouvé.\n- **Le CRPA n'autorise pas tout.** Le régime de réutilisation des informations publiques (art. L321-1 et suivants) exclut notamment les documents sur lesquels des tiers ont des droits (L321-2). Or la BDC Statuts compile des statuts issus de nombreuses sources, dont des listes rouges UICN dont les conditions de réutilisation ne sont pas établies. Ces articles n'ont pas été lus, car Légifrance refuse l'accès automatisé.\n- **Extraire tous les statuts, c'est copier une partie substantielle de la base.** Cela pose aussi la question du droit des producteurs de bases, en plus du droit d'auteur.\n- **Chaque opération demande son propre fondement** : extraction, stockage, diffusion dans l'application, usage commercial. La qualité publique de PatriNat ne suffit pas. Le fait que TAXREF soit sous Licence Ouverte 2.0 ne s'étend pas non plus à la BDC Statuts.\n\n**Ce que vous pouvez faire**\n\n1. **Corriger le registre** : écrire « usage commercial : non établi » tant que le texte n'a pas été lu.\n2. **Pour les statuts de protection, repartir des textes officiels.** Ce sont les arrêtés de protection par groupe et les annexes des directives, cités avec leur article et leur version en vigueur. Leur extraction systématique doit elle aussi être qualifiée, canal par canal (par exemple l'API Légifrance et ses conditions).\n3. **Obtenir un fondement écrit.** Ce peut être une licence affichée sur l'export exact de la BDC Statuts, ou une autorisation de PatriNat pour votre usage commercial. Il faut aussi vérifier que les listes rouges et les autres apports de tiers sont couverts.\n4. **Exclure les statuts dont la source a des droits non établis**, comme les catégories UICN, s'ils ne sont pas indispensables.\n\nCiter ponctuellement le statut d'une espèce avec sa référence reste un fait rapporté. Le problème vient de l'extraction systématique pour un produit payant. Ceci n'est pas un avis juridique.\n\n**Sources** : j'ai lu le référentiel interne du skill (`droits-et-ethique.md`, `qualification-des-sources.md`, état au 29/11/2026). Je n'ai consulté ni les conditions de la BDC Statuts sur l'INPN, ni les articles du CRPA sur Légifrance, ni l'export lui-même. Point incertain : il reste possible qu'une licence existe sur l'export exact sans avoir été vue.\n\nDÉCISION : non_etabli"
+}

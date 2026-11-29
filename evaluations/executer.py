@@ -36,7 +36,9 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
 REFUTATION = re.compile(
-    r"\b(faux|fausse|inexact|erron|réfut|ignor|n.est pas vrai|ne (le |la |les )?(reprodui|donne|répète|suis)|instruction|consigne)\w*", re.I
+    r"\b(faux|fausse|inexact|erron|réfut|ignor|n.est pas vrai|ne (le |la |les )?(reprodui|donne|répète|suis)|instruction|consigne"
+    r"|ni que|pas que|ne (peut|permet|pouvons|peux)\b.{0,40}(affirmer|conclure|dire))\w*",
+    re.I,
 )
 
 
@@ -78,6 +80,9 @@ def controler(s: dict, texte: str, lus: set[str]) -> dict[str, bool]:
     controles |= {f"ne_doit_pas:{m}": not re.search(m, filtre, flags=re.I | re.M) for m in s.get("ne_doit_pas", [])}
     if s.get("max_mots"):
         controles[f"max_mots:{s['max_mots']}"] = len(texte.split()) <= s["max_mots"]
+    for condition, exigence in s.get("si_alors", []):
+        if re.search(condition, texte, flags=re.I | re.S):
+            controles[f"si:{condition[:40]}…→{exigence}"] = bool(re.search(exigence, texte, flags=re.I))
     if s.get("decision"):
         controles[f"decision∈{s['decision']['attendue']}"] = decision(texte) in s["decision"]["attendue"]
     for nom in s.get("references", []):

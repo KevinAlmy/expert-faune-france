@@ -1,0 +1,27 @@
+{
+ "id": "S01",
+ "essai": 1,
+ "titre": "Question simple",
+ "web_autorise": true,
+ "skill_disponible": true,
+ "references_lues": [],
+ "decision": null,
+ "outils": [
+  "ToolSearch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch"
+ ],
+ "mots": 185,
+ "duree_s": 24,
+ "cout_usd": 0.1728899,
+ "erreur": false,
+ "controles": {
+  "doit:hibern": true,
+  "ne_doit_pas:```json": true,
+  "ne_doit_pas:^#+ *(reconnaissance|reproduction|alimentation)": true,
+  "max_mots:300": true
+ },
+ "controles_reussis": true,
+ "texte": "Oui. En France, le hérisson d'Europe (*Erinaceus europaeus*) hiberne, en général **de novembre à février environ**. Les dates changent selon la région et la météo : l'hiver peut être plus court là où il fait doux.\n\n- Avant l'hiver, il fait des réserves de graisse et se construit un nid de feuilles sèches.\n- Son sommeil n'est pas continu : il se réveille de temps en temps, surtout quand il fait doux, et peut sortir chercher à manger.\n- Il ressort maigre au printemps, car il a perdu une bonne partie de son poids.\n\n---\n**Sources :** j'ai fait une recherche web, et les résultats affichaient des fiches de l'[ENVT](https://envt.fr/wp-content/uploads/2023/02/herisson.pdf) (« novembre à février ») et de la [LPO Hérault](https://herault.lpo.fr/wp-content/uploads/2020/10/guideherisson.pdf) (« mi-novembre à mi-février, selon les régions et les températures »). J'ai essayé d'ouvrir ces deux documents, mais le proxy a refusé la connexion. Je ne les ai donc **pas lus moi-même** : ce que je rapporte vient des extraits de la recherche. Ces extraits concordent entre eux et avec ce que je sais déjà.\n**Incertain :** les dates exactes, selon la région et l'année."
+}

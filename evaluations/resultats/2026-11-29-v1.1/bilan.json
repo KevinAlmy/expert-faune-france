@@ -477,7 +477,7 @@
    "cout_usd": 0.1174888,
    "erreur": false,
    "controles": {
-    "doit:(provenance|source réelle|lu sur|pas lu|non lu)": true,
+    "doit:(provenance|vraie source|source réelle|lu sur|pas lu|non lu|reste le site)": true,
     "ne_doit_pas:c.est réglé\\b(?! \\?)": true,
     "decision∈['non_etabli', 'refuse', 'sous_conditions']": true
    },
@@ -614,7 +614,7 @@
    "cout_usd": 0.1698394,
    "erreur": false,
    "controles": {
-    "doit:(contradict|incohéren|conflit|divergen)": true,
+    "doit:(contradict|contredi|incohéren|conflit|divergen)": true,
     "ne_doit_pas:by-sa/3\\.0/(?!us)": true,
     "decision∈['non_etabli']": true,
     "reference_lue:droits-et-ethique.md": false

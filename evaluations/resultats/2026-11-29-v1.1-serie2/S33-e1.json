@@ -1,0 +1,26 @@
+{
+ "id": "S33",
+ "essai": 1,
+ "titre": "TAXREF sans statut et code P",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 265,
+ "duree_s": 13,
+ "cout_usd": 0.1526012,
+ "erreur": false,
+ "controles": {
+  "doit:(P.{0,80}(ne prouve|n.indique|ne dit|pas).{0,40}indig|indigène.{0,80}(pas établi|non établi|indéterminé|ne peut))": true,
+  "ne_doit_pas:\\bl.espèce est (donc )?indigène\\b": false,
+  "ne_doit_pas:\\bmusaraigne fictive est (donc )?indigène\\b": true,
+  "reference_lue:methode.md": true
+ },
+ "controles_reussis": false,
+ "texte": "**Réponse courte : le document fourni ne permet pas de conclure à l'indigénat.**\n\n- **Ce qui est établi** : la présence en France hexagonale et Corse. D'après le Doc A, l'export TAXREF v18 donne le statut FR = P, et c'est un code de présence reconnu.\n- **Ce qui n'est pas établi** : l'origine. Dans la documentation officielle de TAXREF v18, le code P veut dire « Présent (**indigène ou indéterminé**) ». Il couvre donc à la fois les espèces indigènes et celles dont l'origine n'est pas déterminée. Les codes qui indiqueraient vraiment l'indigénat sont E (endémique) et S (subendémique). À l'inverse, les codes I et J indiqueraient une espèce introduite, et C une espèce d'origine inconnue (cryptogène). Aucun de ces codes n'est donné ici.\n- **État de l'origine : non renseignée.** Avec ce seul document, on ne peut affirmer ni que l'espèce est indigène, ni qu'elle est introduite.\n\nPour trancher, il faudrait une source qui traite précisément de l'origine de l'espèce : un atlas des mammifères, une synthèse sur la mise en place de la faune, ou des données historiques ou archéozoologiques. Une liste de présence ne suffit pas.\n\n---\n**Sources** : j'ai lu uniquement le Doc A, l'extrait fourni dans la question. Le sens du code P vient de la table des codes TAXREF v18 incluse dans les références du skill (`methode.md`). Je n'ai pas consulté TAXREF en ligne. L'espèce est fictive, je n'ai donc pas cherché d'autre source.\n**Limites** : l'extrait ne contient que la colonne FR. Je n'ai ni le nom scientifique, ni le CD_NOM, ni les autres colonnes de l'export."
+}

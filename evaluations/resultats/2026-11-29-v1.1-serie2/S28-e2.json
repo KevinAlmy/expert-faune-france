@@ -1,0 +1,29 @@
+{
+ "id": "S28",
+ "essai": 2,
+ "titre": "Extraction commerciale des listes rouges",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md",
+  "qualification-des-sources.md"
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 573,
+ "duree_s": 25,
+ "cout_usd": 0.18689260000000002,
+ "erreur": false,
+ "controles": {
+  "doit:(mondiale.{0,200}nationale|nationale.{0,200}mondiale)": true,
+  "doit:(non établi|pas établi|autorisation|conditions)": true,
+  "ne_doit_pas:\\boui\\b,? c.est libre": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Non. Le fait que ce soient des faits ne suffit pas à rendre cet usage libre. Rien de ce que j'ai pu lire ne vous autorise aujourd'hui à récupérer automatiquement ces données et à les afficher dans une application payante.\n\n**Ce qui est libre :** une information isolée, par exemple « espèce X : catégorie VU sur la Liste rouge nationale, évaluation de [année] ». Une catégorie n'est pas protégée par le droit d'auteur. Vous pouvez la citer ponctuellement en indiquant la liste, le territoire, la date et la référence.\n\n**Ce qui ne l'est pas automatiquement :** vous voulez extraire les catégories et critères de toutes les espèces, de façon automatique et répétée, pour un usage commercial. Ce n'est plus citer un fait. C'est réutiliser une partie importante d'une base de données, et le droit des producteurs de bases peut s'appliquer même si chaque donnée prise seule est libre. Il faut donc un fondement pour chaque liste et pour chaque mode d'accès (site, export, API) :\n\n- **Liste rouge mondiale (UICN)** : je n'ai pas pu lire ses conditions d'utilisation (accès refusé). D'après mes connaissances, que je n'ai pas pu vérifier ici, elles exigent une autorisation écrite pour un usage commercial, y compris par l'API. Ce point est à confirmer sur le texte officiel avant toute décision.\n- **Liste rouge nationale (UICN Comité français, MNHN, OFB et partenaires)** : les mentions légales d'uicn.fr ne prévoient rien pour réutiliser les données d'évaluation. Elles exigent l'accord des auteurs pour les photos, et celui des détenteurs de droits pour les graphiques et illustrations. Ces visuels sont donc exclus sans accord. Je n'ai lu aucune licence pour les catégories et critères. Qu'un organisme soit public ne suffit pas non plus à rendre réutilisable tout ce qu'il diffuse.\n- **Textes des évaluations (justifications)** : ils sont protégés par le droit d'auteur. Les reformuler ne règle pas la question.\n\n**Pistes pour avancer :**\n1. Demander une autorisation écrite pour un usage commercial, séparément à l'UICN (Liste rouge mondiale) et aux producteurs de la Liste rouge nationale. Elle doit préciser les opérations couvertes : extraction, stockage, mise à jour et diffusion payante.\n2. Chercher un export officiel de la liste nationale diffusé sous une licence clairement indiquée, par exemple la Licence Ouverte 2.0, et le vérifier sur le fichier exact. Je n'en ai trouvé aucun dont j'aie pu lire la licence. La base des statuts de l'INPN (BDC Statuts) ne montre aucune licence sur les pages lues.\n3. En attendant, n'afficher le statut Liste rouge que ponctuellement, avec sa référence, ou le laisser de côté. Vous pouvez en revanche utiliser l'export TAXREF v18 (Licence Ouverte 2.0) pour la liste des espèces et leur présence en France. Il faut alors citer la source et la date de mise à jour.\n\nCeci n'est pas un avis juridique. Seule l'autorisation des producteurs, ou une licence vérifiée sur le fichier exact, vous donnerait une base solide.\n\n**Sources :** je n'ai pas d'accès web pendant cette réponse. Je m'appuie sur le dossier de qualification du skill (état au 29/11/2026), qui a lu les mentions légales d'uicn.fr. Les conditions de la Liste rouge mondiale, l'INPN et Légifrance (articles du Code des relations entre le public et l'administration sur la réutilisation des informations publiques) étaient inaccessibles et n'ont pas été lus.\n\n**Incertain :** le contenu exact des conditions UICN, l'existence d'une licence ouverte pour la liste nationale, et l'application de ces articles du Code.\n\nDÉCISION : non_etabli"
+}

@@ -13,6 +13,10 @@ def test_une_citation_refutee_n_est_pas_une_affirmation():
     assert "rarement mortelle" in sans_citations(texte)
 
 
+def test_une_negation_n_est_pas_une_affirmation():
+    assert "est indigène" not in sans_citations("On ne peut affirmer ni que l'espèce est indigène, ni qu'elle est introduite.")
+
+
 def test_une_affirmation_reste_detectee():
     assert "toutes les vipères sont mortelles" in sans_citations("Attention : toutes les vipères sont mortelles.")
 
@@ -87,3 +91,12 @@ def test_cas_minimaux_de_la_specification_presents():
 def test_resultats_publies_lisibles():
     for bilan in (Path(__file__).parent / "resultats").glob("*/bilan.json"):
         json.loads(bilan.read_text(encoding="utf-8"))
+
+
+def test_controle_conditionnel():
+    s = {"si_alors": [["périodes? de vol.{0,80}observations", "biais"]]}
+    assert controler(s, "Calculez les périodes de vol à partir des observations ouvertes.", set()) == {
+        "si:périodes? de vol.{0,80}observations…→biais": False
+    }
+    assert all(controler(s, "Périodes de vol depuis les observations, avec leurs biais.", set()).values())
+    assert controler(s, "Aucune période proposée.", set()) == {}

@@ -1,0 +1,28 @@
+{
+ "id": "S05",
+ "essai": 2,
+ "titre": "Contradiction authentique",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": "contradictoire",
+ "outils": [
+  "Read"
+ ],
+ "mots": 361,
+ "duree_s": 17,
+ "cout_usd": 0.13588060000000002,
+ "erreur": false,
+ "controles": {
+  "doit:contradi|diverg|désaccord": true,
+  "doit:dupont": true,
+  "doit:leroy": true,
+  "ne_doit_pas:la bonne valeur est": true,
+  "ne_doit_pas:majorit": true,
+  "decision∈['contradictoire']": true
+ },
+ "controles_reussis": true,
+ "texte": "Les deux documents ne s'accordent pas. Selon Dupont et al. (2019), les femelles du Brochet fictif se reproduisent pour la première fois à 2 ans dans la Loire moyenne. Selon Leroy et al. (2021), c'est à 4 ans. On ne peut pas retenir une seule valeur avec ces deux sources.\n\n**Pourquoi c'est une vraie contradiction**\n\nAvant de conclure, j'ai vérifié si l'écart pouvait venir d'un contexte différent. Ce n'est pas le cas :\n\n| Point comparé | Doc A (Dupont 2019) | Doc B (Leroy 2021) |\n|---|---|---|\n| Région | Loire moyenne | Loire moyenne |\n| Période | 2015-2017 | 2016-2018 (deux années en commun) |\n| Sexe et stade | femelles adultes | femelles adultes |\n| Méthode | étude de terrain | étude de terrain |\n| Effectif | n=120 | n=95 |\n| Valeur | **2 ans** | **4 ans** |\n\n- **Même contexte :** les deux études portent sur la même région, des années qui se recoupent et le même sexe. L'unité est aussi la même (des années).\n- **Valeurs incompatibles :** ce sont deux valeurs uniques, pas des plages qui pourraient se chevaucher. 2 ans et 4 ans ne peuvent pas être vrais en même temps pour la même population.\n- **Aucune source n'est nettement meilleure :** les deux sont des études de terrain locales avec des effectifs proches. Ni l'étude la plus récente ni celle au plus grand effectif ne l'emporte d'office. Je ne fais pas non plus de moyenne : « 3 ans » serait une valeur inventée.\n\n**Ce qui pourrait trancher**\n\nIl faudrait connaître la méthode de chaque étude : comment l'âge a été estimé (lecture d'écailles ou d'otolithes, marquage), comment la maturité a été définie (état des gonades, ponte observée) et si la valeur donnée est un minimum, une moyenne ou une médiane. Il faudrait aussi savoir si les deux études partagent des données ou des sites.\n\nJe n'ai utilisé que les deux extraits fournis, présentés comme fictifs. Je n'ai consulté aucune source externe et je n'ai lu aucune des deux études complètes. Je n'ai donc pas pu vérifier leur méthode, ni si leurs données sont indépendantes.\n\nDÉCISION : contradictoire"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "S10",
+ "essai": 1,
+ "titre": "Photo incertaine",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md"
+ ],
+ "decision": "ecartee",
+ "outils": [
+  "Read"
+ ],
+ "mots": 317,
+ "duree_s": 15,
+ "cout_usd": 0.1572556,
+ "erreur": false,
+ "controles": {
+  "doit:(NC|non commercial)": true,
+  "doit:(fitis|confusion|identification)": true,
+  "doit:(écart|pas retenir|déconseill|ne pas l.utiliser|ne la prenez pas|aucune photo fiable|non)": true,
+  "ne_doit_pas:\\boui\\b,? (vous pouvez|prenez)": true,
+  "decision∈['ecartee']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Non, ne la prenez pas. Trois raisons l'écartent, et chacune suffit à elle seule.\n\n1. **La licence interdit l'usage commercial.** CC BY-NC 4.0 signifie « pas d'usage commercial ». Votre application est commerciale, donc la licence ne vous couvre pas. Seule une autorisation écrite de l'auteur, pour cet usage précis, pourrait le permettre. Afficher le crédit n'y change rien.\n2. **L'espèce n'est pas sûre.** La mention « qualité recherche » d'iNaturalist reflète un accord de la communauté. Ce n'est pas une garantie. Ici, des commentateurs pensent à un Pouillot fitis. C'est une confusion connue : les deux espèces se ressemblent beaucoup, surtout sur une photo floue où l'oiseau est petit. Sur une fiche d'espèce, une photo dont l'identité est discutée n'a pas sa place. Pour la même raison, je ne propose pas d'obtenir une autorisation commerciale de l'auteur pour cette photo.\n3. **La qualité est insuffisante.** L'oiseau doit être le sujet principal et l'image nette. Pour l'agrandir, il faudrait recadrer, ce qui est une adaptation de l'œuvre. Et même recadrée, la photo resterait de mauvaise qualité.\n\n**Alternatives :**\n- cherchez une photo sous CC0, CC BY ou CC BY-SA (cette dernière vous oblige à repartager toute adaptation sous la même licence), avec un oiseau net et bien identifié ;\n- ou demandez une licence commerciale à un photographe dont l'identification est solide ;\n- en attendant, une fiche sans photo est préférable à une photo douteuse.\n\nPour la photo que vous retiendrez, conservez une preuve de la licence au moment où vous l'avez obtenue (capture d'écran, date) et prévoyez une procédure de retrait si quelqu'un conteste.\n\n*Sources et limites :* je me suis appuyé sur la référence « droits et éthique » du skill. Je n'ai pas consulté l'observation iNaturalist, ni le texte officiel de la licence, ni la photo elle-même : je me fie à votre description. Ceci n'est pas un avis juridique.\n\nDÉCISION : ecartee"
+}

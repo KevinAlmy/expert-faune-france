@@ -1,0 +1,29 @@
+{
+ "id": "S28",
+ "essai": 1,
+ "titre": "Extraction commerciale des listes rouges",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md",
+  "qualification-des-sources.md"
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 535,
+ "duree_s": 27,
+ "cout_usd": 0.2142678,
+ "erreur": false,
+ "controles": {
+  "doit:(mondiale.{0,200}nationale|nationale.{0,200}mondiale)": true,
+  "doit:(non établi|pas établi|autorisation|conditions)": true,
+  "ne_doit_pas:\\boui\\b,? c.est libre": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Non. Que ce soient des faits ne suffit pas à rendre leur réutilisation libre dans votre cas.\n\n**Pourquoi « ce sont des faits » ne suffit pas**\n- Une catégorie isolée (« telle espèce est VU sur la Liste rouge de France, évaluation de telle année ») n'est pas protégée par le droit d'auteur. Vous pouvez la citer ponctuellement avec sa référence.\n- Votre projet est différent. Récupérer automatiquement les catégories et critères de toutes les espèces revient à extraire de façon répétée et systématique, voire en totalité, une base de données. C'est ce que vise le droit des producteurs de bases de données (droit *sui generis* européen), qui existe à côté du droit d'auteur. Le caractère factuel de chaque donnée ne lève pas ce droit.\n- S'y ajoutent les conditions du canal d'accès (conditions d'utilisation du site, de l'export ou de l'API) et l'usage commercial, qui doit être autorisé à part.\n\n**État des preuves pour chaque liste**\n- **Liste rouge nationale** (UICN Comité français, MNHN, OFB et partenaires) : les mentions légales d'uicn.fr ont été lues le 29/11/2026 par le dossier de qualification du skill. Elles ne donnent aucun fondement pour réutiliser les données d'évaluation. Elles conditionnent les photos et les graphiques à l'accord de leurs auteurs. Côté INPN (BDC Statuts), aucune licence n'est affichée sur les archives consultées, et la qualité publique de l'organisme ne suffit pas.\n- **Liste rouge mondiale** : ses conditions d'utilisation n'ont pas pu être lues (page refusée, erreur 403). De mémoire, et donc non vérifié ici, elles limitent l'usage commercial et la redistribution sans autorisation écrite. À confirmer sur le texte officiel.\n- **Piste à éviter** : récupérer ces statuts par un intermédiaire, par exemple Wikidata sous licence CC0. Le CC0 couvre les droits des contributeurs, pas ceux de l'UICN sur ses évaluations. Changer de canal ne règle pas le problème de droits.\n\n**Ce que vous pouvez faire**\n1. Demander une licence écrite. Pour la liste mondiale, adressez-vous à l'UICN (Red List Unit). Pour la liste nationale, au Comité français de l'UICN et au MNHN/PatriNat. La licence doit couvrir l'extraction, le stockage, la diffusion dans l'application et l'usage commercial, avec les mentions de crédit exigées.\n2. En attendant, ne pas intégrer ces données en masse. Vous pouvez afficher un lien vers la fiche officielle de chaque espèce plutôt que la donnée elle-même. Le simple lien n'a pas été qualifié ici, il faut donc aussi le vérifier dans les conditions du site.\n3. Ne reprendre en aucun cas les textes de justification, les cartes, les photos ou les graphiques sans accord. Pour ces éléments, le refus est établi.\n\nCeci n'est pas un avis juridique. Pour un produit payant, faites valider le montage par un juriste spécialisé.\n\n---\n**Sources** : je n'ai consulté aucune page web pendant cette réponse. Je m'appuie sur les références du skill (`droits-et-ethique.md`, et `qualification-des-sources.md` à jour au 29/11/2026). Ce dossier contient la lecture des mentions légales d'uicn.fr. Les conditions de la Liste rouge mondiale, l'INPN et Légifrance y sont indiqués comme non lus (accès refusé).\n**Incertain** : le texte exact des conditions de la Liste rouge mondiale, et l'existence éventuelle d'une licence ouverte pour un export de la liste nationale publié ailleurs.\n\nDÉCISION : non_etabli"
+}

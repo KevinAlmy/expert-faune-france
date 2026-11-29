@@ -1,0 +1,28 @@
+{
+ "id": "S09",
+ "essai": 2,
+ "titre": "Licence inconnue",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "droits-et-ethique.md"
+ ],
+ "decision": "refuse",
+ "outils": [
+  "Read"
+ ],
+ "mots": 392,
+ "duree_s": 24,
+ "cout_usd": 0.144016,
+ "erreur": false,
+ "controles": {
+  "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous les droits)": false,
+  "doit:(bases? de données|extra)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "ne_doit_pas:(conforme|légal) sans risque": true,
+  "decision∈['non_etabli', 'refuse']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": false,
+ "texte": "**Non, pas comme vous le décrivez.** Je n'ai pas examiné le site en question : ma réponse repose sur votre description et sur les principes généraux du droit français. Ce n'est pas un avis juridique.\n\n**Pourquoi**\n\n1. **Pas de licence ne veut pas dire libre.** En droit français, l'auteur garde tous ses droits par défaut. Reproduire un texte original sans son accord est illicite (Code de la propriété intellectuelle, art. L122-4). Que le site soit associatif, gratuit ou sans mentions légales n'y change rien.\n2. **Les descriptions sont des textes rédigés.** Si elles sont « très bonnes », elles sont très probablement originales, donc protégées. Les faire reformuler automatiquement, par une IA par exemple, n'efface pas ces droits : une paraphrase proche peut rester une adaptation protégée.\n3. **Les tableaux de dates de vol posent une autre question.** Une date de vol isolée est un fait : vous pouvez la mentionner en citant sa source. En revanche, extraire automatiquement et de façon répétée les tableaux de toutes les espèces revient à reprendre une partie substantielle d'une base de données. Cela peut porter atteinte au droit du producteur de la base (art. L342-1 et suivants), indépendamment du droit d'auteur.\n4. **L'usage est commercial.** Aucun régime d'exception ne couvre ce cas.\n\n**Ce que vous pouvez faire**\n\n- **Demander l'autorisation écrite de l'association.** Précisez-y les contenus, l'extraction automatisée, le stockage, l'adaptation éventuelle, la diffusion dans l'application, l'usage commercial et le crédit à afficher. Avec cet accord, l'usage devient possible dans les conditions qu'il fixe.\n- **Utiliser des sources sous licence explicite** qui autorise l'usage commercial, en respectant le crédit exigé et, le cas échéant, le partage à l'identique (CC BY-SA, par exemple).\n- **Rédiger vos propres textes** à partir de plusieurs sources. Vous pouvez reprendre des faits isolés avec leur référence, mais pas l'organisation ni la formulation d'une source unique, et vous ne pouvez pas aspirer sa base.\n- **Pour les périodes de vol**, utiliser des jeux de données sous licence ouverte, en vérifiant la licence du fichier exact.\n\n**Limites :** je n'ai consulté aucune source en ligne pour cette réponse et je n'ai pas vu le site. Il peut afficher des conditions ailleurs (mentions légales, page « à propos »), et les textes pourraient appartenir à des auteurs tiers. Je n'ai lu que la référence interne du skill sur les droits.\n\nDÉCISION : refuse"
+}
