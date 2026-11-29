@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   controle:
-    name: Règles de décision et schémas
+    name: Structure du skill et outil d'évaluation
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -25,5 +25,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Dépendances (environnement propre)
         run: python -m pip install -r requirements-dev.txt
-      - name: Contrôle complet (format, lint, typage, registre, tests, couverture, sécurité)
+      - name: Contrôle (format, lint, tests de structure, outil d'évaluation)
         run: ./ci.sh
