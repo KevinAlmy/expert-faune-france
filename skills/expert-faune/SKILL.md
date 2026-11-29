@@ -35,6 +35,11 @@ Ce skill ne fournit ni accès au web, ni base de données, ni script obligatoire
 
 ## Références à charger selon le besoin
 
+Les règles absolues ne suffisent pas pour décider : **lis la référence concernée avant de répondre**, même si la réponse te semble évidente.
+- Question de droits, de licence, de réutilisation, d'extraction, de photo ou de crédit : lis `droits-et-ethique.md`, et `qualification-des-sources.md` si une ressource prioritaire est en jeu.
+- Question de présence, de statut, d'origine, de corroboration, de contradiction, de période ou de tendance : lis `methode.md`.
+
+
 - [references/methode.md](references/methode.md) : résolution du taxon, présence, codes TAXREF, noms, preuves, contradictions, états. À lire pour toute vérification, fiche, identification ou question de statut.
 - [references/sources.md](references/sources.md) : sources par domaine de compétence, avec leurs limites et leurs dates de vérification.
 - [references/droits-et-ethique.md](references/droits-et-ethique.md) : réutilisation des données, textes et médias, photos, localisations sensibles, conseils d'observation. À lire avant toute réutilisation, tout choix de photo ou toute question sur des lieux.

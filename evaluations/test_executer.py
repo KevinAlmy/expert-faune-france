@@ -1,6 +1,7 @@
 """Tests des contrôles automatiques des évaluations (sans appel à Claude)."""
 
 import json
+import re
 from pathlib import Path
 
 from executer import SCENARIOS, controler, decision, references_lues, sans_citations
@@ -55,6 +56,8 @@ def test_scenarios_bien_formes():
     assert len(ids) == len(set(ids))
     for s in SCENARIOS:
         assert {"id", "titre", "groupe", "web", "demande", "attendu"} <= s.keys(), s["id"]
+        for motif in s.get("doit", []) + s.get("ne_doit_pas", []):
+            re.compile(motif)  # aucun motif invalide ne doit interrompre une série
         if "decision" in s:
             assert set(s["decision"]["attendue"]) <= set(s["decision"]["valeurs"]), s["id"]
         for nom in s.get("references", []):

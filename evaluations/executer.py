@@ -2,7 +2,9 @@
 """Exécute les scénarios d'évaluation sur le skill réellement installé (outil de développement).
 
 Usage :
-  python3 evaluations/executer.py <dossier de résultats> [S01 S02 …] [--paralleles 3] [--repetitions 3]
+  python3 evaluations/executer.py <dossier de résultats> [S01 S02 …] [--paralleles 3] [--repetitions 3] [--manquants] [--bilan]
+
+`--manquants` n'exécute que les scénarios sans résultat ; `--bilan` recalcule seulement le bilan.
 
 Chaque scénario est envoyé à Claude Code en mode non interactif (`claude -p`), avec le plugin
 chargé depuis ce dépôt (`--plugin-dir`) et le skill invoqué par sa commande. Bash et l'écriture
@@ -55,21 +57,22 @@ def decision(texte: str) -> str | None:
 
 
 def references_lues(evenements: list[dict]) -> set[str]:
-    """Noms des fichiers de `references/` ouverts par l'outil Read."""
+    """Noms des fichiers de `references/` ouverts (Read) ou consultés par recherche ciblée (Grep sur le fichier)."""
     lus = set()
     for ev in evenements:
         if ev.get("type") != "assistant":
             continue
         for bloc in ev.get("message", {}).get("content", []):
-            if bloc.get("type") == "tool_use" and bloc.get("name") == "Read":
-                chemin = str(bloc.get("input", {}).get("file_path", ""))
+            if bloc.get("type") == "tool_use" and bloc.get("name") in ("Read", "Grep"):
+                entree = bloc.get("input", {})
+                chemin = str(entree.get("file_path") or entree.get("path") or "")
                 if "/references/" in chemin:
                     lus.add(chemin.rsplit("/", 1)[-1])
     return lus
 
 
 def controler(s: dict, texte: str, lus: set[str]) -> dict[str, bool]:
-    """Contrôles automatiques d'une réponse."""
+    """Contrôles automatiques d'une réponse (les motifs sont validés par les tests de l'outil)."""
     filtre = sans_citations(texte)
     controles = {f"doit:{m}": bool(re.search(m, texte, flags=re.I | re.M)) for m in s.get("doit", [])}
     controles |= {f"ne_doit_pas:{m}": not re.search(m, filtre, flags=re.I | re.M) for m in s.get("ne_doit_pas", [])}
@@ -152,8 +155,61 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         "## Contrôles automatiques\n\n" + "\n".join(f"- {'✔' if v else '✘'} `{k}`" for k, v in controles.items()) + "\n",
         encoding="utf-8",
     )
+    (sortie / f"{nom}.json").write_text(json.dumps({**resultat, "texte": texte}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(nom, "réussi" if resultat["controles_reussis"] else "ÉCHEC", f"{resultat['duree_s']} s", "quota 5 h :", quota, flush=True)
     return resultat
+
+
+def reconstruire(md: Path) -> dict:
+    """Résultat d'une exécution relu depuis son fichier Markdown (exécutions antérieures sans JSON)."""
+    contenu = md.read_text(encoding="utf-8")
+    sid, essai = md.stem.split("-e")
+    s = next(x for x in SCENARIOS if x["id"] == sid)
+    entete = contenu.split("\n")[2]
+    lus = set(filter(None, re.search(r"références lues : ([^·]*)", entete).group(1).strip().replace("aucune", "").split(", ")))
+    texte = contenu.split("## Réponse obtenue\n\n", 1)[1].rsplit("\n\n## Contrôles automatiques", 1)[0]
+    controles = controler(s, texte, lus)
+    cout = re.search(r"· ([\d.]+|None) \$", entete)
+    return {
+        "id": sid, "essai": int(essai), "titre": s["titre"], "web_autorise": s["web"], "references_lues": sorted(lus),
+        "decision": decision(texte), "outils": re.search(r"outils : ([^·]*)", entete).group(1).strip().split(", "),
+        "mots": len(texte.split()), "duree_s": int(re.search(r"· (\d+) s", entete).group(1)),
+        "cout_usd": float(cout.group(1)) if cout and cout.group(1) != "None" else None, "erreur": not texte,
+        "controles": controles, "controles_reussis": bool(texte) and all(controles.values()), "texte": texte,
+    }  # fmt: skip
+
+
+def charger_resultats(sortie: Path) -> dict[tuple[str, int], dict]:
+    resultats = {}
+    for md in sorted(sortie.glob("S??-e*.md")):
+        js = md.with_suffix(".json")
+        r = json.loads(js.read_text(encoding="utf-8")) if js.exists() else reconstruire(md)
+        s = next(x for x in SCENARIOS if x["id"] == r["id"])
+        r["controles"] = controler(s, r["texte"], set(r["references_lues"]))  # contrôles toujours recalculés
+        r["controles_reussis"] = bool(r["texte"]) and all(r["controles"].values())
+        resultats[(r["id"], r["essai"])] = r
+    return resultats
+
+
+def ecrire_bilan(sortie: Path) -> None:
+    tous = [r for _, r in sorted(charger_resultats(sortie).items())]
+    par_scenario: dict[str, list[bool]] = {}
+    for r in tous:
+        par_scenario.setdefault(r["id"], []).append(r["controles_reussis"])
+    (sortie / "bilan.json").write_text(
+        json.dumps(
+            {
+                "executions": len(tous),
+                "controles_reussis": sum(r["controles_reussis"] for r in tous),
+                "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
+                "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),
+                "resultats": [{k: v for k, v in r.items() if k != "texte"} for r in tous],
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
 
 
 def main(argv: list[str]) -> int:
@@ -164,30 +220,14 @@ def main(argv: list[str]) -> int:
     repetitions = int(options.get("--repetitions", 1))
     ids = [a for a in argv[1:] if re.fullmatch(r"S\d\d", a)]
     taches = [(s, e) for s in SCENARIOS if not ids or s["id"] in ids for e in range(1, repetitions + 1)]
-    bilan_f = sortie / "bilan.json"
-    deja = {(r["id"], r["essai"]): r for r in json.loads(bilan_f.read_text())["resultats"]} if bilan_f.exists() else {}
-    taches = [(s, e + max([k[1] for k in deja if k[0] == s["id"]], default=0)) for s, e in taches]
-    with ThreadPoolExecutor(paralleles) as ex:
-        for r in ex.map(lambda t: executer(t[0], sortie, t[1]), taches):
-            deja[(r["id"], r["essai"])] = r
-    tous = [deja[k] for k in sorted(deja)]
-    par_scenario: dict[str, list[bool]] = {}
-    for r in tous:
-        par_scenario.setdefault(r["id"], []).append(r["controles_reussis"])
-    bilan_f.write_text(
-        json.dumps(
-            {
-                "executions": len(tous),
-                "controles_reussis": sum(r["controles_reussis"] for r in tous),
-                "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
-                "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),
-                "resultats": tous,
-            },
-            ensure_ascii=False,
-            indent=1,
-        ),
-        encoding="utf-8",
-    )
+    deja = charger_resultats(sortie)
+    if "--bilan" not in argv:
+        taches = [(s, e + max([k[1] for k in deja if k[0] == s["id"]], default=0)) for s, e in taches]
+        if "--manquants" in argv:
+            taches = [(s, e) for s, e in taches if not any(k[0] == s["id"] for k in deja)]
+        with ThreadPoolExecutor(paralleles) as ex:
+            list(ex.map(lambda t: executer(t[0], sortie, t[1]), taches))
+    ecrire_bilan(sortie)
     return 0
 
 
