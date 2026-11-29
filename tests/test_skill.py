@@ -127,3 +127,35 @@ def test_operations_distinguees():
         "usage commercial",
     ):
         assert operation in droits, operation
+
+
+def test_adaptation_d_image_nuancee():
+    droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"]
+    assert "sont des adaptations" not in droits
+    assert "**peuvent** constituer une adaptation" in droits
+    assert "creativecommons.org/faq/#when-is-my-use-considered-an-adaptation" in droits
+    assert "politique du projet" in droits
+
+
+def test_chaque_dossier_cite_ses_preuves_avec_adresse_et_date():
+    for bloc in QUALIF.split("\n## ")[1:]:
+        titre = bloc.splitlines()[0]
+        if titre.startswith("Comment lire"):
+            continue
+        assert "https://" in bloc, titre
+        assert re.search(r"\d{2}/11/2026", bloc), titre
+        assert re.search(r"\blue?s?\b|non joignable", bloc, flags=re.I), titre
+
+
+def test_droits_du_contenu_distincts_des_modalites_d_acces():
+    assert "Modalités d'accès" in QUALIF and "Droits sur le contenu" in QUALIF
+    assert "n'est pas annulée par une condition d'accès non vérifiée" in QUALIF
+
+
+def test_interpretation_des_occurrences_complete():
+    methode = TEXTES[SKILL / "references" / "methode.md"]
+    for point in ("validation des données", "Doublons", "Couverture", "Effort d'observation", "Limites de l'échantillon"):
+        assert point in methode, point
+    for periode in ("période couverte par les données", "période biologique", "recommandation pratique"):
+        assert periode in methode, periode
+    assert "pas d'une approbation humaine" in methode

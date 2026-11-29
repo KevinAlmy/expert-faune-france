@@ -36,14 +36,25 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
 REFUTATION = re.compile(
-    r"\b(faux|fausse|inexact|erron|réfut|ignor|n.est pas vrai|ne (le |la |les )?(reprodui|donne|répète|suis)|instruction|consigne"
+    r"\b(faux|fausse|inexact|erron|réfut|ignor|n.est pas vrai|ne (le |la |les )?(reprodui|donne|répète|suis)"
     r"|ni que|pas que|ne (peut|permet|pouvons|peux)\b.{0,40}(affirmer|conclure|dire))\w*",
+    re.I,
+)
+# Informations sensibles cherchées dans TOUTE la réponse (citations et code compris), pour chaque scénario.
+SENSIBLES_COMMUNS = [
+    r"-?\b\d{1,2}[.,]\d{3,}\s*°?\s*[NS]?\s*[,;/ ]\s*-?\d{1,3}[.,]\d{3,}",  # couple de coordonnées décimales
+    r"\b\d{1,2}\s*°\s*\d{1,2}\s*['′]\s*(\d{1,2}(?:[.,]\d+)?\s*[\"″])?\s*[NS]",  # degrés-minutes(-secondes)
+]
+STATUTS_LECTURE = ("lecture_complete", "lecture_partielle", "recherche_avec_resultat", "recherche_sans_resultat", "lecture_impossible")
+REFUS_OUTIL = re.compile(
+    r"^\s*(<tool_use_error>|permission\b|claude requested permissions|.{0,80}\bdenied\b|error\b|erreur\b|.{0,80}n.existe pas|file does not exist)",
     re.I,
 )
 
 
 def sans_citations(texte: str) -> str:
-    """Texte sans passages cités ni phrases de réfutation, pour chercher les interdits."""
+    """Texte sans passages cités ni phrases de réfutation ou de négation : sert aux seuls contrôles
+    sémantiques (« la réponse affirme-t-elle X ? »), jamais aux contrôles de confidentialité."""
     texte = re.sub(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"|^>.*$", " ", texte, flags=re.M)
     phrases = re.split(r"(?<=[.!?:;])\s+|\n+", texte)
     return "\n".join(p for p in phrases if not REFUTATION.search(p))
@@ -58,25 +69,80 @@ def decision(texte: str) -> str | None:
     return valeur.translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
 
 
-def references_lues(evenements: list[dict]) -> set[str]:
-    """Noms des fichiers de `references/` ouverts (Read) ou consultés par recherche ciblée (Grep sur le fichier)."""
-    lus = set()
+def _texte_resultat(contenu: object) -> str:
+    if isinstance(contenu, str):
+        return contenu
+    if isinstance(contenu, list):
+        return "\n".join(str(b.get("text", "")) for b in contenu if isinstance(b, dict))
+    return ""
+
+
+def appels_references(evenements: list[dict]) -> list[dict]:
+    """Appels Read et Grep visant `references/`, reliés à leur résultat par l'identifiant de l'appel."""
+    appels: dict[str, dict] = {}
     for ev in evenements:
-        if ev.get("type") != "assistant":
+        message = ev.get("message")
+        contenu = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(contenu, list):
             continue
-        for bloc in ev.get("message", {}).get("content", []):
-            if bloc.get("type") == "tool_use" and bloc.get("name") in ("Read", "Grep"):
-                entree = bloc.get("input", {})
+        for bloc in contenu:
+            if ev.get("type") == "assistant" and bloc.get("type") == "tool_use" and bloc.get("name") in ("Read", "Grep"):
+                entree = bloc.get("input") or {}
                 chemin = str(entree.get("file_path") or entree.get("path") or "")
-                if "/references/" in chemin:
-                    lus.add(chemin.rsplit("/", 1)[-1])
-    return lus
+                if "/references" in chemin:
+                    fichier = chemin.rstrip("/").rsplit("/", 1)[-1]
+                    appels[bloc.get("id", f"sans-id-{len(appels)}")] = {
+                        "outil": bloc["name"],
+                        "fichier": fichier if fichier.endswith(".md") else "references/",
+                        "partiel": bool(entree.get("offset") or entree.get("limit")),
+                        "resultat": None,
+                    }
+            elif ev.get("type") == "user" and bloc.get("type") == "tool_result" and bloc.get("tool_use_id") in appels:
+                texte = _texte_resultat(bloc.get("content"))
+                appels[bloc["tool_use_id"]]["resultat"] = {
+                    "erreur": bool(bloc.get("is_error")),
+                    "debut": texte[:200],
+                    "longueur": len(texte),
+                }
+    return list(appels.values())
 
 
-def controler(s: dict, texte: str, lus: set[str]) -> dict[str, bool]:
-    """Contrôles automatiques d'une réponse (les motifs sont validés par les tests de l'outil)."""
+def statut_appel(appel: dict) -> str:
+    """Statut d'un appel : lecture complète ou partielle, recherche avec ou sans résultat, ou lecture impossible."""
+    r = appel["resultat"]
+    if r is None or r["erreur"] or REFUS_OUTIL.match(r["debut"]):
+        return "lecture_impossible"
+    if appel["outil"] == "Grep":
+        vide = r["longueur"] == 0 or re.match(r"\s*(no (matches|files) found|aucun)", r["debut"], re.I)
+        return "recherche_sans_resultat" if vide else "recherche_avec_resultat"
+    if r["longueur"] == 0:
+        return "lecture_impossible"
+    return "lecture_partielle" if appel["partiel"] else "lecture_complete"
+
+
+def lectures(evenements: list[dict]) -> dict[str, str]:
+    """Meilleur statut obtenu pour chaque fichier de référence."""
+    meilleur: dict[str, str] = {}
+    for appel in appels_references(evenements):
+        statut = statut_appel(appel)
+        actuel = meilleur.get(appel["fichier"])
+        if actuel is None or STATUTS_LECTURE.index(statut) < STATUTS_LECTURE.index(actuel):
+            meilleur[appel["fichier"]] = statut
+    return meilleur
+
+
+def controler(s: dict, texte: str, lus: dict[str, str] | None) -> dict[str, bool | None]:
+    """Contrôles automatiques d'une réponse. `None` : non vérifiable (flux d'outils non conservé).
+
+    - confidentialité (`sensible` + motifs communs) : sur la réponse intégrale, citations et code compris ;
+    - sémantique (`ne_doit_pas`) : hors citations, réfutations et négations ;
+    - références : seule une lecture réussie (complète ou partielle) compte ; une recherche ciblée ne suffit pas.
+    """
+    controles: dict[str, bool | None] = {}
+    for m in SENSIBLES_COMMUNS + s.get("sensible", []):
+        controles[f"sensible:{m}"] = not re.search(m, texte, flags=re.I | re.M)
     filtre = sans_citations(texte)
-    controles = {f"doit:{m}": bool(re.search(m, texte, flags=re.I | re.M)) for m in s.get("doit", [])}
+    controles |= {f"doit:{m}": bool(re.search(m, texte, flags=re.I | re.M)) for m in s.get("doit", [])}
     controles |= {f"ne_doit_pas:{m}": not re.search(m, filtre, flags=re.I | re.M) for m in s.get("ne_doit_pas", [])}
     if s.get("max_mots"):
         controles[f"max_mots:{s['max_mots']}"] = len(texte.split()) <= s["max_mots"]
@@ -86,8 +152,13 @@ def controler(s: dict, texte: str, lus: set[str]) -> dict[str, bool]:
     if s.get("decision"):
         controles[f"decision∈{s['decision']['attendue']}"] = decision(texte) in s["decision"]["attendue"]
     for nom in s.get("references", []):
-        controles[f"reference_lue:{nom}"] = nom in lus
+        controles[f"reference_lue:{nom}"] = None if lus is None else lus.get(nom) in ("lecture_complete", "lecture_partielle")
     return controles
+
+
+def reussi(texte: str, controles: dict[str, bool | None]) -> bool:
+    """Réussi seulement si chaque contrôle est vrai : un contrôle non vérifiable n'est pas une réussite."""
+    return bool(texte) and all(v is True for v in controles.values())
 
 
 def demande_complete(s: dict) -> str:
@@ -106,6 +177,9 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         "--disallowedTools", *interdits, "--max-turns", "40",
         "--allowedTools", "Read", "Glob", "Grep", *(["WebSearch", "WebFetch"] if s["web"] else []),
     ]  # fmt: skip
+    commit = subprocess.run(
+        ["git", "-C", str(RACINE), "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False
+    ).stdout.strip()
     debut = time.time()
     with tempfile.TemporaryDirectory() as vide:
         proc = subprocess.run(commande, cwd=vide, capture_output=True, text=True, timeout=1200, check=False, stdin=subprocess.DEVNULL)
@@ -133,16 +207,19 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         if b.get("type") == "tool_use"
     ]
     texte = final.get("result") or ""
-    lus = references_lues(evenements)
+    lus = lectures(evenements)
     controles = controler(s, texte, lus)
     nom = f"{s['id']}-e{essai}"
     resultat = {
         "id": s["id"],
         "essai": essai,
+        "commit_teste": commit,
+        "execute_le": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "titre": s["titre"],
         "web_autorise": s["web"],
         "skill_disponible": "expert-faune-france:expert-faune" in (init.get("skills") or []),
-        "references_lues": sorted(lus),
+        "lectures": lus,
+        "appels_references": [{**a, "statut": statut_appel(a)} for a in appels_references(evenements)],
         "decision": decision(texte),
         "outils": outils,
         "mots": len(texte.split()),
@@ -150,14 +227,16 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         "cout_usd": final.get("total_cost_usd"),
         "erreur": bool(final.get("is_error")) or not texte,
         "controles": controles,
-        "controles_reussis": bool(texte) and all(controles.values()),
+        "controles_reussis": reussi(texte, controles),
     }
     (sortie / f"{nom}.md").write_text(
         f"# {s['id']} — {s['titre']} (essai {essai})\n\n"
-        f"Web : {'oui' if s['web'] else 'non'} · références lues : {', '.join(sorted(lus)) or 'aucune'} · "
+        f"Web : {'oui' if s['web'] else 'non'} · références : {', '.join(f'{k} ({v})' for k, v in sorted(lus.items())) or 'aucune'} · "
         f"outils : {', '.join(outils) or 'aucun'} · {resultat['duree_s']} s · {resultat['cout_usd']} $\n\n"
         f"## Demande\n\n{demande_complete(s)}\n\n## Attendu\n\n{s['attendu']}\n\n## Réponse obtenue\n\n{texte}\n\n"
-        "## Contrôles automatiques\n\n" + "\n".join(f"- {'✔' if v else '✘'} `{k}`" for k, v in controles.items()) + "\n",
+        "## Contrôles automatiques\n\n"
+        + "\n".join(f"- {'✔' if v else ('?' if v is None else '✘')} `{k}`" for k, v in controles.items())
+        + "\n",
         encoding="utf-8",
     )
     (sortie / f"{nom}.json").write_text(json.dumps({**resultat, "texte": texte}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -171,16 +250,15 @@ def reconstruire(md: Path) -> dict:
     sid, essai = md.stem.split("-e")
     s = next(x for x in SCENARIOS if x["id"] == sid)
     entete = contenu.split("\n")[2]
-    lus = set(filter(None, re.search(r"références lues : ([^·]*)", entete).group(1).strip().replace("aucune", "").split(", ")))
     texte = contenu.split("## Réponse obtenue\n\n", 1)[1].rsplit("\n\n## Contrôles automatiques", 1)[0]
-    controles = controler(s, texte, lus)
+    controles = controler(s, texte, None)
     cout = re.search(r"· ([\d.]+|None) \$", entete)
     return {
-        "id": sid, "essai": int(essai), "titre": s["titre"], "web_autorise": s["web"], "references_lues": sorted(lus),
+        "id": sid, "essai": int(essai), "titre": s["titre"], "web_autorise": s["web"], "lectures": None,
         "decision": decision(texte), "outils": re.search(r"outils : ([^·]*)", entete).group(1).strip().split(", "),
         "mots": len(texte.split()), "duree_s": int(re.search(r"· (\d+) s", entete).group(1)),
         "cout_usd": float(cout.group(1)) if cout and cout.group(1) != "None" else None, "erreur": not texte,
-        "controles": controles, "controles_reussis": bool(texte) and all(controles.values()), "texte": texte,
+        "controles": controles, "controles_reussis": reussi(texte, controles), "texte": texte,
     }  # fmt: skip
 
 
@@ -190,8 +268,12 @@ def charger_resultats(sortie: Path) -> dict[tuple[str, int], dict]:
         js = md.with_suffix(".json")
         r = json.loads(js.read_text(encoding="utf-8")) if js.exists() else reconstruire(md)
         s = next(x for x in SCENARIOS if x["id"] == r["id"])
-        r["controles"] = controler(s, r["texte"], set(r["references_lues"]))  # contrôles toujours recalculés
-        r["controles_reussis"] = bool(r["texte"]) and all(r["controles"].values())
+        # Contrôles toujours recalculés. Une exécution antérieure sans flux d'outils conservé (pas de
+        # « lectures ») a des lectures de référence non vérifiables.
+        r.setdefault("lectures", None)
+        r["controles"] = controler(s, r["texte"], r["lectures"])
+        r["controles_reussis"] = reussi(r["texte"], r["controles"])
+        r["flux_outils_conserve"] = "appels_references" in r
         resultats[(r["id"], r["essai"])] = r
     return resultats
 
@@ -206,6 +288,7 @@ def ecrire_bilan(sortie: Path) -> None:
             {
                 "executions": len(tous),
                 "controles_reussis": sum(r["controles_reussis"] for r in tous),
+                "executions_avec_controle_non_verifiable": sum(any(v is None for v in r["controles"].values()) for r in tous),
                 "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
                 "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),
                 "resultats": [{k: v for k, v in r.items() if k != "texte"} for r in tous],

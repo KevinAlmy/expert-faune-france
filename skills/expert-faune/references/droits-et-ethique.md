@@ -40,7 +40,7 @@ Pour chaque usage, la décision est l'une des suivantes :
 
 En cas de décision « non établi » ou « refusé » : chercher une alternative qualifiée, ou omettre l'élément concerné, en le disant, sans bloquer le reste de la réponse.
 
-Une alternative doit rester scientifiquement honnête. Par exemple, si tu proposes de **calculer une période (vol, ponte, présence) à partir d'occurrences** sous licence ouverte, signale ses biais dans la même réponse : effort d'observation inégal, niveau de validation des données, doublons, années et régions couvertes (`methode.md`, § 8). Une telle période décrit les données ; ce n'est pas un fait biologique établi.
+Une alternative doit rester scientifiquement honnête. Par exemple, si tu proposes de **calculer une période (vol, ponte, présence) à partir d'occurrences** sous licence ouverte, examine dans la même réponse les cinq points de `methode.md` (§ 8) : validation des données, doublons, couverture, effort d'observation, limites de l'échantillon. Une telle période décrit les données ; ce n'est pas un fait biologique établi.
 
 ## 3. Distinguer les contenus
 
@@ -97,10 +97,10 @@ Un crédit ne doit pas suggérer que le producteur cautionne l'usage (c'est expl
 1. **Identité** : une catégorie de médiathèque ou une observation validée par une communauté est un indice, pas une garantie. En cas de doute, ne propose pas la photo pour illustrer l'espèce.
 2. **Droits du fichier exact** : licence, auteur, version de licence si elle est indiquée, usage commercial permis ou non. La licence de la photo peut différer de celle de l'observation ou de la page.
 3. **Transformation** :
-   - un changement de format ou de taille purement technique n'est pas une adaptation (licences CC 4.0, § 2(a)(4)) ;
-   - un recadrage, une retouche ou un montage sont des adaptations.
+   - un changement de format ou de support purement technique n'est pas une adaptation au sens des licences Creative Commons (licences 4.0, § 2(a)(4) ; FAQ Creative Commons, « When is my use considered an adaptation? », https://creativecommons.org/faq/#when-is-my-use-considered-an-adaptation, lue le 29/11/2026) ;
+   - un recadrage, une retouche ou un montage **peuvent** constituer une adaptation, selon la modification et le droit d'auteur applicable. Selon la FAQ, une modification devient en général une adaptation quand elle repose sur l'œuvre d'origine tout en apportant une créativité nouvelle suffisante. Examine la licence exacte et les conditions de diffusion.
 
-   Exclure les licences ND par simplicité est un choix de projet, pas une interdiction légale de redimensionner.
+   Exclure par prudence les licences ND, ou certaines transformations, est une **politique du projet**, pas une interdiction juridique universelle.
 4. **Qualité** : animal sujet principal, net, vivant, en milieu naturel, sans personne reconnaissable ni filigrane, dimensions suffisantes.
 5. **Données personnelles et lieux** : examine séparément trois questions :
    - les droits de réutilisation ;

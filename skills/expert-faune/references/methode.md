@@ -156,8 +156,25 @@ Une catégorie d'images ou une observation validée par une communauté est un *
 
 ## 8. Observations, saisonnalité et tendances
 
-- Un pic de signalements décrit d'abord l'effort d'observation. Il ne suffit pas à définir une période biologique (reproduction, vol, migration) ni une période favorable d'observation.
-- Une période calculée à partir d'occurrences (dates de vol, phénologie) doit indiquer ses biais : effort d'observation inégal selon les saisons et les régions, observateurs attirés par certaines périodes, niveau de validation des données, doublons, années couvertes. Présente-la comme une description des données, pas comme un fait biologique établi, sauf méthode publiée.
+### Interpréter des occurrences
+
+Avant de tirer une période, une tendance ou un conseil d'un lot d'observations (participatives, atlas, extraction d'un portail), examine **chacun** des points suivants et dis ce qu'il en est dans la réponse :
+
+1. **Qualité des identifications et validation des données** : part des données validées par un vérificateur ou un comité, niveau de validation (« qualité recherche », validées par un expert, non vérifiées), risque de confusion avec des espèces proches. Il s'agit de la validation des **données** par leurs producteurs, pas d'une approbation humaine de ta réponse.
+2. **Doublons** : une même observation saisie plusieurs fois, ou relayée par plusieurs portails.
+3. **Couverture** : années et territoires couverts, nombre de données. Un petit échantillon ou une seule année ne permettent pas de conclure.
+4. **Effort d'observation** : sorties plus nombreuses au printemps, les week-ends, par beau temps, ou lors d'enquêtes ciblées. Les pics peuvent refléter les observateurs plus que l'animal.
+5. **Limites de l'échantillon** : biais vers les espèces visibles ou faciles à reconnaître, stades non distingués, absence de données hors de certains mois.
+
+Distingue ensuite clairement trois choses :
+- **la période couverte par les données** : ce que montre le lot, avec ses limites ;
+- **la période biologique** (vol, reproduction, migration) : seulement si une source compétente l'établit, ou une méthode publiée ;
+- **la recommandation pratique** : un conseil prudent, présenté comme tel, appuyé sur la période biologique documentée et sur le respect de l'animal.
+
+Ne déduis pas un « meilleur mois » d'un pic de signalements. Si tu ne disposes pas de l'information sur un des cinq points, dis qu'elle manque.
+
+### Autres règles
+
 - Une absence de signalement n'est pas une absence de l'animal.
 - Un signalement daté prouve la présence, pas la reproduction.
 - Une tendance exige une méthode (suivi standardisé, évaluation publiée).
