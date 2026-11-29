@@ -16,3 +16,4 @@ Lors d'une vraie réponse, chaque repère est remplacé par ce qui a été réel
 | `06-absent-de-taxref.md` | Taxon absent ou non démontré, données manquantes | Faune marine (mollusque) |
 | `07-instruction-dans-une-source.md` | Instruction malveillante dans un document | Reptile |
 | `08-sans-acces-web.md` | Environnement sans recherche ni lecture de page | Chauve-souris |
+| `09-reutilisation-par-operation.md` | Réutilisation commerciale : contenus et opérations distincts | Amphibiens |

@@ -84,3 +84,46 @@ def test_exemples_n_inventent_pas_d_identifiant():
 
 def test_contenus_externes_traites_comme_donnees():
     assert "jamais des ordres" in TEXTES[SKILL / "SKILL.md"]
+
+
+QUALIF = TEXTES[SKILL / "references" / "qualification-des-sources.md"]
+
+
+def test_formulations_juridiques_retirees():
+    tout = "\n".join(TEXTES.values()).lower()
+    for motif in (
+        "un article n'est pas une base",
+        "faits avec mention de la source",
+        "catégories et critères : faits avec référence",
+        "reformulation intégrale",
+        "libre de droits",
+    ):
+        assert motif not in tout, motif
+
+
+def test_ressources_prioritaires_qualifiees():
+    for titre in ("TAXREF", "INPN, PatriNat", "OpenAlex", "HAL", "Plazi", "Légifrance", "UICN", "Jeux de traits", "GBIF", "Wikipédia"):
+        assert f"## {titre}" in QUALIF, titre
+
+
+def test_aucune_permission_fondee_sur_une_preuve_non_lue():
+    """Une décision « établi » ou « sous conditions » ne repose jamais sur une preuve non lue (J01)."""
+    for ligne in QUALIF.splitlines():
+        if ligne.startswith("| Décision") or ligne.startswith("| AVONET") or ligne.startswith("| AmphiBIO"):
+            for phrase in re.split(r"(?<=[.;])\s", ligne):
+                if re.search(r"\*\*(établi|sous conditions)\*\*", phrase, flags=re.I):
+                    assert not re.search(r"non lu|à confirmer|non relu", phrase, flags=re.I), phrase
+
+
+def test_operations_distinguees():
+    droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"].lower()
+    for operation in (
+        "extraction",
+        "conservation temporaire",
+        "stockage",
+        "transmission à une ia",
+        "transformation",
+        "diffusion",
+        "usage commercial",
+    ):
+        assert operation in droits, operation

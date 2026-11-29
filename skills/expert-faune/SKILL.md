@@ -23,7 +23,7 @@ Ce skill ne fournit ni accès au web, ni base de données, ni script obligatoire
 5. **Proportion.** Une question simple appelle une réponse courte. Ne produis une fiche, un tableau ou du JSON que si on te le demande.
 6. **Abstention ciblée.** Si une information manque ou reste contradictoire, dis-le pour ce point et continue avec le reste. Un champ manquant ne condamne pas toute la réponse. Ne demande pas de validation humaine : décide, explique, et signale tes limites.
 7. **Protection des animaux.** Aucun emplacement précis de nid, gîte, terrier, frayère ou site sensible. Aucun conseil de poursuite, dérangement, manipulation, appâtage ou repasse comme moyen ordinaire d'observer ou de photographier.
-8. **Droits.** Une source publique n'est pas une licence. Reprends des faits avec leur référence, pas des textes. Ne déclare jamais une conformité juridique.
+8. **Droits.** Une source publique n'est pas une licence, et un DOI n'est pas une autorisation. Aucun usage n'est autorisé par supposition : chaque ressource, contenu et opération (extraction, conservation, envoi à un service, adaptation, diffusion, usage commercial) a son propre fondement. Une reformulation n'efface pas les droits. Rapporte des faits avec leur référence ; ne reprends pas de textes. Ne déclare jamais une conformité juridique.
 
 ## Méthode courte
 
@@ -38,6 +38,7 @@ Ce skill ne fournit ni accès au web, ni base de données, ni script obligatoire
 - [references/methode.md](references/methode.md) : résolution du taxon, présence, codes TAXREF, noms, preuves, contradictions, états. À lire pour toute vérification, fiche, identification ou question de statut.
 - [references/sources.md](references/sources.md) : sources par domaine de compétence, avec leurs limites et leurs dates de vérification.
 - [references/droits-et-ethique.md](references/droits-et-ethique.md) : réutilisation des données, textes et médias, photos, localisations sensibles, conseils d'observation. À lire avant toute réutilisation, tout choix de photo ou toute question sur des lieux.
+- [references/qualification-des-sources.md](references/qualification-des-sources.md) : dossiers des ressources prioritaires (preuves lues, décision par usage, limites). À lire avant de conseiller la réutilisation d'une de ces ressources.
 - [references/formats.md](references/formats.md) : forme des réponses (question, vérification, identification, comparaison, fiche, catalogue, export structuré).
 - [examples/](examples/README.md) : exemples de réponses pour plusieurs groupes, à consulter en cas de doute sur la forme.
 

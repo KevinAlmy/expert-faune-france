@@ -44,7 +44,7 @@ Ne garde que les rubriques adaptées à la demande et au groupe. Une rubrique sa
 | Interactions | Prédateurs, proies, compétiteurs, parasites, rôle écologique |
 | Conservation et protection | Évaluations de menace (territoire, catégorie, date), protections juridiques (texte, article), menaces documentées, sensibilité de diffusion |
 | Observation respectueuse | Indices de présence, confusions, périodes et conditions documentées, risques de dérangement, précautions |
-| Sources | Liste numérotée des documents consultés, avec ce que chacun soutient ; indisponibilités ; ouvrages cités non lus |
+| Sources | Liste numérotée des documents consultés, avec ce que chacun soutient ; indisponibilités ; ouvrages cités non lus ; crédits et licences exigés pour tout contenu repris (texte, tableau, image), visibles dans la fiche |
 | Lacunes | Ce qui reste incertain, contradictoire ou non renseigné, et la prochaine piste |
 
 Pour chaque information : la valeur, son contexte, son état (`methode.md`, § 6) et l'appel à sa source. Ne déclare jamais une fiche « complète ».

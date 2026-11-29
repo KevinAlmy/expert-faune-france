@@ -35,6 +35,9 @@ Existence et présence sont deux faits distincts. Une espèce mondiale n'est pas
 
 Distingue toujours l'animal sauvage de l'animal captif ou échappé.
 
+- Une observation datée prouve une présence **à cette date et à ce lieu**. Elle ne prouve ni une présence actuelle durable, ni une population établie, ni la reproduction.
+- Une donnée historique reste **explicitement historique** : donne sa date, et ne la présente pas comme actuelle sans preuve récente.
+
 ### Codes de présence TAXREF (version 18, colonne « FR » : France hexagonale et Corse)
 
 Significations recopiées de la documentation officielle de l'export TAXREF v18 (`statuts_note.csv`, `TAXREFv18.pdf`). Pour une autre version, relis la table de cette version.
@@ -84,7 +87,8 @@ Une page secondaire qui cite un ouvrage ne prouve pas que l'ouvrage dit cela. Si
 ### Même valeur, contexte différent ?
 
 Avant de conclure à une contradiction, compare :
-- les unités (90 mm = 9 cm) et les intervalles (deux plages qui se chevauchent sont compatibles) ;
+- les unités (90 mm = 9 cm) ;
+- la nature des valeurs : moyenne, plage habituelle, extrêmes, record. Deux intervalles qui se chevauchent peuvent être compatibles, mais ne sont pas pour autant équivalents ;
 - le sexe, l'âge ou le stade ;
 - la région, la saison, l'année ;
 - la population ;
@@ -96,14 +100,16 @@ Des valeurs de contextes différents ne se contredisent pas : présente-les ense
 
 Une information est **corroborée** quand au moins deux sources concordantes ont des origines indépendantes.
 - Une source qui contredit ne compte jamais comme soutien.
-- L'origine se reconnaît au DOI, sinon au premier auteur et à l'année. Deux portails, deux traductions ou deux paraphrases d'une même étude font **une seule origine**.
+- Deux portails, deux traductions ou deux paraphrases d'une même étude font **une seule origine**.
+- Un DOI identifie une publication, pas l'indépendance des données. Deux articles différents peuvent reposer sur le même jeu de données, les mêmes observations ou la même référence d'origine : vérifie-le avant de parler d'indépendance.
+- « Premier auteur et année » sert à rapprocher des citations, ce n'est pas un identifiant fiable : homonymes, coquilles et éditions multiples existent.
 - Une page secondaire sans référence explicite ne compte pas pour la corroboration.
 - Origine inconnue : ne pas affirmer l'indépendance.
 
 ### Compétence
 
 Pour départager des valeurs vraiment incompatibles, juge la compétence pour **ce fait précis** :
-- nature de la source (primaire, puis synthèse, puis secondaire) ;
+- adéquation de la source au **fait examiné** : une mesure de terrain, une synthèse rigoureuse ou un référentiel peuvent chacun être la meilleure source selon la question. Il n'y a pas de hiérarchie mécanique entre source primaire, synthèse et source secondaire ;
 - méthode décrite ;
 - ouvrage original lu et concordant ;
 - pertinence géographique et temporelle ;
@@ -150,7 +156,8 @@ Une catégorie d'images ou une observation validée par une communauté est un *
 
 ## 8. Observations, saisonnalité et tendances
 
-- Un pic de signalements décrit d'abord l'effort d'observation, pas forcément l'activité de l'animal.
+- Un pic de signalements décrit d'abord l'effort d'observation. Il ne suffit pas à définir une période biologique (reproduction, vol, migration) ni une période favorable d'observation.
+- Une période calculée à partir d'occurrences (dates de vol, phénologie) doit indiquer ses biais : effort d'observation inégal selon les saisons et les régions, observateurs attirés par certaines périodes, niveau de validation des données, doublons, années couvertes. Présente-la comme une description des données, pas comme un fait biologique établi, sauf méthode publiée.
 - Une absence de signalement n'est pas une absence de l'animal.
 - Un signalement daté prouve la présence, pas la reproduction.
 - Une tendance exige une méthode (suivi standardisé, évaluation publiée).
