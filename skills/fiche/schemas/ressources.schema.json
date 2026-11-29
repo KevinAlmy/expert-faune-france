@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KevinAlmy/expert-faune-france/schemas/ressources.schema.json",
+  "title": "Registre des ressources (format 2)",
+  "type": "object",
+  "required": [
+    "format",
+    "verifie_le",
+    "ressources"
+  ],
+  "properties": {
+    "_commentaire": {
+      "type": "string"
+    },
+    "format": {
+      "const": 2
+    },
+    "verifie_le": {
+      "type": "string",
+      "format": "date"
+    },
+    "ressources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "producteur",
+          "correspondance",
+          "jeu_origine",
+          "niveau_droits",
+          "portees",
+          "acces_automatise",
+          "preuves"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "producteur": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "correspondance": {
+            "type": "object",
+            "required": [
+              "hotes",
+              "sous_domaines"
+            ],
+            "properties": {
+              "hotes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9.-]+$"
+                }
+              },
+              "sous_domaines": {
+                "type": "boolean"
+              },
+              "chemins": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "doi": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^10\\."
+                }
+              },
+              "doi_quelconque": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "jeu_origine": {
+            "type": "string"
+          },
+          "niveau_droits": {
+            "enum": [
+              "ressource",
+              "element"
+            ]
+          },
+          "portees": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "faits",
+                "texte",
+                "donnees",
+                "images",
+                "sons"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "licence",
+                "fondement",
+                "politique",
+                "attribution",
+                "usage_commercial",
+                "droits_bases"
+              ],
+              "properties": {
+                "licence": {
+                  "type": "string"
+                },
+                "fondement": {
+                  "type": "string"
+                },
+                "politique": {
+                  "enum": [
+                    "libre",
+                    "conditions",
+                    "reference_seulement",
+                    "indeterminee"
+                  ]
+                },
+                "attribution": {
+                  "type": "boolean"
+                },
+                "forme_attribution": {
+                  "type": "string"
+                },
+                "modification_autorisee": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "mention_modification": {
+                  "type": "boolean"
+                },
+                "partage_identique": {
+                  "type": "boolean"
+                },
+                "usage_commercial": {
+                  "enum": [
+                    "autorise",
+                    "interdit",
+                    "indetermine",
+                    "selon_element"
+                  ]
+                },
+                "droits_bases": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "acces_automatise": {
+            "type": "string"
+          },
+          "preuves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "statut",
+                "date"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "statut": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

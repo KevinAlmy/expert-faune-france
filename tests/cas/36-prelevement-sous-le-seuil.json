@@ -1,11 +1,9 @@
 {
-  "description": "Ressource sous droits réservés, cumul sous le seuil du profil : prélèvement accepté avec attribution et suivi du cumul",
+  "description": "Un seuil du profil n'est qu'un indicateur : même à zéro usage, une base sous droits réservés n'est pas reprise",
   "dossier": {
     "profil": {
-      "seuil_fiches_ressource_reservee": 5
-    },
-    "cumul": {
-      "sites_droits_reserves:AmphibiaWeb, fiche espèce": 2
+      "usage_commercial": true,
+      "seuil_alerte_prelevements": 5
     },
     "champs": {
       "longevite": {
@@ -23,7 +21,7 @@
   "attendu": {
     "champs": {
       "longevite": {
-        "etat": "documente"
+        "etat": "non_renseigne"
       }
     }
   }

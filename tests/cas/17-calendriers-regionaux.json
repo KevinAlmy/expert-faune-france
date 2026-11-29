@@ -7,12 +7,18 @@
           {
             "valeur": "février-mars",
             "territoire": "plaine",
-            "origine": "Atlas A"
+            "origine": "Atlas A",
+            "url": "https://doi.org/10.9999/atlas-a",
+            "source": "Atlas A",
+            "nature_source": "primaire"
           },
           {
             "valeur": "mai-juin",
             "territoire": "montagne",
-            "origine": "Étude B"
+            "origine": "Étude B",
+            "url": "https://doi.org/10.9999/etude-b",
+            "source": "Étude B",
+            "nature_source": "primaire"
           }
         ]
       }

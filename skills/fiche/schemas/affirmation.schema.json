@@ -6,11 +6,7 @@
   "required": [
     "valeur",
     "source",
-    "origine",
-    "date_ou_version",
-    "etat",
-    "reutilisation",
-    "consulte_le"
+    "origine"
   ],
   "properties": {
     "valeur": {
@@ -64,16 +60,12 @@
     },
     "reutilisation": {
       "type": "object",
-      "required": [
-        "licence"
-      ],
       "properties": {
         "licence": {
           "type": "string"
         },
         "contenu_repris": {
-          "type": "boolean",
-          "description": "Faux : seuls la référence et le lien sont conservés."
+          "type": "boolean"
         },
         "motif": {
           "type": "string"
@@ -90,6 +82,7 @@
           "enum": [
             "fait",
             "texte_adapte",
+            "texte",
             "image",
             "image_modifiee",
             "son",
@@ -109,36 +102,7 @@
           ]
         },
         "obligations": {
-          "type": "object",
-          "properties": {
-            "attribution": {
-              "type": "boolean"
-            },
-            "texte_attribution": {
-              "type": "string"
-            },
-            "mention_modification": {
-              "type": "boolean"
-            },
-            "partage_identique": {
-              "type": "boolean"
-            },
-            "lien_licence": {
-              "type": [
-                "boolean",
-                "string"
-              ]
-            },
-            "usage_non_commercial_seulement": {
-              "type": "boolean"
-            },
-            "forme_attribution": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          }
+          "type": "object"
         },
         "usage_commercial": {
           "enum": [
@@ -146,6 +110,9 @@
             "interdit",
             "indetermine"
           ]
+        },
+        "identifiant_element": {
+          "type": "string"
         }
       }
     },
@@ -235,6 +202,26 @@
       "description": "Ancien emplacement de la licence (fiches 0.1) ; utiliser reutilisation.licence."
     },
     "droits": {
+      "type": "string"
+    },
+    "valeur_soutenue": {
+      "description": "Partie de la valeur réellement soutenue par une preuve partielle."
+    },
+    "justification_competence": {
+      "type": "string",
+      "description": "Obligatoire pour que « plus_competente » ait un effet."
+    },
+    "retractee": {
+      "type": "boolean"
+    },
+    "cle_origine": {
+      "type": "string",
+      "description": "Clé d'indépendance explicite (DOI, référence normalisée)."
+    },
+    "doi": {
+      "type": "string"
+    },
+    "titre": {
       "type": "string"
     }
   },

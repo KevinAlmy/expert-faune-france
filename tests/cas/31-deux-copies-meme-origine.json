@@ -10,18 +10,17 @@
             "niveau": "complement",
             "nature_source": "secondaire",
             "valeur": "700 à 4500 œufs",
-            "origine": "Arnold & Ovenden 2010"
+            "origine": "Arnold & Ovenden 2010",
+            "reference_citee": true
           },
           {
-            "source": "Site naturaliste",
-            "url": "https://exemple.org/grenouille",
+            "source": "Wikipédia EN",
+            "url": "https://en.wikipedia.org/wiki/X",
             "niveau": "complement",
             "nature_source": "secondaire",
             "valeur": "700 à 4500 œufs",
             "origine": "Arnold & Ovenden 2010",
-            "reutilisation": {
-              "licence": "CC BY 4.0"
-            }
+            "reference_citee": true
           }
         ]
       }

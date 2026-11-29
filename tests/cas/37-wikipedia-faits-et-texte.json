@@ -13,7 +13,8 @@
             "niveau": "complement",
             "nature_source": "secondaire",
             "valeur": "700 à 4500 œufs",
-            "origine": "Arnold & Ovenden 2010"
+            "origine": "Arnold & Ovenden 2010",
+            "reference_citee": true
           }
         ]
       },
@@ -46,11 +47,9 @@
         "obligations": [
           {
             "ressource": "wikipedia",
-            "obligations": {
-              "attribution": true,
-              "mention_modification": true,
-              "partage_identique": true
-            }
+            "attribution": true,
+            "mention_modification": true,
+            "partage_identique": true
           }
         ]
       }

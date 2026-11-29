@@ -5,15 +5,12 @@ doit exister avec la même valeur ; les listes sont comparées élément par él
 """
 
 import json
-import sys
 from pathlib import Path
 
 import pytest
+from efr.dossier import decider
 
 RACINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RACINE / "skills" / "fiche" / "scripts"))
-
-from decider import decider  # noqa: E402
 
 CAS = sorted((RACINE / "tests" / "cas").glob("*.json"))
 

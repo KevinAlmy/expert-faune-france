@@ -1,37 +1,68 @@
 {
-  "description": "Licence NC : refusée si l'usage commercial est déclaré, admise sinon",
+  "description": "Licence NC : écartée dans un profil commercial, retenue dans un profil non commercial",
   "dossier": {
     "profil": {
       "usage_commercial": true
     },
     "photos": [
       {
-        "id": "nc",
+        "url_page": "https://commons.wikimedia.org/wiki/File:nc.jpg",
+        "url_image": "https://upload.wikimedia.org/x/nc.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by-nc",
+        "licence_libelle": "CC BY-NC 4.0",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "by",
+        "url_page": "https://commons.wikimedia.org/wiki/File:by.jpg",
+        "url_image": "https://upload.wikimedia.org/x/by.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by",
+        "licence_libelle": "CC BY 4.0",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       }
     ]
   },
   "attendu": {
     "photos": {
-      "recommandee": "by",
-      "admises": [
-        "by"
-      ],
-      "refusees": [
+      "photos": [
         {
-          "id": "nc"
+          "url_page": "https://commons.wikimedia.org/wiki/File:by.jpg"
+        }
+      ],
+      "ecartees": [
+        {
+          "id": "https://commons.wikimedia.org/wiki/File:nc.jpg"
         }
       ]
     }

@@ -7,12 +7,16 @@
           {
             "valeur": "12 jours",
             "origine": "Atlas A",
-            "nature_source": "synthese"
+            "nature_source": "synthese",
+            "url": "https://doi.org/10.9999/atlas-a",
+            "source": "Atlas A"
           },
           {
             "valeur": "16 jours",
             "origine": "Atlas B",
-            "nature_source": "synthese"
+            "nature_source": "synthese",
+            "url": "https://doi.org/10.9999/atlas-b",
+            "source": "Atlas B"
           }
         ]
       },
@@ -20,7 +24,10 @@
         "affirmations": [
           {
             "valeur": "brun",
-            "origine": "Atlas A"
+            "origine": "Atlas A",
+            "url": "https://doi.org/10.9999/atlas-a",
+            "source": "Atlas A",
+            "nature_source": "primaire"
           }
         ]
       }

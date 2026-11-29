@@ -11,7 +11,8 @@
             "nature_source": "secondaire",
             "valeur": "40 à 65 œufs",
             "origine": "Guide B 2010",
-            "ouvrage_consulte": false
+            "ouvrage_consulte": false,
+            "reference_citee": true
           }
         ]
       }

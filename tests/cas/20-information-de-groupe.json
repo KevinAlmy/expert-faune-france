@@ -7,7 +7,10 @@
           {
             "valeur": "insectivore",
             "portee": "groupe",
-            "origine": "Synthèse famille"
+            "origine": "Synthèse famille",
+            "url": "https://doi.org/10.9999/synthese-famille",
+            "source": "Synthèse famille",
+            "nature_source": "primaire"
           }
         ]
       }

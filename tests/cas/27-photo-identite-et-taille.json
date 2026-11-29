@@ -1,29 +1,118 @@
 {
-  "description": "Photo non rattachée de façon vérifiable à l'espèce, ou trop petite : refusée ; aucune photo admise n'est pas une erreur",
+  "description": "Sans indice d'identité, trop petite, ou contrôle visuel incomplet : écartée ; aucune photo fiable n'empêche pas la fiche",
   "dossier": {
+    "profil": {
+      "usage_commercial": true
+    },
     "photos": [
       {
-        "id": "douteuse",
+        "url_page": "https://commons.wikimedia.org/wiki/File:douteuse.jpg",
+        "url_image": "https://upload.wikimedia.org/x/douteuse.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": false
+        "orientation": "paysage",
+        "identite": "inconnue",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "petite",
+        "url_page": "https://commons.wikimedia.org/wiki/File:petite.jpg",
+        "url_image": "https://upload.wikimedia.org/x/petite.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
         "auteur": "A. Auteur",
         "largeur": 320,
         "hauteur": 240,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+        "url_page": "https://commons.wikimedia.org/wiki/File:sans-controle.jpg",
+        "url_image": "https://upload.wikimedia.org/x/sans-controle.jpg",
+        "source": "Wikimedia Commons",
+        "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
+        "auteur": "A. Auteur",
+        "largeur": 2048,
+        "hauteur": 1536,
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": false
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+        "url_page": "https://commons.wikimedia.org/wiki/File:incomplet.jpg",
+        "url_image": "https://upload.wikimedia.org/x/incomplet.jpg",
+        "source": "Wikimedia Commons",
+        "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
+        "auteur": "A. Auteur",
+        "largeur": 2048,
+        "hauteur": 1536,
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "net": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+        "url_page": "https://commons.wikimedia.org/wiki/File:main.jpg",
+        "url_image": "https://upload.wikimedia.org/x/main.jpg",
+        "source": "Wikimedia Commons",
+        "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
+        "auteur": "A. Auteur",
+        "largeur": 2048,
+        "hauteur": 1536,
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": false,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       }
     ]
   },
   "attendu": {
     "photos": {
-      "recommandee": null,
-      "admises": []
+      "photos": [],
+      "aucune_photo_fiable": true
     }
   }
 }

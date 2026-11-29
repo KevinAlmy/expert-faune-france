@@ -9,7 +9,8 @@
             "niveau": "complement",
             "source": "Wikipédia FR",
             "origine": "Wikipédia FR",
-            "reference_citee": false
+            "reference_citee": false,
+            "url": "https://doi.org/10.9999/wikipedia-fr"
           }
         ]
       }
@@ -19,7 +20,7 @@
     "champs": {
       "duree_larvaire": {
         "etat": "incertain",
-        "niveau": "complement"
+        "nature_preuve": "secondaire"
       }
     }
   }

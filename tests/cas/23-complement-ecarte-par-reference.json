@@ -5,11 +5,13 @@
       "longevite": {
         "affirmations": [
           {
-            "valeur": "jusqu'à 12 ans",
+            "valeur": "12 à 15 ans",
             "contexte": "sauvage",
             "origine": "Étude de terrain A",
             "nature_source": "primaire",
-            "methode": "capture-recapture"
+            "methode": "capture-recapture",
+            "url": "https://doi.org/10.9999/etude-de-terrain-a",
+            "source": "Étude de terrain A"
           },
           {
             "source": "Wikipédia FR",
@@ -31,7 +33,7 @@
         "etat": "documente",
         "valeurs": [
           {
-            "valeur": "jusqu'à 12 ans"
+            "valeur": "12 à 15 ans"
           }
         ],
         "divergences": [

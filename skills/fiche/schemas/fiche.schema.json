@@ -233,7 +233,6 @@
       "$ref": "rapport-execution.schema.json"
     },
     "photos": {
-      "description": "Photos proposées par le skill (jusqu'à 3 par orientation, une recommandée par orientation). Le choix final et la validation appartiennent à l'utilisateur.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/photo"
@@ -307,6 +306,38 @@
           "type": "string"
         }
       }
+    },
+    "version_format": {
+      "type": "string"
+    },
+    "export": {
+      "type": "object"
+    },
+    "diffusion": {
+      "type": "object",
+      "properties": {
+        "espece_sensible": {
+          "type": "boolean"
+        },
+        "grain": {
+          "type": "string"
+        }
+      }
+    },
+    "photos_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "photos_ecartees": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "aucune_photo_fiable": {
+      "type": "boolean"
     }
   },
   "$defs": {
@@ -372,23 +403,9 @@
                 "items": {
                   "type": "object",
                   "required": [
-                    "ancienne",
                     "nouvelle",
                     "motif"
-                  ],
-                  "properties": {
-                    "ancienne": {},
-                    "nouvelle": {},
-                    "preuves": {
-                      "type": "array"
-                    },
-                    "motif": {
-                      "type": "string"
-                    },
-                    "date": {
-                      "type": "string"
-                    }
-                  }
+                  ]
                 }
               },
               "recherches_complementaires": {
@@ -399,16 +416,31 @@
                 }
               },
               "references_sans_reprise": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
+                "type": "array"
               },
               "ecartes": {
                 "type": "array",
                 "items": {
                   "type": "object"
                 }
+              },
+              "valeurs": {
+                "type": "array"
+              },
+              "alertes": {
+                "type": "array"
+              },
+              "obligations": {
+                "type": "array"
+              },
+              "chercher_alternative": {
+                "type": "boolean"
+              },
+              "origines_independantes": {
+                "type": "integer"
+              },
+              "valeur_precedente": {
+                "type": "object"
               }
             }
           }
@@ -463,15 +495,13 @@
     "photo": {
       "type": "object",
       "required": [
-        "orientation",
-        "statut",
-        "recommandee",
         "source",
         "url_page",
         "url_image",
         "licence",
         "licence_libelle",
         "credit",
+        "identite",
         "verification",
         "consulte_le"
       ],
@@ -480,7 +510,10 @@
           "type": "string"
         },
         "url_page": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "url_image": {
           "type": "string"
@@ -501,7 +534,13 @@
             "cc-by",
             "cc-by-sa",
             "cc-by-nc",
-            "cc-by-nc-sa"
+            "cc-by-nc-sa",
+            "cc-by-nd",
+            "cc-by-nc-nd",
+            "lo",
+            "gfdl",
+            "arr",
+            "inconnue"
           ]
         },
         "licence_libelle": {
@@ -526,7 +565,10 @@
           ]
         },
         "qualite": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "credit": {
           "type": "string",
@@ -537,8 +579,63 @@
           "description": "Comment le rattachement à l'espèce est garanti."
         },
         "controle_visuel": {
-          "type": "string",
-          "description": "Ce que montre la photo, vérifié en la regardant."
+          "type": "object",
+          "properties": {
+            "effectue": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "animal_sujet_principal": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "net": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "vivant": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "milieu_naturel": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "sans_personne": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "sans_filigrane": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "sans_site_sensible": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
         },
         "recadrage": {
           "type": "object",
@@ -581,39 +678,37 @@
         },
         "statut": {
           "enum": [
-            "proposee",
-            "validee",
-            "refusee"
+            "retenue",
+            "ecartee"
           ],
-          "description": "Le skill écrit toujours « proposee » ; l'utilisateur valide ou refuse dans son outil."
+          "description": "Décision automatique documentée (aucune validation humaine obligatoire)."
         },
         "recommandee": {
           "type": "boolean",
           "description": "Une seule photo recommandée par orientation."
-        },
-        "motif_recommandation": {
-          "type": "string"
-        },
-        "validation": {
-          "type": "object",
-          "description": "Rempli par l'utilisateur, jamais par le skill.",
-          "properties": {
-            "par": {
-              "type": "string"
-            },
-            "le": {
-              "type": "string"
-            },
-            "commentaire": {
-              "type": "string"
-            }
-          }
         },
         "orientation": {
           "enum": [
             "paysage",
             "portrait"
           ]
+        },
+        "motif": {
+          "type": "string"
+        },
+        "identite": {
+          "enum": [
+            "indice_fort",
+            "indice",
+            "inconnue"
+          ],
+          "description": "Indice de rattachement à l'espèce : jamais une garantie."
+        },
+        "rang_qualite": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
         }
       }
     }

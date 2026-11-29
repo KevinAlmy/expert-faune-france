@@ -7,12 +7,16 @@
           {
             "valeur": "présente",
             "source": "OpenObs",
-            "origine": "producteur P, obs 42"
+            "origine": "producteur P, obs 42",
+            "url": "https://doi.org/10.9999/producteur-p-obs-42",
+            "nature_source": "synthese"
           },
           {
             "valeur": "présente",
             "source": "GBIF",
-            "origine": "producteur P, obs 42"
+            "origine": "producteur P, obs 42",
+            "url": "https://doi.org/10.9999/producteur-p-obs-42",
+            "nature_source": "synthese"
           }
         ]
       }

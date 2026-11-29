@@ -1,11 +1,9 @@
 {
-  "description": "Ressource sous droits réservés : prélèvement accepté sous le seuil du profil, refusé au-delà ; le même jeu diffusé par un autre site compte dans le même cumul",
+  "description": "Ressource sous droits réservés : jamais reprise automatiquement, quel que soit le nombre d'usages ; référence conservée, autre source recherchée",
   "dossier": {
     "profil": {
-      "seuil_fiches_ressource_reservee": 5
-    },
-    "cumul": {
-      "sites_droits_reserves:AmphibiaWeb, fiche espèce": 5
+      "usage_commercial": false,
+      "seuil_alerte_prelevements": 100
     },
     "champs": {
       "longevite": {
@@ -17,30 +15,19 @@
             "valeur": "10 ans"
           }
         ]
-      },
-      "ponte": {
-        "affirmations": [
-          {
-            "source": "Miroir",
-            "url": "https://miroir.example/fiche",
-            "origine": "AmphibiaWeb, fiche espèce",
-            "valeur": "300 œufs",
-            "reutilisation": {
-              "ressource": "sites_droits_reserves",
-              "jeu_origine": "sites_droits_reserves:AmphibiaWeb, fiche espèce"
-            }
-          }
-        ]
       }
     }
   },
   "attendu": {
     "champs": {
       "longevite": {
-        "etat": "non_renseigne"
-      },
-      "ponte": {
-        "etat": "non_renseigne"
+        "etat": "non_renseigne",
+        "chercher_alternative": true,
+        "references_sans_reprise": [
+          {
+            "decision": "refuse"
+          }
+        ]
       }
     }
   }

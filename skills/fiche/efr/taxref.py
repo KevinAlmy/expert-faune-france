@@ -175,6 +175,25 @@ def compter(dossier: Path) -> dict:
     return {"version": version, "par_code": par_code, "par_decision": decisions}
 
 
+def telecharger(destination: Path, version: str = "18") -> Path:
+    """Télécharge l'export officiel, vérifie son empreinte SHA-256 puis extrait les seuls fichiers utiles
+    dans ``destination`` (extraction sûre). Une empreinte différente est une erreur."""
+    from . import fichiers, reseau
+    from .erreurs import ErreurValidation
+    from .texte import empreinte
+
+    config = charger_config(version)
+    export = config["export"]
+    reponse = reseau.obtenir(export["source"], taille_max=int(export["taille_octets"]) + 1)
+    if empreinte(reponse.contenu) != export["sha256"]:
+        raise ErreurValidation("empreinte de l'export TAXREF différente de celle attendue : fichier refusé")
+    with fichiers.dossier_execution() as tmp:
+        archive = tmp / "taxref.zip"
+        fichiers.ecrire_atomique(archive, reponse.contenu)
+        fichiers.extraire_zip(archive, destination, {f"TAXREFv{version}.txt", "habitats_note.csv", "statuts_note.csv"})
+    return destination
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="commande", required=True)

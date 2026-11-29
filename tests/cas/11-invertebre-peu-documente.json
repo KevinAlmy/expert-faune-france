@@ -32,8 +32,7 @@
     },
     "champs": {
       "alimentation": {
-        "etat": "non_renseigne",
-        "recherche": "recherche_sans_resultat"
+        "etat": "non_renseigne"
       }
     }
   }

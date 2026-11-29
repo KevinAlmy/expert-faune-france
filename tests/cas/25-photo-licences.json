@@ -1,56 +1,165 @@
 {
-  "description": "Photos : licences libres retenues, ND, droits réservés et auteur inconnu refusés ; la première admise est principale",
+  "description": "Photos : décision automatique documentée ; ND, droits réservés, licence inconnue et auteur inconnu écartés ; la première retenue de chaque orientation est recommandée",
   "dossier": {
+    "profil": {
+      "usage_commercial": true
+    },
     "photos": [
       {
-        "id": "nd",
+        "url_page": "https://commons.wikimedia.org/wiki/File:nd.jpg",
+        "url_image": "https://upload.wikimedia.org/x/nd.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by-nd",
+        "licence_libelle": "CC BY-ND 4.0",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "arr",
+        "url_page": "https://commons.wikimedia.org/wiki/File:arr.jpg",
+        "url_image": "https://upload.wikimedia.org/x/arr.jpg",
+        "source": "Wikimedia Commons",
         "licence": "arr",
+        "licence_libelle": "Droits réservés",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "sans-auteur",
+        "url_page": "https://commons.wikimedia.org/wiki/File:inconnue.jpg",
+        "url_image": "https://upload.wikimedia.org/x/inconnue.jpg",
+        "source": "Wikimedia Commons",
+        "licence": "inconnue",
+        "licence_libelle": "",
+        "auteur": "A. Auteur",
+        "largeur": 2048,
+        "hauteur": 1536,
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+        "url_page": "https://commons.wikimedia.org/wiki/File:sans-auteur.jpg",
+        "url_image": "https://upload.wikimedia.org/x/sans-auteur.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by",
+        "licence_libelle": "CC BY 4.0",
         "auteur": null,
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "ok-sa",
+        "url_page": "https://commons.wikimedia.org/wiki/File:ok-sa.jpg",
+        "url_image": "https://upload.wikimedia.org/x/ok-sa.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc-by-sa",
+        "licence_libelle": "CC BY-SA 4.0",
         "auteur": "A. Auteur",
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
-        "id": "ok-cc0",
+        "url_page": "https://commons.wikimedia.org/wiki/File:ok-cc0.jpg",
+        "url_image": "https://upload.wikimedia.org/x/ok-cc0.jpg",
+        "source": "Wikimedia Commons",
         "licence": "cc0",
+        "licence_libelle": "CC0 1.0",
         "auteur": null,
         "largeur": 2048,
         "hauteur": 1536,
-        "identite_verifiee": true
+        "orientation": "paysage",
+        "identite": "indice_fort",
+        "controle_visuel": {
+          "effectue": true,
+          "animal_sujet_principal": true,
+          "net": true,
+          "vivant": true,
+          "milieu_naturel": true,
+          "sans_personne": true,
+          "sans_filigrane": true,
+          "sans_site_sensible": true
+        },
+        "credit": "Photo : A. Auteur, CC BY-SA 4.0, via Wikimedia Commons"
       }
     ]
   },
   "attendu": {
     "photos": {
-      "recommandee": "ok-sa",
-      "admises": [
-        "ok-sa",
-        "ok-cc0"
-      ]
+      "photos": [
+        {
+          "url_page": "https://commons.wikimedia.org/wiki/File:ok-sa.jpg",
+          "statut": "retenue",
+          "recommandee": true
+        },
+        {
+          "url_page": "https://commons.wikimedia.org/wiki/File:ok-cc0.jpg",
+          "statut": "retenue",
+          "recommandee": false
+        }
+      ],
+      "aucune_photo_fiable": false
     }
   }
 }

@@ -24,28 +24,123 @@
     "nom_accepte": "CD_NOM == CD_REF"
   },
   "codes": {
-    "P": { "signification": "Présent (indigène ou indéterminé)", "decision": "fiche", "qualification": "etablie", "origine": "indigene" },
-    "E": { "signification": "Endémique", "decision": "fiche", "qualification": "etablie", "origine": "indigene" },
-    "S": { "signification": "Subendémique", "decision": "fiche", "qualification": "etablie", "origine": "indigene" },
-    "C": { "signification": "Cryptogène", "decision": "fiche", "qualification": "etablie", "origine": "indeterminee" },
-    "I": { "signification": "Introduit", "decision": "fiche", "qualification": "etablie", "origine": "introduite" },
-    "J": { "signification": "Introduit envahissant", "decision": "fiche", "qualification": "etablie", "origine": "introduite", "envahissant": true },
-    "B": { "signification": "Occasionnel", "decision": "fiche", "qualification": "occasionnelle" },
-    "W": { "signification": "Disparu", "decision": "fiche", "qualification": "historique" },
-    "Y": { "signification": "Introduit éteint", "decision": "fiche", "qualification": "historique", "origine": "introduite" },
-    "Z": { "signification": "Endémique éteint", "decision": "fiche", "qualification": "historique", "origine": "indigene" },
-    "D": { "signification": "Douteux", "decision": "candidature", "motif": "présence douteuse selon TAXREF (code D)" },
-    "G": { "signification": "ADNe uniquement", "decision": "candidature", "motif": "détection par ADN environnemental seulement, non confirmée morphologiquement (code G)" },
-    "M": { "signification": "Introduit non établi", "decision": "exclusion", "motif": "introduit non établi, domestique ou échappé : hors faune sauvage établie (code M)" },
-    "Q": { "signification": "Mentionné par erreur", "decision": "exclusion", "motif": "mentionné par erreur sur le territoire (code Q)" },
-    "A": { "signification": "Absent", "decision": "exclusion", "motif": "absent du territoire selon TAXREF (code A)" },
-    "X": { "signification": "Eteint", "decision": "exclusion", "motif": "taxon globalement éteint, sans présence métropolitaine attestée par ce code (code X)" },
-    "": { "signification": "Aucun statut pour le territoire", "decision": "exclusion", "motif": "aucun statut biogéographique pour la France hexagonale et la Corse" }
+    "P": {
+      "signification": "Présent (indigène ou indéterminé)",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "note": "P = présent, indigène OU indéterminé : l'indigénat n'est pas déduit de ce code"
+    },
+    "E": {
+      "signification": "Endémique",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "origine": "indigene"
+    },
+    "S": {
+      "signification": "Subendémique",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "origine": "indigene"
+    },
+    "C": {
+      "signification": "Cryptogène",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "origine": "indeterminee"
+    },
+    "I": {
+      "signification": "Introduit",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "origine": "introduite"
+    },
+    "J": {
+      "signification": "Introduit envahissant",
+      "decision": "fiche",
+      "qualification": "etablie",
+      "origine": "introduite",
+      "envahissant": true
+    },
+    "B": {
+      "signification": "Occasionnel",
+      "decision": "fiche",
+      "qualification": "occasionnelle"
+    },
+    "W": {
+      "signification": "Disparu",
+      "decision": "fiche",
+      "qualification": "historique"
+    },
+    "Y": {
+      "signification": "Introduit éteint",
+      "decision": "fiche",
+      "qualification": "historique",
+      "origine": "introduite"
+    },
+    "Z": {
+      "signification": "Endémique éteint",
+      "decision": "fiche",
+      "qualification": "historique",
+      "origine": "indigene"
+    },
+    "D": {
+      "signification": "Douteux",
+      "decision": "candidature",
+      "motif": "présence douteuse selon TAXREF (code D)"
+    },
+    "G": {
+      "signification": "ADNe uniquement",
+      "decision": "candidature",
+      "motif": "détection par ADN environnemental seulement, non confirmée morphologiquement (code G)"
+    },
+    "M": {
+      "signification": "Introduit non établi",
+      "decision": "exclusion",
+      "motif": "introduit non établi, domestique ou échappé : hors faune sauvage établie (code M) ; des preuves alternatives pertinentes sont examinées et un désaccord est conservé"
+    },
+    "Q": {
+      "signification": "Mentionné par erreur",
+      "decision": "exclusion",
+      "motif": "mentionné par erreur sur le territoire (code Q) ; des preuves alternatives pertinentes sont examinées et un désaccord est conservé"
+    },
+    "A": {
+      "signification": "Absent",
+      "decision": "exclusion",
+      "motif": "absent du territoire selon TAXREF (code A) ; des preuves alternatives pertinentes sont examinées et un désaccord est conservé"
+    },
+    "X": {
+      "signification": "Eteint",
+      "decision": "exclusion",
+      "motif": "taxon globalement éteint, sans présence métropolitaine attestée par ce code (code X) ; des preuves alternatives pertinentes sont examinées et un désaccord est conservé"
+    },
+    "": {
+      "signification": "Aucun statut pour le territoire",
+      "decision": "sans_statut",
+      "motif": "aucun statut biogéographique pour la France hexagonale et la Corse : absence de statut, pas preuve d'absence ; preuves alternatives examinées"
+    }
   },
   "comptage_v18": {
     "especes_animales_acceptees": 136236,
     "fiches": 64657,
     "candidatures": 710,
-    "detail_par_code": { "P": 59012, "E": 2895, "S": 767, "C": 116, "I": 1371, "J": 118, "B": 252, "W": 74, "Y": 43, "Z": 9, "D": 710, "G": 0, "M": 278, "Q": 383, "A": 16667, "X": 64, "": 53477 }
+    "detail_par_code": {
+      "P": 59012,
+      "E": 2895,
+      "S": 767,
+      "C": 116,
+      "I": 1371,
+      "J": 118,
+      "B": 252,
+      "W": 74,
+      "Y": 43,
+      "Z": 9,
+      "D": 710,
+      "G": 0,
+      "M": 278,
+      "Q": 383,
+      "A": 16667,
+      "X": 64,
+      "": 53477
+    }
   }
 }

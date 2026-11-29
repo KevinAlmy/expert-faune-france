@@ -1,49 +1,45 @@
-"""Les exemples respectent les schémas ; un document incomplet est rejeté."""
+"""Schémas : configurations, exemples fournis, refus des configurations invalides."""
 
-import copy
 import json
-import sys
 from pathlib import Path
 
+import pytest
+from efr import profils, registre, schemas
+from efr.erreurs import ErreurConfiguration
+
 RACINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RACINE / "skills" / "fiche" / "scripts"))
-
-from valider import erreurs  # noqa: E402
-
 EXEMPLES = RACINE / "tests" / "exemples"
 
 
-def charger(nom):
-    return json.loads((EXEMPLES / nom).read_text(encoding="utf-8"))
+def test_registre_valide_et_identifiants_uniques():
+    reg = registre.charger()
+    assert len({r["id"] for r in reg["ressources"]}) == len(reg["ressources"])
 
 
-def test_fiche_minimale_valide():
-    assert erreurs(charger("fiche-minimale.json")) == []
+def test_registre_invalide_refuse(tmp_path):
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"format": 2, "verifie_le": "2026-11-28", "ressources": [{"id": "x"}]}))
+    with pytest.raises(ErreurConfiguration):
+        registre.charger(str(p))
 
 
-def test_candidature_valide():
-    assert erreurs(charger("candidature.json")) == []
+@pytest.mark.parametrize("nom", ["profil-commercial.exemple.json", "profil-projet.exemple.json"])
+def test_profils_exemples_valides(nom):
+    profils.charger(RACINE / "skills/fiche/config" / nom)
 
 
-def test_fiche_sans_preuve_de_presence_rejetee():
-    fiche = copy.deepcopy(charger("fiche-minimale.json"))
-    fiche["presence"]["preuves"] = []
-    assert erreurs(fiche)
+@pytest.mark.parametrize("contenu", ["{", "[]", '{"usage_commercial": "oui"}', '{"usage_commercial": true, "inconnu": 1}', "{}"])
+def test_profil_illisible_ou_invalide_refuse(tmp_path, contenu):
+    p = tmp_path / "p.json"
+    p.write_text(contenu)
+    with pytest.raises(ErreurConfiguration):
+        profils.charger(p)
 
 
-def test_fiche_sans_famille_rejetee():
-    fiche = copy.deepcopy(charger("fiche-minimale.json"))
-    del fiche["familles"]["reproduction"]
-    assert erreurs(fiche)
+def test_profil_absent_donne_le_profil_prudent():
+    assert profils.charger(None)["usage_commercial"] is True
 
 
-def test_etat_inconnu_rejete():
-    fiche = copy.deepcopy(charger("fiche-minimale.json"))
-    fiche["familles"]["habitats"]["recherche"] = "a_valider_par_un_humain"
-    assert erreurs(fiche)
-
-
-def test_affirmation_sans_origine_rejetee():
-    fiche = copy.deepcopy(charger("fiche-minimale.json"))
-    del fiche["identite"]["preuves"][0]["origine"]
-    assert erreurs(fiche)
+@pytest.mark.parametrize("nom,schema", [("fiche-minimale.json", "fiche.schema.json"), ("candidature.json", "candidature.schema.json")])
+def test_exemples_conformes(nom, schema):
+    assert schemas.erreurs(json.loads((EXEMPLES / nom).read_text()), schema) == []

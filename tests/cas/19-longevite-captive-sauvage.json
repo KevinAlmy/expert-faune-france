@@ -7,12 +7,18 @@
           {
             "valeur": "8 ans",
             "contexte": "sauvage",
-            "origine": "Étude C"
+            "origine": "Étude C",
+            "url": "https://doi.org/10.9999/etude-c",
+            "source": "Étude C",
+            "nature_source": "primaire"
           },
           {
             "valeur": "15 ans",
             "contexte": "captivite",
-            "origine": "Étude D"
+            "origine": "Étude D",
+            "url": "https://doi.org/10.9999/etude-d",
+            "source": "Étude D",
+            "nature_source": "primaire"
           }
         ]
       }

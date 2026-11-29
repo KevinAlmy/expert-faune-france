@@ -71,7 +71,6 @@
     },
     "controles": {
       "type": "array",
-      "description": "Contrôles réellement exécutés, ou déclarés non exécutés avec leur motif.",
       "items": {
         "type": "object",
         "required": [
@@ -92,37 +91,46 @@
             "type": "string"
           },
           "version_script": {
-            "type": "string",
-            "description": "SHA-256 (12 premiers caractères) du script exécuté."
+            "type": "string"
           },
           "parametres": {
             "type": "object"
           },
-          "fichiers_examines": {
+          "document": {
+            "type": "object"
+          },
+          "chemins_examines": {
             "type": "array",
             "items": {
               "type": "string"
             }
           },
-          "document": {
-            "type": "object",
-            "properties": {
-              "url": {
-                "type": "string"
-              },
-              "empreinte": {
-                "type": "string"
-              },
-              "taille": {
-                "type": "integer"
-              },
-              "revision": {
-                "type": "string"
-              }
-            }
+          "empreinte_affirmations": {
+            "type": "string"
+          },
+          "profil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registre": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "resultat": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "statut": {
+                "enum": [
+                  "reussi",
+                  "echoue",
+                  "vide"
+                ]
+              }
+            }
           },
           "motif": {
             "type": "string"
@@ -141,8 +149,13 @@
       }
     },
     "profil": {
-      "type": "object",
-      "description": "Profil d'usage appliqué (usage commercial, seuils)."
+      "type": "object"
+    },
+    "usages": {
+      "type": "array"
+    },
+    "registre": {
+      "type": "object"
     }
   }
 }

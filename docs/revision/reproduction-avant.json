@@ -1,0 +1,164 @@
+[
+ {
+  "id": "D1",
+  "constat": "une source qui contredit compte comme soutien (corroboration)",
+  "obtenu": "corrobore",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D2",
+  "constat": "deux formulations d'une même étude = deux origines",
+  "obtenu": "corrobore",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D3",
+  "constat": "absence de renseignement sur la référence traitée comme indépendance",
+  "obtenu": "corrobore",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D4",
+  "constat": "plus_competente sans justification l'emporte sur une source primaire",
+  "obtenu": "[\"5\"]",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D5",
+  "constat": "preuve partielle retenue entièrement comme établie",
+  "obtenu": "documente",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D6",
+  "constat": "une source indisponible fait ignorer les nouvelles preuves",
+  "obtenu": "ancienne",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D7",
+  "constat": "deux formulations textuelles = contradiction",
+  "obtenu": "contradictoire",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D8",
+  "constat": "unités non normalisées (90 mm et 9 cm non rapprochés)",
+  "obtenu": "documente",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D9",
+  "constat": "source inconnue rattachée à « literature » et autorisée",
+  "obtenu": "literature",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D10",
+  "constat": "le mot « revue » suffit à faire une publication",
+  "obtenu": "literature",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D11",
+  "constat": "domaine usurpé reconnu comme Wikipédia",
+  "obtenu": "wikipedia",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D12",
+  "constat": "portée absente remplacée par la première portée",
+  "obtenu": "autorise",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D13",
+  "constat": "identifiant de ressource explicite incohérent avec l'hôte accepté",
+  "obtenu": "wikidata / autorise",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D14",
+  "constat": "prélèvement sous droits réservés autorisé sous un seuil arbitraire",
+  "obtenu": "autorise_sous_conditions",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D15",
+  "constat": "contenu refusé encore présent dans l'export JSON",
+  "obtenu": "valeur NC présente",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D16",
+  "constat": "ancienne synthèse conservée après migration alors que la valeur est refusée",
+  "obtenu": "non_renseigne / ['ancienne synthèse']",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D17",
+  "constat": "règle incertaine : le premier grain de la liste est conservé",
+  "obtenu": "precise",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D18",
+  "constat": "jsonschema absent : validation réduite aux champs obligatoires, réussie",
+  "obtenu": [],
+  "defaut_confirme": true
+ },
+ {
+  "id": "D19a",
+  "constat": "TAXREF sans statut exclut malgré une preuve alternative",
+  "obtenu": "exclusion",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D19b",
+  "constat": "code P traduit automatiquement en origine indigène",
+  "obtenu": "indigene",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D20",
+  "constat": "contrôle sur zéro affirmation accepté comme preuve",
+  "obtenu": [],
+  "defaut_confirme": true
+ },
+ {
+  "id": "D21",
+  "constat": "version de licence inventée (4.0) quand la source n'en donne pas",
+  "obtenu": "https://creativecommons.org/licenses/by/4.0/",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D22",
+  "constat": "validation humaine des photos réintroduite dans la procédure",
+  "obtenu": "« validation appartient à l'utilisateur »",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D23",
+  "constat": "ND présenté comme interdisant tout redimensionnement",
+  "obtenu": "texte présent",
+  "defaut_confirme": true
+ },
+ {
+  "id": "D24",
+  "constat": "migrer.py écrase la fiche fournie par défaut",
+  "obtenu": true,
+  "defaut_confirme": true
+ },
+ {
+  "id": "D25",
+  "constat": "le dossier de sortie existant est remplacé",
+  "obtenu": true,
+  "defaut_confirme": true
+ },
+ {
+  "id": "D26",
+  "constat": "téléchargements sans limite de taille ni contrôle des redirections",
+  "obtenu": "aucune limite",
+  "defaut_confirme": true
+ }
+]

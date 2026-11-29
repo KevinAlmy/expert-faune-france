@@ -15,8 +15,14 @@
     "champs": {
       "statut_liste_rouge": {
         "etat": "documente",
-        "valeur": "LC (France, 2015)",
-        "recherche": "acces_indisponible"
+        "valeurs": [
+          {
+            "valeur": "LC (France, 2015)"
+          }
+        ],
+        "alertes": [
+          "source habituelle indisponible : dernière valeur connue gardée comme candidate"
+        ]
       }
     }
   }

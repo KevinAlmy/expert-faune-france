@@ -10,14 +10,14 @@ aucun contenu venu des sources. Elle n'ajoute rien à la fiche : elle la montre.
 
 from __future__ import annotations
 
-import argparse
 import json
-import sys
 from html import escape
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reformulation import affirmations  # noqa: E402  (même parcours que le contrôle de reformulation)
+from .affirmations import nature as nature_source
+from .affirmations import ouvrage_lu as ouvrage_consulte
+from .affirmations import parcourir as affirmations
+from .affirmations import reference_identifiee as origine_identifiable
 
 FAMILLES = {
     "reconnaissance": "Reconnaissance",
@@ -174,9 +174,6 @@ NATURES = {"primaire": "source primaire", "synthese": "synthèse ou référentie
 
 def affirmation(a: dict) -> str:
     """Distingue la source lue, l'ouvrage cité, sa consultation, le passage et le niveau de preuve."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from decider import nature_source, ouvrage_consulte, origine_identifiable
-
     contexte = " · ".join(e(a[k]) for k in ("taxon", "territoire", "contexte", "stade_ou_saison", "population") if a.get(k))
     reut = a.get("reutilisation", {})
     nature = nature_source(a)
@@ -412,10 +409,10 @@ def rendre_fiche(d: dict) -> str:
     vern = ", ".join(ident.get("noms_vernaculaires", []))
     ordre = {"paysage": 0, "portrait": 1}
     toutes = sorted(d.get("photos", []), key=lambda p: ordre.get(p.get("orientation"), 2))
-    validees = [p for p in toutes if p.get("statut") == "validee"]
-    principales = validees or [p for p in toutes if p.get("recommandee")]
-    autres = [p for p in toutes if p not in principales and p.get("statut") != "refusee"]
-    etiquette = "Photos validées" if validees else "Photos recommandées, à valider"
+    retenues = [p for p in toutes if p.get("statut") == "retenue"]
+    principales = [p for p in retenues if p.get("recommandee")]
+    autres = [p for p in retenues if p not in principales]
+    etiquette = "Photos retenues automatiquement (licence, auteur, dimensions, contrôle visuel)"
     photos = "".join(figure_photo(p) for p in principales)
     bloc_photos = (
         f'<section class="band" style="padding-bottom:0"><div class="wrap"><p class="lead">{etiquette}</p><div class="photos">{photos}</div>'
@@ -481,19 +478,3 @@ def rendre_candidature(d: dict) -> str:
 
 def rendre(document: dict) -> str:
     return rendre_candidature(document) if document.get("etat") == "candidate" else rendre_fiche(document)
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("json", type=Path)
-    parser.add_argument("-o", "--sortie", type=Path)
-    args = parser.parse_args(argv)
-    document = json.loads(args.json.read_text(encoding="utf-8"))
-    sortie = args.sortie or args.json.with_suffix(".html")
-    sortie.write_text(rendre(document), encoding="utf-8")
-    print(f"✔ {sortie}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

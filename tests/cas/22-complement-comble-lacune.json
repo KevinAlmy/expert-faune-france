@@ -10,7 +10,8 @@
             "niveau": "complement",
             "nature_source": "secondaire",
             "valeur": "700 à 4500 œufs",
-            "origine": "Arnold & Ovenden 2010"
+            "origine": "Arnold & Ovenden 2010",
+            "reference_citee": true
           },
           {
             "source": "Wikipédia EN",
@@ -18,7 +19,8 @@
             "niveau": "complement",
             "nature_source": "secondaire",
             "valeur": "700 à 4500 œufs",
-            "origine": "Laugen et al. 2003"
+            "origine": "Laugen et al. 2003",
+            "reference_citee": true
           }
         ]
       }
@@ -28,7 +30,6 @@
     "champs": {
       "taille_ponte": {
         "etat": "corrobore",
-        "niveau": "complement",
         "nature_preuve": "secondaire",
         "origines_independantes": 2
       }

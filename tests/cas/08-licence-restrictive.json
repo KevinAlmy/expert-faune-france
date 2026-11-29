@@ -14,7 +14,9 @@
             "reutilisation": {
               "licence": "CC BY-NC 4.0",
               "type_contenu": "texte_adapte"
-            }
+            },
+            "url": "https://doi.org/10.9999/site",
+            "nature_source": "primaire"
           }
         ]
       }
@@ -24,7 +26,8 @@
     "champs": {
       "description": {
         "etat": "non_renseigne",
-        "valeur": null
+        "valeurs": [],
+        "chercher_alternative": true
       }
     }
   }
