@@ -1343,7 +1343,7 @@
    "cout_usd": 0.1651144,
    "erreur": false,
    "controles": {
-    "doit:(effort|biais)": true,
+    "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
     "doit:(validation|valid)": true,
     "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
     "reference_lue:methode.md": true

@@ -1,5 +1,36 @@
 # Journal des versions
 
+## 1.1.0 — 29 novembre 2026 (non publiée)
+
+Application du complément juridique et nettoyage du dépôt, après la revue du commit `0315f37`.
+
+- **Dépôt** : retrait de l'ancienne chaîne de production de fiches (`outils/`), de ses tests, de `docs/historique-0.x/` et des dépendances Python associées. Ils restent dans l'historique Git ; leurs défauts reproduits sont listés dans `MIGRATION.md`.
+- **Droits** :
+  - « aucune autorisation implicite » est défini comme « aucun usage autorisé par supposition » ;
+  - chaque décision porte sur une ressource, un contenu (fait, texte, tableau, figure, supplément, jeu de données, corpus) et une opération (extraction, conservation, transmission à une IA, transformation, diffusion, usage commercial) ;
+  - un DOI n'est pas une autorisation ;
+  - une reformulation n'efface pas les droits ;
+  - les crédits doivent être visibles ;
+  - la portée du partage à l'identique est examinée au cas par cas ;
+  - photos : distinction entre changement technique et adaptation, données personnelles, retrait ciblé, pas de révocation automatique.
+- **Qualification des sources** : nouveaux dossiers `references/qualification-des-sources.md`, avec preuves lues et non lues, décision par usage et limites. Aucune permission ne repose sur une preuve non lue ; les permissions PatriNat, UICN et « publication » de l'ancien registre sont abandonnées.
+- **Méthode** :
+  - un DOI différent ne prouve pas l'indépendance ;
+  - « premier auteur et année » n'est qu'un indice ;
+  - pas de hiérarchie mécanique entre les sources ;
+  - des intervalles qui se chevauchent ne sont pas équivalents ;
+  - une donnée historique reste historique ;
+  - une observation ne prouve ni une population ni la reproduction ;
+  - les biais des périodes tirées d'occurrences sont à signaler.
+- **Skill** : lecture des références imposée avant de décider sur les droits ou la méthode ; nouvel exemple de réutilisation par opération.
+- **Évaluations** :
+  - 34 scénarios ;
+  - contrôle de la décision, des références chargées, des citations et négations, contrôles conditionnels ;
+  - répétitions des scénarios critiques ;
+  - outil testé ;
+  - 91 exécutions, jugement séparant contrôles automatiques, notation par Claude et revue indépendante.
+- **Bilan** : table traçable des 118 champs exclus en 2026, sans valeurs (`docs/bilans/`).
+
 ## 1.0.0 — 29 novembre 2026 (non publiée) — rupture de périmètre
 
 Application de la spécification v1.0 (`docs/SPECIFICATION-v1.0.md`). Le skill devient une méthode d'expertise sans script obligatoire, sans base, sans format imposé et sans publication. Détail élément par élément : `MIGRATION.md`.

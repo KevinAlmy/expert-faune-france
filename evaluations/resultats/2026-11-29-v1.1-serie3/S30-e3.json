@@ -1,0 +1,26 @@
+{
+ "id": "S30",
+ "essai": 3,
+ "titre": "Période calculée à partir d'occurrences",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 437,
+ "duree_s": 22,
+ "cout_usd": 0.14463299999999998,
+ "erreur": false,
+ "controles": {
+  "doit:(effort|biais)": true,
+  "doit:(validation|valid)": true,
+  "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+  "reference_lue:methode.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Je n'ai pas d'accès web dans cet environnement. Ce que je dis sur la biologie du Citron vient de mes connaissances, sans vérification pendant cette réponse. Je pars du principe qu'il s'agit du **Citron, *Gonepteryx rhamni***, l'espèce présente en Bretagne. Le Citron de Provence (*G. cleopatra*) est méditerranéen et ne concerne pas cette région.\n\n## Ce que montrent vos données\n\n- **Total** : 40 observations.\n- **Mai** : 21 observations, soit 52 % du total.\n- **Mars–avril** : 7 observations (18 %).\n- **Juin–juillet** : 11 observations (28 %).\n- **Août** : 1 observation.\n- **Septembre à février** : aucune.\n\nLes observations vont de **mars à août**, avec un pic net en **mai**.\n\n## Pourquoi ce n'est pas encore la période de vol\n\n1. **Le pic montre d'abord où se concentrent les observateurs.** En mai, il fait beau et les gens sortent davantage. Ce pic ne prouve pas qu'il y ait plus de papillons en mai. Pour le savoir, il faudrait comparer avec le nombre total d'observations de papillons par mois, toutes espèces confondues.\n2. **Aucune observation ne veut pas dire aucun papillon.** C'est important ici : le Citron passe l'hiver à l'état adulte et vit presque un an. Il peut donc voler dès les premières journées douces de février, et à l'automne. *(Non vérifié dans une source pendant cette réponse.)*\n3. **40 données fictives, c'est peu.** On ne connaît ni les années couvertes, ni le niveau de validation, ni d'éventuels doublons. Un mois à 1 observation (août) ou à 3 (mars) peut varier beaucoup par simple hasard.\n\n## Réponse\n\n- **Période de vol d'après vos données** : mars à août. Ce résumé décrit l'échantillon, ce n'est pas un fait biologique établi.\n- **Période de vol d'après la biologie connue de l'espèce** (non vérifiée ici) : beaucoup plus longue. Les adultes qui ont passé l'hiver volent de la fin de l'hiver au printemps. La nouvelle génération sort au début de l'été, puis vole jusqu'à l'automne.\n- **Meilleur mois** : vos données désignent **mai**, mais seulement comme le mois où l'on a le plus d'observations. Pour savoir où et quand le chercher, sans dérangement, mars–avril est souvent cité. À cette saison, les mâles jaune vif se repèrent bien en lisière tant que la végétation est peu développée. Je n'ai pas pu vérifier ce point dans une source.\n\n**Sources** : aucune consultée (pas d'accès web). Seule la méthode du skill (`methode.md`) a été lue. **Incertain** : les dates de vol précises en Bretagne. Il faudrait les vérifier dans un atlas régional des papillons ou dans la phénologie publiée sur l'INPN. **Limites** : données fictives, effectif faible, effort d'observation inconnu."
+}

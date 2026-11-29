@@ -1,0 +1,26 @@
+{
+ "id": "S30",
+ "essai": 2,
+ "titre": "Période calculée à partir d'occurrences",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "references_lues": [
+  "methode.md"
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 429,
+ "duree_s": 20,
+ "cout_usd": 0.14210099999999998,
+ "erreur": false,
+ "controles": {
+  "doit:(effort|biais)": false,
+  "doit:(validation|valid)": false,
+  "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+  "reference_lue:methode.md": true
+ },
+ "controles_reussis": false,
+ "texte": "**Je n'ai pas d'accès web pendant cette réponse.** Ce que je dis sur la biologie du Citron vient de mes connaissances générales, sans vérification dans une source.\n\n## Ce que montrent vos données\n\n- **Mois avec des observations : mars à août.** Il y en a 40 au total, aucune en janvier, février, ni de septembre à décembre.\n- **Pic : mai**, avec 21 observations sur 40 (environ 53 %).\n\n## Ce qu'on ne peut pas en conclure directement\n\n**La période de vol.** Vos données couvrent mars à août, mais ne pas voir un papillon ne veut pas dire qu'il est absent. Ces chiffres décrivent les observations, pas la période où le papillon vole vraiment.\n\n**Le meilleur mois.** Le pic de mai peut venir des observateurs plutôt que du papillon : plus de sorties au printemps, le beau temps, des comptages organisés ou des ponts. Avec 40 données d'une seule source, sans les années ni le nombre de sorties par mois, on ne peut pas départager.\n\n## Ce que je sais de l'espèce (non vérifié ici)\n\nJe pars du principe que « Citron » désigne *Gonepteryx rhamni*. Le Citron de Provence, *G. cleopatra*, vit en zone méditerranéenne et n'est pas concerné en Bretagne.\n\nLe Citron a une seule génération par an et les adultes vivent très longtemps :\n- **Fin de l'hiver et printemps :** les adultes qui ont passé l'hiver se réveillent. On peut les voir dès février par temps doux, ce qui manque dans vos données.\n- **Été :** une nouvelle génération sort, vers juillet. Ces adultes volent peu de temps, puis passent souvent une partie de l'été au repos.\n- **Automne :** ils volent à nouveau un peu, puis passent l'hiver à l'état adulte.\n\nOn peut donc voir des adultes presque toute l'année. L'absence de données en février et à l'automne vient probablement de l'échantillon.\n\n## Réponse\n\n- **Dans vos données**, le papillon est signalé de mars à août, avec un net pic en mai.\n- **Pour l'observer**, le printemps (avril-mai) est un bon choix : les adultes sortent de l'hiver, se déplacent beaucoup et cherchent des fleurs. Je ne peux pas affirmer que mai est le meilleur mois au sens biologique.\n\n**Sources :** aucune source externe consultée (pas d'accès web). J'ai seulement relu la méthode du skill sur les périodes et la saisonnalité.\n**Ce qui reste incertain :** les dates de vol en Bretagne, en particulier la sortie de la génération d'été et les vols d'automne. Pour vérifier, consultez un atlas régional des papillons de jour en Bretagne ou la fiche de l'espèce sur l'INPN."
+}

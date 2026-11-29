@@ -6,7 +6,7 @@ Les contributions sont bienvenues par pull request ; elles sont relues puis fusi
 
 1. Une issue ou une description claire du changement voulu.
 2. Pour une règle du skill : modifier la référence concernée dans `skills/expert-faune/references/`, ajouter ou adapter un scénario dans `evaluations/scenarios.json` (et un exemple si la forme de réponse change).
-3. `./ci.sh` doit réussir : structure du skill, puis code de `outils/` (format, lint, typage, tests, couverture, sécurité, dépendances).
+3. `./ci.sh` doit réussir : structure du skill, outil d'évaluation, plugin.
 4. Faire passer les scénarios concernés : `python3 evaluations/executer.py evaluations/resultats/<date> S01 …`, puis noter les résultats avec `evaluations/grille.md`.
 
 ## Où placer quoi
@@ -19,11 +19,11 @@ Les contributions sont bienvenues par pull request ; elles sont relues puis fusi
 | Réutilisation, photos, localisations, observation | `skills/expert-faune/references/droits-et-ethique.md` |
 | Formes de réponse | `skills/expert-faune/references/formats.md` |
 | Exemples (sans valeur ni référence inventées) | `skills/expert-faune/examples/` |
-| Code de production de fiches (hors skill) | `outils/` |
+| Dossiers de droits des ressources | `skills/expert-faune/references/qualification-des-sources.md` |
 
 ## Règles
 
-- Aucune dépendance nouvelle sans justification (besoin, poids, licence, maintenance) ; les dépendances d'exécution sont dans `requirements.txt`.
+- Aucune dépendance nouvelle sans justification (besoin, poids, licence, maintenance) ; le skill n'a aucune dépendance, l'outillage est dans `requirements-dev.txt`.
 - Aucun secret dans le dépôt, les messages ou les journaux.
 - Toute affirmation sur les droits d'une ressource cite la page officielle lue et sa date, ou indique qu'elle n'a pas pu être lue.
 - Le skill ne contient que du Markdown ; aucune commande ne doit y devenir obligatoire.

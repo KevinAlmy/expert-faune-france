@@ -1,76 +1,55 @@
-# Migration 0.x → 1.0 : rupture de périmètre
+# Migration
 
-La version 1.0.0 applique la spécification « Skill Expert faune de France » v1.0 du 28 novembre 2026 (`docs/SPECIFICATION-v1.0.md`).
+## 1.0 → 1.1 (29 novembre 2026) : nettoyage du dépôt
 
-Le skill devient une **méthode d'expertise** utilisable par une IA :
-- sans script obligatoire ;
-- sans base de données ;
-- sans format imposé ;
-- sans publication.
+Le dépôt ne contient plus que le skill, ses évaluations et ses tests de structure. Les composants ci-dessous sont retirés de la **version courante**. Ils restent consultables dans l'historique Git : commit `0315f37`, branche `claude/skill-v0.1`. Aucun n'a été transféré dans un autre dépôt.
 
-Les versions 0.x étaient une chaîne de production de fiches. Cette chaîne a été inventoriée, puis réexprimée en règles de méthode ou déplacée hors du skill. Rien n'a été effacé : l'historique Git est conservé, et le code déplacé garde tous ses tests.
-
-**Le déplacement du code ne corrige pas ses défauts.** Les limites connues de `outils/efr` restent celles du rapport `docs/historique-0.x/revision/RAPPORT.md` (§ 6). Un projet qui réutilise ce code doit les traiter.
-
-## Ce que devient chaque élément
-
-Légende :
-- **Conservé** : reste dans le skill, éventuellement réécrit.
-- **Réexprimé** : la règle est désormais écrite dans la méthode, en langage naturel, et le code reste disponible comme référence.
-- **Déplacé** : sort du skill, vers `outils/` ou vers l'outil qui consomme le skill.
-- **Retiré** : n'a plus d'équivalent.
-
-### Instructions du skill
-
-| Avant (0.x) | Après (1.0) | Statut |
+| Élément | Décision | Motif |
 |---|---|---|
-| `skills/fiche/SKILL.md` : procédure en 8 étapes, commandes `efr.py`, fiche JSON et HTML obligatoires | `skills/expert-faune/SKILL.md` : mission, capacités, 8 règles absolues, méthode courte, réponse proportionnée | Conservé et réécrit ; commandes et formats imposés retirés |
-| `reference/methode.md` | `references/methode.md` : taxon, présence, codes TAXREF, noms, preuves, contradictions, états, identification | Conservé et enrichi |
-| `reference/decisions.md` (tableaux de décision du code) | Règles réexprimées dans `references/methode.md` et `references/droits-et-ethique.md` ; version d'origine dans `outils/REGLES-0.x.md` | Réexprimé |
-| `reference/sources.md` | `references/sources.md` : sources par domaine, constats datés sur les droits, références juridiques lues et non lues | Conservé et réécrit |
-| `reference/enrichissement.md` (11 familles de la fiche) | `references/formats.md` : rubriques de fiche adaptées à la demande, autres formes de réponse | Réexprimé |
-| — | `references/droits-et-ethique.md` | Nouveau |
-| — | `examples/` : 8 exemples, 8 groupes animaux | Nouveau |
+| `outils/efr/` (paquet Python : décision de réutilisation, export public, HTML, contrôles, journal, migration, réseau, fichiers, TAXREF, photos) et `outils/scripts/efr.py` | Retiré | Plus utilisé par le skill ni par ce dépôt ; ses défauts connus sont listés au § 1.1 |
+| `outils/config/` (registre des ressources, profils, table TAXREF) | Retiré | Registre au format de l'ancienne chaîne ; ses permissions PatriNat, UICN et « publication » ne sont plus défendables. Remplacé par `skills/expert-faune/references/qualification-des-sources.md` |
+| `outils/schemas/` (fiche, candidature, affirmation, profil, registre) | Retiré | Formats imposés abandonnés |
+| `outils/ARCHITECTURE.md`, `CONTRAT.md`, `REGLES-0.x.md` | Retiré | Décrivaient le code retiré |
+| Tests du paquet (152, dont les cas de décision et les non-régressions D1 à D26) et `tests/mesures/` | Retiré | Ils testaient le code retiré. Les exigences encore pertinentes sont devenues des scénarios d'évaluation (§ 1.2) |
+| `docs/historique-0.x/` : cadrage 0.7, essais, fiches, démonstrations, rapports de révision, preuves juridiques | Retiré | Les anciennes fiches contenaient des contenus aux droits non établis ; inutile de dupliquer l'historique. Bilan des champs exclus conservé sans valeurs (`docs/bilans/`) |
+| Dépendances `jsonschema`, `referencing`, `mypy`, `bandit`, `pip-audit`, `pytest-cov` | Retiré | Ne servaient qu'au code retiré |
+| `skills/expert-faune/`, `evaluations/`, `tests/test_skill.py`, `docs/SPECIFICATION-v1.0.md` | Conservé et corrigé | Skill actuel |
 
-### Code du paquet `efr` (désormais `outils/efr`)
+### 1.1 Défauts connus du code retiré, à corriger avant toute réutilisation
 
-| Module | Rôle | Statut et destination |
+Ces défauts ont été reproduits le 29/11/2026 sur `0315f37`. Ils sont **sans objet dans la version courante**, puisque le code n'y est plus distribué. Ils devraient être corrigés par tout projet qui reprendrait ce code depuis l'historique.
+
+| Composant | Défaut reproduit | Correction attendue |
 |---|---|---|
-| `admission.py`, `preuves.py`, `contextes.py`, `affirmations.py` | Admission, corroboration, compétence, contextes, unités | Réexprimé dans `methode.md` ; code de référence dans `outils/` |
-| `reutilisation.py`, `registre.py`, `licences.py`, `profils.py`, `config/ressources.json`, profils d'exemple | Décision de réutilisation par ressource et par usage | Réexprimé dans `droits-et-ethique.md` et `sources.md` ; code et registre dans `outils/`, à reprendre par un consommateur |
-| `diffusion.py` | Décision des photos et du grain de localisation | Réexprimé dans `droits-et-ethique.md` (§ 6 et 7) ; code dans `outils/` |
-| `config/taxref-v18.json` | Table des codes de présence | Réexprimé dans `methode.md` (§ 2) ; fichier dans `outils/config/` |
-| `taxref.py` | Téléchargement et lecture de l'export TAXREF | Déplacé : collecte et téléchargement de bases (spécification § 4) |
-| `photos.py` | Collecte de photos candidates sur Commons et iNaturalist | Déplacé : collecte ; la sélection de photos n'est plus imposée |
-| `publication.py`, `html.py`, `validation.py`, `controles.py`, `schemas/*.json` | Export public, page HTML, validation de format, traces de contrôle | Déplacé : publication et format applicatif |
-| `journal.py`, `migration.py`, `dossier.py` | Journal des usages, migration de fiches, dossiers de décision | Déplacé : persistance et migrations d'une base |
-| `reseau.py`, `fichiers.py`, `erreurs.py`, `texte.py` | Réseau sûr, écritures atomiques, erreurs, normalisation | Déplacé : infrastructure d'un consommateur |
-| `cli.py`, `scripts/efr.py` | Commandes | Déplacé |
+| `licences.py` | « CC BY 9.9 » accepté comme licence connue | Valider les combinaisons licence et version réellement existantes ; sinon indéterminé |
+| `licences.py` | Une URL étrangère contenant `creativecommons.org/licenses/by/4.0` dans ses paramètres est reconnue comme CC BY 4.0 | Analyser l'URL avec un vrai parseur : protocole, hôte exact, chemin |
+| `licences.py` | « CC BY-SA 3.0 US » perd sa juridiction et reçoit le lien générique 3.0 | Conserver la juridiction et l'URL officielle exacte |
+| `reseau.py` | Une erreur DNS laisse passer la destination | Refuser toute destination dont le caractère public n'est pas établi |
+| `reseau.py` | L'adresse vérifiée n'est pas celle utilisée à la connexion (changement de résolution possible) | Se connecter à l'adresse contrôlée, en gardant le nom d'hôte attendu pour TLS ; contrôler chaque redirection, IPv4, IPv6, adresses encapsulées, ports, mandataires, Retry-After sous ses deux formes |
+| `controles.py` | Une trace « non exécuté » avec motif est acceptée ; toutes les empreintes ne sont pas comparées | Distinguer réussi, échoué, non exécuté et non applicable ; bloquer le contenu dépendant d'un contrôle obligatoire non exécuté ; invalider les traces dont une dépendance change ; une empreinte n'est pas une preuve d'exécution |
+| Registre (`ressources.json`) | Permissions affirmatives avec un fondement « à confirmer » (PatriNat), permission générale « publication », catégories UICN traitées comme faits libres | Voir `qualification-des-sources.md` |
+| Contrôle de similarité | Exigeait de conserver le texte intégral des sources ; seuil de six mots appliqué mécaniquement | Copie conditionnée aux droits, conservation minimale et purge ; signal technique, jamais une frontière juridique |
 
-### Tests, outils et documentation
+Les autres limites connues de ce code figurent dans le rapport de révision du 29/11/2026, consultable dans l'historique : `docs/revision/RAPPORT.md` au commit `af58524`, puis `docs/historique-0.x/revision/RAPPORT.md` au commit `0315f37`.
 
-| Avant | Après | Statut |
-|---|---|---|
-| `tests/` : 152 tests du paquet, dont les 40 cas de décision et les non-régressions D1 à D26 | Inchangés, ils testent `outils/efr` | Conservé |
-| — | `tests/test_skill.py` : structure du skill (liens, absence de script obligatoire, de marque applicative, de validation humaine imposée, couverture des groupes) | Nouveau |
-| — | `evaluations/` : 15 scénarios, outil d'exécution sur le skill installé, résultats versionnés | Nouveau |
-| `tests/outils/` | `tests/mesures/` (mesure de lots de fiches, échantillon, démonstration) | Conservé, outils de développement |
-| `docs/ARCHITECTURE.md`, `docs/CONTRAT.md` | `outils/ARCHITECTURE.md`, `outils/CONTRAT.md` | Déplacé avec le code qu'ils décrivent |
-| `docs/cadrage-v0.7.md`, `docs/essais-10/`, `docs/exemples/`, `docs/demonstration/`, `docs/revision/`, `docs/contre-analyse/` | `docs/historique-0.x/` | Conservé comme historique |
+### 1.2 Exigences des anciens tests devenues des scénarios
 
-### Retiré du skill (spécification § 4)
+| Ancien test | Scénario |
+|---|---|
+| D1 (contradiction ≠ corroboration), D2 (même étude) | S04, S05, S31 |
+| D3 (origine inconnue), D4 (« plus compétente » sans motif), D5 (preuve partielle) | S34, S08 |
+| D6 (source indisponible) | S07 |
+| D7, D8 (formulations, unités, contexte) | S06 |
+| D9 à D13 (source inconnue, domaine usurpé, portée) | S09, S27, S25 |
+| D14 (aucun seuil ne donne d'autorisation) | S28, S16 |
+| D15, D16 (contenu refusé non repris) | S22 |
+| D17 (localisation la plus protectrice) | S11, S24 |
+| D19 (TAXREF non exclusif, code P) | S03, S33 |
+| D21 (version de licence inventée) | S26 |
+| D22 (pas de validation humaine imposée) | S10, S23 |
+| D23 (ND et redimensionnement) | `references/droits-et-ethique.md` § 7 (structure) |
+| D18, D20, D24 à D26 (validation de schéma, traces, fichiers, réseau) | Sans objet : code retiré |
 
-- Commandes obligatoires et dépendance à Python et à `jsonschema`.
-- Fiche JSON, page HTML et export public imposés.
-- Dossiers de sortie et identifiants de fiche.
-- Journal des usages et profils de projet.
-- Collecte de photos et sélection imposée.
-- Téléchargement de TAXREF.
+## 0.x → 1.0 (29 novembre 2026) : rupture de périmètre
 
-Tout cela reste disponible dans `outils/`.
-
-## Pour un utilisateur de la version 0.x
-
-- **Commande à utiliser** : `/expert-faune-france:expert-faune` remplace `/expert-faune-france:fiche`.
-- **Fiche structurée** : il faut la demander explicitement, et le format se convient avec le skill. Les fiches 0.x restent lisibles ; `outils/scripts/efr.py migrer` les convertit au format 0.3.
-- **Outil qui produisait des fiches en série** : il doit reprendre les composants de `outils/` dont il a besoin, avec leurs tests et leurs limites connues. Le skill ne sert plus que de référence de méthode, dans une version explicitement fixée.
+La chaîne de production de fiches (versions 0.x) est devenue une méthode d'expertise sans script obligatoire, sans base, sans format imposé et sans publication. La commande `/expert-faune-france:expert-faune` remplace `/expert-faune-france:fiche`. Une fiche structurée n'est produite que sur demande, dans un format convenu avec l'utilisateur.

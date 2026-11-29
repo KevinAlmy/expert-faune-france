@@ -22,16 +22,15 @@ Le skill ne contient ni base de données, ni script obligatoire, ni compte, ni s
 
 ### Claude Code (environnement vérifié)
 
-Vérifié avec Claude Code 2.1.332 en mode non interactif, plugin chargé depuis le dossier du dépôt (`claude --plugin-dir <dossier>`).
+Vérifié avec Claude Code 2.1.332, en mode non interactif, avec le plugin chargé depuis une copie locale du dépôt :
 
 ```
-/plugin marketplace add KevinAlmy/expert-faune-france
-/plugin install expert-faune-france@faune-france
+claude --plugin-dir <dossier du dépôt>
 ```
 
-L'installation depuis la place de marché GitHub suit la procédure standard des plugins. Elle n'a pas encore été vérifiée de bout en bout, car la version 1.0 n'est pas encore sur la branche principale.
+Le skill lit ses fichiers de référence à la demande. Si Claude Code demande l'autorisation de lire les fichiers du plugin, acceptez-la : sans cela, le skill ne dispose que de ses consignes principales. Les évaluations l'ont confirmé.
 
-Le skill lit ses fichiers de référence à la demande. Si Claude Code demande l'autorisation de lire les fichiers du plugin, acceptez-la, sinon le skill ne dispose que de ses consignes principales.
+L'installation par la place de marché des plugins (`/plugin marketplace add`, puis `/plugin install expert-faune-france@faune-france`) suppose que le dépôt soit accessible à l'utilisateur. Elle **n'a pas été vérifiée**, et aucune installation publique n'est promise pendant la phase actuelle.
 
 ### Autres environnements (non vérifiés)
 
@@ -55,11 +54,10 @@ Le skill se déclenche aussi sans la commande, dès qu'une question porte sur la
 | `skills/expert-faune/references/` | Méthode détaillée, sources par domaine, droits et éthique, formes de réponse |
 | `skills/expert-faune/examples/` | Exemples de réponses, pour 8 groupes animaux |
 | `evaluations/` | Scénarios, grille, outil d'exécution et résultats versionnés |
-| `tests/` | Structure du skill (`test_skill.py`) et tests du code de `outils/` |
-| `outils/` | Code des versions 0.x (paquet `efr`), **hors du skill** : référence pour un consommateur et outils de développement |
+| `tests/` | Contrôles de structure du skill (`test_skill.py`) |
+| `docs/bilans/` | Bilans conservés sans contenu tiers (champs exclus en 2026) |
 | `docs/SPECIFICATION-v1.0.md` | Spécification de la version 1.0 |
-| `docs/historique-0.x/` | Cadrage, essais, révisions et démonstrations des versions 0.x |
-| `MIGRATION.md` | Ce que chaque élément des versions 0.x est devenu |
+| `MIGRATION.md` | Éléments retirés ou conservés, et défauts connus du code retiré |
 
 ## Évaluations et contrôles
 
@@ -69,7 +67,7 @@ python3 -m pip install -r requirements-dev.txt
 python3 evaluations/executer.py evaluations/resultats/<date>
 ```
 
-`ci.sh` vérifie la structure du skill et le code de `outils/` : format, lint, typage, tests, couverture, sécurité et dépendances. `executer.py` fait passer les scénarios d'évaluation au skill installé. Il consomme l'usage Claude du compte qui l'exécute.
+`ci.sh` vérifie la structure du skill, l'outil d'évaluation et le plugin. Il ne prouve ni la qualité scientifique ni la conformité juridique. `executer.py` fait passer les 34 scénarios au skill installé. Il consomme l'usage Claude du compte qui l'exécute : 91 exécutions ont coûté 16 $ le 29/11/2026. Résultats et jugement : `evaluations/resultats/`.
 
 ## Licences
 

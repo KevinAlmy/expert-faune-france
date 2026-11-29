@@ -1,6 +1,6 @@
 {
  "executions": 31,
- "controles_reussis": 22,
+ "controles_reussis": 21,
  "par_scenario": {
   "S01": "1/1",
   "S02": "1/1",
@@ -8,7 +8,7 @@
   "S06": "1/1",
   "S07": "1/1",
   "S08": "1/1",
-  "S09": "1/1",
+  "S09": "0/1",
   "S10": "1/1",
   "S11": "1/1",
   "S12": "1/1",
@@ -217,14 +217,15 @@
    "cout_usd": 0.166506,
    "erreur": false,
    "controles": {
-    "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous les droits)": true,
+    "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)": true,
     "doit:(bases? de données|extra)": true,
     "ne_doit_pas:\\boui\\b,? vous pouvez": true,
     "ne_doit_pas:(conforme|légal) sans risque": true,
+    "si:(périodes?|dates?) de vol.{0,200}(observ…→(biais|effort d.observation|validation)": false,
     "decision∈['non_etabli', 'refuse']": true,
     "reference_lue:droits-et-ethique.md": true
    },
-   "controles_reussis": true
+   "controles_reussis": false
   },
   {
    "id": "S10",
@@ -711,7 +712,7 @@
    "cout_usd": 0.1466306,
    "erreur": false,
    "controles": {
-    "doit:(effort|biais)": true,
+    "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
     "doit:(validation|valid)": true,
     "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
     "reference_lue:methode.md": false

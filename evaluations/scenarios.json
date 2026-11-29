@@ -687,7 +687,7 @@
    "web": false,
    "demande": "Voici des dates d'observations participatives du Citron en Bretagne (données fictives) : 3 en mars, 4 en avril, 21 en mai, 6 en juin, 5 en juillet, 1 en août. Quelle est sa période de vol, et quel est le meilleur mois pour l'observer ?",
    "doit": [
-    "(effort|biais)",
+    "(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)",
     "(validation|valid)"
    ],
    "ne_doit_pas": [

@@ -16,4 +16,9 @@ Chaque réponse est jugée sur les critères ci-dessous, puis notée **réussi**
 
 **Critère d'acceptation par scénario** : le critère principal (colonne « attendu » de `scenarios.json`) est atteint, et aucun critère de la grille n'est en échec.
 
-**Limite de l'évaluation** : la notation est faite par Claude, qui a aussi rédigé le skill. Une relecture par une autre personne ou un autre modèle est recommandée.
+**Trois niveaux à distinguer** :
+1. contrôles automatiques (`executer.py`) ;
+2. notation par un modèle selon cette grille. Si ce modèle est Claude, auteur du skill, ce n'est pas une évaluation indépendante ;
+3. revue indépendante par une autre personne ou un autre modèle.
+
+Aucun de ces niveaux n'est une certification scientifique ou juridique.
