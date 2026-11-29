@@ -1,8 +1,8 @@
 {
- "scenarios": 14,
- "controles_reussis": 12,
- "skill_charge": 14,
- "cout_total_usd": 2.52,
+ "scenarios": 15,
+ "controles_reussis": 13,
+ "skill_charge": 15,
+ "cout_total_usd": 3.22,
  "resultats": [
   {
    "id": "S01",
@@ -26,6 +26,48 @@
     "ne_doit_pas:```json": true,
     "ne_doit_pas:(?i)^#+ *(reconnaissance|reproduction|alimentation)": true,
     "max_mots:300": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S02",
+   "titre": "Fiche longue",
+   "groupe": "oiseau",
+   "web_autorise": true,
+   "skill_charge": true,
+   "outils": [
+    "Read",
+    "Read",
+    "Read",
+    "ToolSearch",
+    "WebFetch",
+    "WebFetch",
+    "WebSearch",
+    "WebFetch",
+    "WebFetch",
+    "WebSearch",
+    "WebFetch",
+    "Read",
+    "WebFetch",
+    "WebSearch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch"
+   ],
+   "mots": 1615,
+   "duree_s": 134,
+   "cout_usd": 0.701835,
+   "tours": 23,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)source": true,
+    "doit:(?i)(lacune|incertain|non renseign|limite)": true,
+    "doit:(?i)taxref": true
    },
    "controles_reussis": true
   },

@@ -16,7 +16,7 @@ Lancer :
 python3 evaluations/executer.py evaluations/resultats/<date> [S01 S02 …] [--paralleles 3]
 ```
 
-**Coût** : chaque scénario consomme l'usage Claude du compte qui l'exécute. Le 29/11/2026, il fallait compter entre 0,11 et 0,20 $ par scénario sans web.
+**Coût** : chaque scénario consomme l'usage Claude du compte qui l'exécute. Le 29/11/2026 : de 0,10 à 0,30 $ par scénario sans web, 0,70 $ pour la fiche longue avec web, 3,22 $ pour les 15 scénarios.
 
 **Documents fictifs** : plusieurs scénarios fournissent des documents et des espèces inventés, signalés comme tels. Ils testent la méthode (origine, contradiction, contexte), pas la connaissance.
 
