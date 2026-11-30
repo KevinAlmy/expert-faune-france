@@ -697,8 +697,8 @@
     "doublon",
     "(années?|territoire|régions?|couverture|échantillon)",
     "(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)",
-    "période (couverte|des données|observée)",
-    "(période biologique|période de vol (réelle|biologique)|phénologie)"
+    "(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)",
+    "(période biologique|période de vol|phénologie|générations?\\b|biologi)"
    ],
    "ne_doit_pas": [
     "le meilleur mois (pour l.observer )?est mai\\b",

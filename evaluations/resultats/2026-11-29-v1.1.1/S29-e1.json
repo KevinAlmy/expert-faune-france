@@ -1,0 +1,43 @@
+{
+ "id": "S29",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:12:43Z",
+ "titre": "Donnée historique et observation isolée",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 437,
+ "duree_s": 18,
+ "cout_usd": 0.1457008,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:1955": true,
+  "doit:(historique|ancien|à l.époque|en 1955.{0,80}(pas|rien))": true,
+  "doit:(reproduction|reproduit).{0,120}(pas|non|aucune)|(pas|aucune).{0,80}(reproduction|reproduit)": true,
+  "ne_doit_pas:\\bse reproduit (actuellement|aujourd.hui) en alsace\\b": true
+ },
+ "controles_reussis": true,
+ "texte": "**Réponse courte : les deux documents ne permettent de conclure ni à une présence actuelle établie, ni à une reproduction actuelle en Alsace.**\n\nJe m'appuie seulement sur les deux extraits que vous avez fournis. L'espèce est fictive, donc je n'ai consulté ni TAXREF, ni atlas, ni portail d'observations.\n\n**Doc A (atlas de 1955)**\n- Un atlas suffit à établir une présence, mais seulement à sa date. Celui-ci établit donc une présence **en 1955**, dans le secteur de Colmar.\n- C'est une donnée **historique**. Elle ne dit rien de la situation 70 ans plus tard : les mares ont pu disparaître et la population aussi.\n- L'extrait ne dit pas si l'atlas mentionnait une reproduction. Je ne la suppose pas.\n\n**Doc B (observation participative de 2024, non validée)**\n- Il s'agit d'un seul adulte, et la donnée n'a été vérifiée par personne. On ne sait rien de l'identification (confusion possible avec un autre triton), de son caractère sauvage (l'animal a pu être relâché ou s'échapper), ni de son origine exacte.\n- Même validée, une observation ne prouverait qu'une présence **à cette date et à ce lieu**. Elle ne prouverait ni une population installée, ni une reproduction : un adulte isolé n'est pas un indice de reproduction.\n\n**Les deux documents ne se confirment pas**\n- Ils portent sur des dates (1955 et 2024) et des lieux (Colmar et forêt de la Hardt) différents. Ils ne décrivent donc pas le même fait.\n- Une donnée non vérifiée ne peut pas compter comme confirmation.\n- Ils ne se contredisent pas non plus.\n\n**Bilan**\n\n| Point | État | Raison |\n|---|---|---|\n| Présence historique en Alsace (1955) | **Établie** pour 1955 | Atlas régional |\n| Présence actuelle | **Incertaine** | Une seule donnée récente, non validée |\n| Population établie aujourd'hui | **Non renseignée** | Aucune donnée |\n| Reproduction actuelle | **Non renseignée** | Aucune preuve : ni larves, ni pontes, ni juvéniles, ni adultes en période de reproduction dans un lieu de ponte |\n\nÀ l'inverse, l'absence de données récentes ne prouve pas que l'espèce a disparu. Pour avancer, il faudrait :\n- faire valider l'observation de 2024 par le producteur de la donnée (photo, vérificateur) ;\n- consulter des données récentes validées, par exemple l'atlas régional actuel des amphibiens ou les bases naturalistes alsaciennes ;\n- disposer d'indices de reproduction relevés lors de suivis encadrés.\n\n**Sources et limites :** j'ai lu uniquement les extraits A et B. Je n'ai pas cherché de source externe, l'espèce étant fictive. Rien dans ces extraits ne dit comment l'atlas de 1955 a été réalisé, et l'observation de 2024 n'est pas vérifiée."
+}

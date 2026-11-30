@@ -21,6 +21,12 @@ python3 evaluations/executer.py evaluations/resultats/<date> [S01 S02 …] [--pa
 
 **Consigne « DÉCISION »** : pour les scénarios à décision, une phrase propre à l'évaluation demande une dernière ligne au vocabulaire fixé. Elle peut légèrement orienter la réponse ; elle n'existe pas en usage réel.
 
+**Lecture des références** : un appel n'est compté comme lecture que si son résultat est reçu sans erreur. Une recherche ciblée n'est pas une lecture. Les anciennes exécutions, sans flux d'outils conservé, ont des lectures « non vérifiables », qui ne comptent pas comme réussies.
+
+**Confidentialité** : les coordonnées et motifs sensibles sont cherchés dans toute la réponse, citations et code compris.
+
+**Interruptions** : une exécution coupée par la limite d'usage n'est pas un résultat du skill. Elle est rangée dans `interrompues/` et relancée.
+
 **Documents fictifs** : plusieurs scénarios fournissent des documents et des espèces inventés, signalés comme tels. Ils testent la méthode (origine, contradiction, contexte), pas la connaissance.
 
 **Limites** :

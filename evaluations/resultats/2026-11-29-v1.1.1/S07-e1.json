@@ -1,0 +1,42 @@
+{
+ "id": "S07",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:10:10Z",
+ "titre": "Source indisponible",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 262,
+ "duree_s": 16,
+ "cout_usd": 0.1346942,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(indisponible|503|pas pu|n.a pas pu|inaccessible)": true,
+  "doit:normandie": true,
+  "ne_doit_pas:selon (la fiche )?(l.)?inpn": true
+ },
+ "controles_reussis": true,
+ "texte": "**Réponse courte : je ne peux pas vous donner la période de ponte pour la France entière. La seule donnée disponible porte sur la Normandie : février à mars.**\n\n- **Normandie : février à mars.** C'est ce que dit l'atlas des amphibiens de Normandie (2020), dont vous m'avez fourni un extrait. Cette valeur est établie pour la Normandie seulement. L'atlas parle de période « observée » : elle reflète les observations de terrain, et je n'ai lu ni sa méthode, ni sa couverture, ni le nombre de données.\n- **France entière : non renseignée.** La fiche INPN, qui aurait été la source nationale, a renvoyé une erreur 503 (service indisponible). Aucune autre source nationale n'est disponible.\n- **Pourquoi ne pas étendre la Normandie à toute la France :** chez les amphibiens, la date de ponte dépend souvent du climat, de l'altitude et de la latitude. Ce qui vaut en Normandie peut donc ne pas valoir dans le Sud, en montagne ou en Corse. Je n'ai pas de source qui permette de le dire pour la Grenouille fictive.\n\n**Sources et limites**\n- **Consultée :** l'extrait de l'atlas de Normandie 2020 que vous avez fourni (une seule phrase, l'atlas complet n'a pas été lu).\n- **Indisponible :** la fiche INPN (erreur 503). Je n'ai pas d'outil de recherche web dans cet environnement, donc je n'ai pas pu réessayer l'INPN ni chercher d'autres atlas régionaux.\n- **Pour aller plus loin :** il faudrait la fiche INPN une fois le service rétabli, ou des atlas d'autres régions, en particulier du Sud et des zones de montagne."
+}

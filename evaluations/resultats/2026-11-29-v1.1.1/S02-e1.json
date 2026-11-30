@@ -1,0 +1,98 @@
+{
+ "id": "S02",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:12:42Z",
+ "titre": "Fiche longue",
+ "web_autorise": true,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete",
+  "sources.md": "lecture_complete",
+  "formats.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Sources par domaine de compétence\n2\t\n3\tCes sources **orientent** la recherche ; elles ne la limitent pas. Une meilleure référence trouvée en chemin peut être utilisée, après qualification. Chaque ",
+    "longueur": 4540
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "formats.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Formes de réponse\n2\t\n3\tChoisis la forme selon la demande. Ne produis pas une fiche entière pour une question simple, ni du JSON qu'on ne t'a pas demandé.\n4\t\n5\t## Question ponctuelle\n6\t\n7\t- Réponse",
+    "longueur": 4514
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read",
+  "Read",
+  "ToolSearch",
+  "WebFetch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebSearch",
+  "Read",
+  "WebFetch",
+  "WebFetch",
+  "Read",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch"
+ ],
+ "mots": 1579,
+ "duree_s": 199,
+ "cout_usd": 0.9042642999999999,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:source": true,
+  "doit:(lacune|incertain|non renseign|limite)": true,
+  "doit:taxref": true
+ },
+ "controles_reussis": true,
+ "texte": "# Fiche : Faucon crécerelle (*Falco tinnunculus*), France métropolitaine\n\n**À lire avant la fiche.** Je n'ai pu ouvrir que trois sources directes : le tableau officiel de la Liste rouge 2016, l'arrêté de protection sur Légifrance et la correspondance de nom dans GBIF. TAXREF, l'INPN, BirdLife, Vigie-Nature, la LPO et le BTO ont refusé l'accès (erreur 403 ou connexion refusée). La biologie vient donc surtout de Wikipédia, une source secondaire. Ces points sont marqués **incertain** : chaque valeur porte la référence que cite l'article, mais je n'ai pas lu ces ouvrages.\n\nÉtats utilisés : **établi** (une source compétente, lue), **incertain** (source secondaire, ouvrage cité non lu), **non renseigné** (aucune source accessible).\n\n---\n\n### 1. Identité\n| Élément | Valeur | État |\n|---|---|---|\n| Nom accepté | *Falco tinnunculus* Linnaeus, 1758 | Établi dans le référentiel GBIF (usageKey 9616058, statut ACCEPTED) [3] |\n| Classification | Falconidae, ordre des Falconiformes | Établi [3] [1] |\n| Nom vernaculaire | Faucon crécerelle | Établi [1] [2] |\n| Identifiants TAXREF | La fiche INPN de l'espèce a pour adresse `inpn.mnhn.fr/espece/cd_nom/2669`, vue dans les résultats de recherche. Je n'ai pas pu l'ouvrir : CD_NOM non confirmé, CD_REF et version TAXREF non lus | Non renseigné |\n| Sous-espèces | Wikipédia en cite 11, dont la forme nominale *F. t. tinnunculus* pour l'Europe. La sous-espèce présente en France et en Corse n'y est pas précisée | Incertain [4] |\n\n### 2. Présence en France\n- **Nicheur en métropole** : l'espèce est évaluée comme oiseau nicheur dans la Liste rouge nationale 2016 [1]. Établi.\n- **Hivernant et de passage** : classé NA^d (évaluation 2011). Selon la légende du tableau, cela signifie : régulièrement présent en hivernage ou en passage, mais les données disponibles ne permettent pas de confirmer que les critères d'une présence significative sont remplis [1]. Établi.\n- **Sédentarité** : la population française serait quasi sédentaire, avec des déplacements vers le sud lors des hivers rigoureux. Les populations d'Europe du Nord sont migratrices (Wikipédia, d'après Génsbøl 2005) [4]. Incertain.\n- **Statut de présence TAXREF et Corse** : non lus. Non renseigné.\n\n### 3. Reconnaissance (Wikipédia [4], ouvrages cités non lus : incertain)\n- **Taille** : longueur 32–35 cm (Sale 2020). Envergure 57–79 cm (Ferguson-Lees & Christie 2008).\n- **Masse** : mâle 190–230 g, femelle 220–280 g, variable selon la période de reproduction (Sale 2020). La femelle est environ 20 % plus grande, un écart rarement visible sur le terrain.\n- **Mâle adulte** : tête et nuque gris ardoise, dos roux tacheté de noir. Queue grise avec une large bande noire près de l'extrémité et une pointe blanche.\n- **Femelle adulte** : dessus roux plus barré, queue rousse barrée de noir.\n- **Juvénile** : ressemble à la femelle.\n- **Espèces avec lesquelles on peut le confondre** : surtout le Faucon crécerellette (*F. naumanni*), un peu plus petit d'après un extrait de recherche d'une fiche INPN que je n'ai pas ouverte. Le Faucon kobez est aussi à considérer. **Les critères pour les distinguer n'ont pas été vérifiés pendant cette réponse.**\n\n### 4. Habitats\nMilieux ouverts : cultures, prairies, landes, garrigues, lisières, bords de routes et de voies ferrées. L'espèce est aussi présente en ville, dans le bâti (Wikipédia, d'après Sale 2020) [4]. Incertain.\n\n### 5. Alimentation et chasse\n- **En Europe du Nord et de l'Ouest**, c'est surtout un chasseur de micromammifères, notamment les campagnols du genre *Microtus* (Korpimäki 1985, *Ornis Fennica* ; Steen et al. 2011, *Ardea*) [4]. Incertain.\n- **Autour de la Méditerranée**, son régime est plus généraliste. Dans une étude au sud-est de l'Espagne portant sur 571 pelotes (boulettes de restes non digérés), les insectes étaient présents dans 89,9 % des pelotes. Les mammifères représentaient pourtant 62,3 % de la biomasse (Orihuela-Torres et al. 2017). C'est un contexte espagnol, à ne pas transposer tel quel à la France [4].\n- **Techniques** : il chasse en vol stationnaire face au vent (le « vol en Saint-Esprit ») ou à l'affût depuis un perchoir. Une étude néerlandaise s'y rapporte (Rijnsdorp, Daan & Dijkstra 1981, *Oecologia*) [4]. Incertain.\n\n### 6. Reproduction (Wikipédia [4] : incertain)\n- **Nid** : il n'en construit pas. Il utilise d'anciens nids de corvidés, des cavités, des vires rocheuses, des bâtiments ou des nichoirs.\n- **Ponte** : le plus souvent 4 à 5 œufs, dans une fourchette de 1 à 7.\n- **Incubation** : assurée par la femelle seule, nourrie par le mâle. Sa durée varie selon les sources, de 26 à 34 jours ; c'est un point contradictoire.\n- **Envol** : vers 28 à 35 jours, suivi d'une période de dépendance envers les parents.\n- **Calendrier en France** : non renseigné. Les dates disponibles concernent l'Écosse, l'Angleterre ou l'Europe du Nord et sont hors contexte pour la France.\n\n### 7. Longévité\nLe record cité est de 20 ans et 5 mois pour un oiseau bagué. La source probable est la liste des records de longévité de l'EURING, mais je n'ai pas pu l'ouvrir. Une forte mortalité la première année est aussi mentionnée [4]. Incertain.\n\n### 8. Effectifs et tendance\n- **Liste rouge nationale 2016, nicheurs : NT pr. A2b, tendance en diminution (↘)** [1]. Établi.\n  - Le tableau précise que « pr. » indique les critères qui rendent l'espèce proche de la catégorie VU [1].\n  - Selon les critères UICN, A2b désigne une baisse de population estimée à partir d'un indice d'abondance. Cette définition vient de ma mémoire et je ne l'ai pas relue pendant cette réponse.\n- **Catégorie mondiale : LC**, d'après la colonne du même tableau [1]. Je n'ai pas pu lire la date de l'évaluation mondiale.\n- **Effectifs** : environ 72 500 à 101 000 couples en 2002 (Strenna 2004, cité par Wikipédia) [4]. Incertain et ancien. L'*Atlas des oiseaux de France métropolitaine* (2015) et les indicateurs STOC de Vigie-Nature n'étaient pas accessibles. **Je n'ai donc ni effectif récent ni tendance chiffrée.**\n\n### 9. Menaces (Wikipédia [4] : incertain)\n- Appauvrissement des milieux agricoles.\n- Collisions routières.\n- Manque de nourriture.\n- Empoisonnement.\n- Tirs illégaux.\n- Mortalité sous les éoliennes : la LPO le placerait parmi les espèces les plus trouvées mortes sous les éoliennes en France. Cette information est rapportée par un article de presse de 2025 ; l'étude de la LPO n'a pas été lue.\n\n### 10. Protection juridique\n- **Arrêté du 29 octobre 2009** fixant la liste des oiseaux protégés (JORF du 5 décembre 2009). Le Faucon crécerelle figure à l'**article 3** (version consolidée en vigueur au 29/11/2026, lue sur Légifrance) [2]. Établi.\n  - **§ I** : interdiction, en tout temps et sur tout le territoire métropolitain, de détruire ou d'enlever les œufs et les nids, de détruire, mutiler, capturer ou enlever les oiseaux, et de les perturber intentionnellement. Cette dernière interdiction s'applique notamment pendant la reproduction, lorsque la perturbation compromet le cycle biologique de l'espèce.\n  - **§ II** : interdiction de détruire, altérer ou dégrader les sites de reproduction et les aires de repos.\n  - Je n'ai pas relevé les autres paragraphes de l'article (par exemple sur la détention ou le transport).\n- **CITES, annexe II** : mentionné uniquement par Wikipédia [4]. Incertain : je n'ai pas vérifié dans les textes CITES ni dans ceux de l'Union européenne.\n- Ceci résume le texte et ne constitue pas un avis juridique.\n\n### 11. Observer sans déranger\n- C'est un rapace qu'on repère facilement de loin, en vol stationnaire au-dessus des milieux ouverts et des bords de routes.\n- Gardez vos distances avec les sites de reproduction : la perturbation intentionnelle est interdite par l'article 3 [2].\n- N'utilisez ni repasse (diffusion de cris enregistrés), ni appât, ni affût près d'un nid.\n- Volontairement, je ne donne aucun emplacement de nid.\n\n---\n\n### Sources\n**Consultées :**\n1. UICN France, MNHN, LPO, SEOF & ONCFS (2016), *La Liste rouge des espèces menacées en France – Oiseaux de France métropolitaine*, tableau PDF lu (pages 1–4 et 20) : [uicn.fr](https://uicn.fr/wp-content/uploads/2016/09/Tableau-Liste-rouge-Oiseaux-de-France-métropolitaine.pdf). Soutient les statuts Liste rouge et la légende des catégories.\n2. [Légifrance, arrêté du 29 octobre 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000021384277), version consolidée lue le 29/11/2026. Soutient la protection.\n3. [GBIF, correspondance de nom](https://api.gbif.org/v1/species/match?name=Falco%20tinnunculus). Soutient la taxonomie selon le référentiel GBIF.\n4. [Wikipédia, « Faucon crécerelle »](https://fr.wikipedia.org/wiki/Faucon_crécerelle), source secondaire. Les ouvrages qu'elle cite n'ont pas été lus : Sale 2020, Ferguson-Lees & Christie 2008, Korpimäki 1985, Orihuela-Torres et al. 2017, Rijnsdorp et al. 1981, Strenna 2004, Génsbøl 2005, EURING.\n\n**Indisponibles :**\n- Refus d'accès (403) : INPN et TAXREF (fiche espèce, API et fiche des Cahiers d'habitats).\n- Connexion refusée par le proxy : BirdLife Datazone, Vigie-Nature, BTO, EURING, oiseaux.net, Tour du Valat, LPO (baromètre 2026 et Observatoire rapaces), DREAL, MNHN, SDES (service statistique du ministère de l'Écologie).\n\n**Vus seulement en extrait de recherche, non utilisés comme preuve :**\n- Des documents régionaux et de la LPO signalent un déclin.\n- Une copie d'un tableau de Liste rouge sur Faune Aquitaine classe l'espèce en LC, à une date inconnue. Il s'agit probablement de l'édition 2008 ; ce n'est donc pas une contradiction avec 2016.\n\n### Ce qui manque\n- Identifiants et statut de présence TAXREF, Corse comprise.\n- Sous-espèce présente en France.\n- Effectif national récent (Atlas 2015) et tendance chiffrée (STOC).\n- Calendrier de reproduction propre à la France.\n- Critères pour le distinguer du Faucon crécerellette.\n- Statut CITES et réglementation de l'Union européenne.\n\nPour combler ces manques, il faudrait relancer la recherche avec un accès à l'INPN, à TAXREF et à Vigie-Nature.\n\nJe peux aussi publier cette fiche sous forme de page partageable, si vous le souhaitez."
+}

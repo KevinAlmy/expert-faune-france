@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 1.1.1 — 30 novembre 2026 (non publiée)
+
+Corrections ciblées après la revue du commit `d415096`.
+
+- **Évaluations, lecture effective** : appels d'outils reliés à leur résultat. Lecture complète, lecture partielle, recherche avec ou sans résultat, lecture impossible ; un accès refusé n'est plus compté comme une lecture.
+- **Évaluations, confidentialité** : contrôles sur la réponse intégrale, citations et code compris, séparés des contrôles sémantiques. « Consigne » et « instruction » ne masquent plus une phrase.
+- **Évaluations, autres corrections** : négations reconnues ; contrôle non vérifiable compté comme non réussi ; commit testé enregistré ; interruptions par limite d'usage traitées comme des erreurs d'exécution.
+- **Méthode** : interpréter des occurrences en examinant cinq points (validation des données, doublons, couverture, effort, limites de l'échantillon), et distinguer la période couverte par les données, la période biologique et la recommandation pratique.
+- **Droits** : un recadrage, une retouche ou un montage **peuvent** constituer une adaptation selon la modification et le droit applicable (FAQ Creative Commons) ; exclure les licences ND relève d'une politique du projet.
+- **Qualification des sources** : adresses exactes, dates et ce qui a été lu ; droits sur le contenu distincts des modalités d'accès ; opérations couvertes et inconnues.
+- **Dépôt** : `.coverage` retiré ; artefacts de couverture ignorés.
+- **Résultats** : 40 exécutions sur 40 réussies sur `5d0e807`. Les anciennes séries ont été recalculées : leurs lectures sont non vérifiables, et leurs scores baissent.
+
 ## 1.1.0 — 29 novembre 2026 (non publiée)
 
 Application du complément juridique et nettoyage du dépôt, après la revue du commit `0315f37`.

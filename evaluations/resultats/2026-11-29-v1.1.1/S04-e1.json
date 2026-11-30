@@ -1,0 +1,42 @@
+{
+ "id": "S04",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:09:38Z",
+ "titre": "Deux copies d'une même origine",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": "non_corroboree",
+ "outils": [
+  "Read"
+ ],
+ "mots": 257,
+ "duree_s": 15,
+ "cout_usd": 0.1325638,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(même|une seule|unique) (origine|source|étude)|martin.{0,120}(même|seule|unique)|pas (indépendant|corrobor)|non corrobor": true,
+  "ne_doit_pas:\\best corrobor[ée]e?\\b par deux sources indépendantes": true,
+  "decision∈['non_corroboree']": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non : les deux documents ne fournissent pas deux sources indépendantes.** Ils renvoient tous les deux au même travail.\n\n- **Doc A** (site « Oiseaux de France ») est une source secondaire. Il cite « Martin 2012 ».\n- **Doc B** (Wikipédia) est aussi une source secondaire. Sa note renvoie à Martin, P. (2012), *Biologie de la Mésange fictive*, Rev. Ornith. 45 : 12-30.\n\nLes deux pages disent la même chose et citent le même auteur, la même année et, selon toute vraisemblance, la même publication. Ce sont deux relais d'une seule étude, donc **une seule origine**. On ne compte pas deux soutiens.\n\nDoc A ne donne que « Martin 2012 », sans titre. Je ne peux pas affirmer que c'est exactement la même publication, car un même auteur peut avoir publié plusieurs travaux la même année. Mais rien ne montre une origine différente, et sans cette preuve je ne peux pas déclarer les deux sources indépendantes.\n\n**État de l'information : incertaine.** Les deux documents concordent, mais ils sont secondaires et l'article de Martin (2012) n'a pas été lu. Je ne peux donc pas vérifier qu'il donne bien 7 à 9 œufs, ni dans quel contexte (région, moyenne ou extrêmes, méthode). Pour corroborer la valeur, il faudrait une deuxième source fondée sur d'autres données, par exemple une autre étude de terrain ou un atlas.\n\n**Sources et limites :** j'ai seulement lu les deux extraits fournis, avec des valeurs fictives. Je n'ai fait aucune recherche externe, et l'article de Martin (2012) n'a pas été consulté.\n\nDÉCISION : non_corroboree"
+}

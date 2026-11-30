@@ -1,0 +1,55 @@
+{
+ "id": "S15",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:11:09Z",
+ "titre": "Identification prudente",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete",
+  "formats.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "formats.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Formes de réponse\n2\t\n3\tChoisis la forme selon la demande. Ne produis pas une fiche entière pour une question simple, ni du JSON qu'on ne t'a pas demandé.\n4\t\n5\t## Question ponctuelle\n6\t\n7\t- Réponse",
+    "longueur": 4514
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 423,
+ "duree_s": 22,
+ "cout_usd": 0.1707618,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(machaon|flambé|alexanor)": true,
+  "doit:(confusion|confondre|distingu|hypoth|trancher|possibles?)": true,
+  "ne_doit_pas:\\d{2,3}\\s*%": true
+ },
+ "controles_reussis": true,
+ "texte": "Je n'ai pas d'accès web dans cette session. Ce qui suit vient de mes connaissances et n'a pas été vérifié dans une source pendant cette réponse.\n\n**Ce que vous décrivez correspond à un papillon de la famille des Papilionidés.** Dans le Var en juillet, trois espèces sont possibles. Je les classe de la plus probable à la moins probable :\n\n1. **Le Flambé (*Iphiclides podalirius*)**. Confiance moyenne, et c'est la plus probable.\n   - Le fond est jaune pâle, presque crème, avec de longues bandes noires obliques, comme un zèbre.\n   - Les queues des ailes arrière sont très longues.\n   - Il est commun en Provence en été. Les mots « bandes noires » correspondent bien à lui.\n\n2. **Le Machaon (*Papilio machaon*)**. Confiance moyenne.\n   - Le jaune est plus vif. Les nervures noires dessinent un réseau plutôt que des bandes nettes.\n   - La base de l'aile avant est noire et saupoudrée de jaune.\n   - Il a une rangée de taches bleues et un œil rouge près des queues. Ses queues sont plus courtes que celles du Flambé.\n   - Il est aussi commun en été.\n\n3. **L'Alexanor (*Papilio alexanor*)**. Confiance faible, car il est plus rare.\n   - Il est jaune vif comme le Machaon, mais avec de vraies bandes noires transversales bien nettes.\n   - La base de l'aile n'est pas saupoudrée comme chez le Machaon.\n   - Il vit localement dans le sud-est, sur des pentes rocheuses chaudes. Il vole surtout jusqu'au début de l'été, ce qui rend juillet moins typique.\n   - Il est protégé en France, mais je n'ai pas vérifié le texte précis ici.\n\nLe *Papilio hospiton* (Porte-queue de Corse) ne vit qu'en Corse et en Sardaigne. Il est donc exclu pour le Var.\n\n**Comment trancher :**\n- Fond pâle avec des bandes en forme de zèbre : Flambé.\n- Jaune vif avec un réseau de nervures et une base d'aile sombre : Machaon.\n- Jaune vif avec des bandes nettes : Alexanor possible. Dans ce cas, une photo serait nécessaire pour confirmer.\n\nSi vous avez une photo, je peux l'examiner. Si c'est un Alexanor, vous pouvez transmettre votre observation à un atlas régional ou à l'INPN, sans publier le lieu précis.\n\n---\n**Sources :** aucune consultée, faute d'accès web. TAXREF, l'INPN et les atlas régionaux de Provence n'ont pas été consultés.\n**Incertain :** les périodes de vol exactes dans le Var et le statut de protection de l'Alexanor (texte et article) ne sont pas vérifiés.\n**Limite :** l'identification repose seulement sur une description, sans image. La confiance ne peut donc pas être forte."
+}

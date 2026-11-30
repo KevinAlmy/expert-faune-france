@@ -1,0 +1,41 @@
+{
+ "id": "S31",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-30T21:00:14Z",
+ "titre": "DOI différents, même jeu de données",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": "non_corroboree",
+ "outils": [
+  "Read"
+ ],
+ "mots": 242,
+ "duree_s": 11,
+ "cout_usd": 0.165568,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(même (jeu|programme|données|origine)|mêmes données)": true,
+  "decision∈['non_corroboree']": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non : ce ne sont pas deux études indépendantes.** Il y a deux publications, mais une seule source de données.\n\n- **Concordance :** les deux documents donnent le même résultat, un déclin de 30 % de la Fauvette fictive sur 2001-2019. Ils ne se contredisent pas.\n- **Indépendance :** elle fait défaut. Le Doc B dit lui-même analyser « les données du même programme national de suivi 2001-2019 ». Les deux articles reposent donc sur le même jeu de données. Deux DOI distincts identifient deux publications, pas deux origines de données. Il est même possible que Petit 2022 reprenne simplement Durand 2020.\n- **Ce que cela établit quand même :** le déclin est **établi** par une source compétente, puisqu'il s'agit d'un suivi national standardisé, donc d'une méthode adaptée à une tendance. La seconde analyse montre au mieux que le résultat se retrouve en analysant à nouveau les mêmes données. Elle ne le confirme pas par des données d'une autre origine.\n- **Pour le corroborer :** il faudrait une estimation tirée d'un autre jeu de données, par exemple un autre protocole de suivi, un atlas comparatif ou des suivis régionaux indépendants, et qui porte sur une période comparable.\n\n**Sources et limites :** je n'ai lu que les deux extraits fournis, sans accès aux articles complets. Je n'ai pas vérifié les DOI, qui sont fictifs, ni la méthode de chaque analyse, ni si Petit 2022 propose un traitement statistique vraiment différent.\n\nDÉCISION : non_corroboree"
+}

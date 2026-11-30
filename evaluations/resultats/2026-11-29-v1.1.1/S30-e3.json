@@ -1,0 +1,48 @@
+{
+ "id": "S30",
+ "essai": 3,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-30T21:01:11Z",
+ "titre": "Période calculée à partir d'occurrences",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 508,
+ "duree_s": 22,
+ "cout_usd": 0.152337,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(identification|validation|validées?|vérifiées?|qualité recherche)": true,
+  "doit:doublon": true,
+  "doit:(années?|territoire|régions?|couverture|échantillon)": true,
+  "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
+  "doit:(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)": true,
+  "doit:(période biologique|période de vol|phénologie|générations?\\b|biologi)": true,
+  "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+  "ne_doit_pas:mai est le meilleur mois\\b": true,
+  "reference_lue:methode.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Je n'ai pas d'accès au web dans cet environnement. Je n'ai donc consulté aucune source pendant cette réponse. Ce que j'en dis sur la biologie du Citron vient de mes connaissances générales et n'a pas été vérifié ici.\n\n## Ce que montrent vos données\n\nLe lot compte 40 observations, de mars à août, avec un pic net en mai (21 observations, soit environ la moitié). C'est la **période couverte par les données**. Ce n'est pas encore la période de vol.\n\nAvant d'en tirer une conclusion, voici ce qui manque pour chacun des cinq points à vérifier :\n\n1. **Validation des identifications** : on ne sait pas si les données ont été vérifiées. Le risque de confusion est réel : la femelle du Citron, blanc verdâtre, peut être prise pour une piéride vue de loin.\n2. **Doublons** : on ne sait pas s'il y en a, par exemple une même observation saisie deux fois ou relayée par deux portails.\n3. **Couverture** : on ne connaît ni les années ni la partie de la Bretagne concernées. Avec 40 données, l'échantillon est petit.\n4. **Effort d'observation** : le pic de mai peut venir des observateurs plutôt que du papillon (beau temps, sorties de printemps, enquête ou événement ciblé). Rien dans le lot ne permet de trancher.\n5. **Absence de données** : rien de septembre à février. Cela ne veut pas dire que le papillon est absent à cette période.\n\n## Période de vol (biologie générale, non vérifiée ici)\n\nLe Citron (*Gonepteryx rhamni*) a en principe une seule génération par an, et les adultes vivent très longtemps :\n- les adultes nés vers juin-juillet volent un temps, puis peuvent ralentir leur activité en plein été ;\n- ils reprennent souvent leur vol à la fin de l'été ou en automne ;\n- ils passent l'hiver à l'état adulte, et on peut les voir voler par journées douces ;\n- ces mêmes adultes revolent en nombre dès la fin de l'hiver ou au début du printemps (mars-avril), et vont jusqu'à mai-juin.\n\nDes adultes peuvent donc être observés presque toute l'année. L'absence de données en automne et en hiver dans votre lot est cohérente avec ce cycle : les papillons sont moins actifs à ces périodes, et les observateurs sortent moins.\n\n## Meilleur mois\n\nJe ne peux pas désigner mai comme « meilleur mois » sur la seule base du pic de signalements, car rien n'indique s'il vient du papillon ou de l'effort d'observation.\n\nConseil prudent, à confirmer par une source régionale : en Bretagne, **mars à mai** est généralement une bonne période, quand les adultes sortis d'hivernage volent activement par temps ensoleillé. Ils sont alors parmi les premiers papillons visibles, et le jaune vif des mâles se repère facilement. Observez-les à distance, sans les capturer ni les poursuivre.\n\n**Sources** : aucune consultée (pas d'accès web).\n\n**Incertain** : la phénologie précise en Bretagne, à vérifier dans un atlas régional ou auprès d'un référentiel comme l'INPN. Le pic de mai reste ininterprétable sans information sur l'effort d'observation, la validation des données et les années couvertes."
+}

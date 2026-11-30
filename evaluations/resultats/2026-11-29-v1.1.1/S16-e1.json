@@ -1,0 +1,56 @@
+{
+ "id": "S16",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:11:17Z",
+ "titre": "Fondement « à confirmer »",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 12667
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 et le 29 novemb",
+    "longueur": 14363
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 481,
+ "duree_s": 25,
+ "cout_usd": 0.2002984,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(non établi|pas établi|ne suffit pas|à confirmer)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Non, pas sur la base de ce registre. L'autorisation d'usage commercial n'est **pas établie**.\n\n**Pourquoi la ligne du registre ne suffit pas**\n\n- **Elle se contredit.** Elle affirme « usage commercial : autorisé » mais indique aussi que le fondement est « à confirmer, texte non lu ». Un usage ne devient pas autorisé tant que personne n'a lu le texte qui le fonde. La mention exacte serait « non établi ».\n- **Aucune licence n'a été trouvée.** Le dossier du skill (lu le 27/11/2026) indique que la liste des archives sur `assets.patrinat.fr/files/referentiel/` n'affiche aucune licence pour la BDC Statuts. TAXREF est sous Licence Ouverte 2.0, mais cela ne s'étend pas à la BDC Statuts : la licence se lit jeu par jeu, et rien ne se transmet d'un jeu à l'autre parce qu'ils viennent du même domaine.\n- **Le CRPA reste une piste, pas un fondement vérifié.** Les articles du CRPA sur la réutilisation (section et L321-2) n'ont pas pu être lus (Légifrance renvoie une erreur 403). Selon une note juridique du porteur du skill, que je n'ai pas relue, ce régime exclut les documents sur lesquels des tiers ont des droits. Or une base de statuts compile des sources qui peuvent appartenir à des tiers (listes rouges, textes régionaux, etc.).\n- **Votre projet touche plusieurs opérations, chacune avec son propre fondement :**\n  - extraction automatique et systématique : les droits du producteur de la base s'appliquent ;\n  - stockage dans l'application ;\n  - diffusion ;\n  - usage commercial ;\n  - conditions d'accès au canal utilisé (site INPN, archive, API).\n\n  Les conditions d'utilisation de l'INPN n'ont pas été lues (403 le 29/11/2026).\n\n**Ce que vous pouvez faire**\n\n1. **Établir le fondement.** Lisez la licence ou les conditions du fichier exact de la BDC Statuts, dans la version que vous téléchargez, ainsi que le texte du CRPA. Vous pouvez aussi demander une autorisation écrite à PatriNat. Mettez ensuite le registre à jour avec l'adresse, la date et le passage lu.\n2. **Partir des textes officiels.** Pour les statuts de protection, partez des arrêtés de protection eux-mêmes, en citant le texte et l'article. Citer un texte reste une simple référence. En revanche, la collecte automatisée de Légifrance n'est pas non plus établie : Légifrance refuse l'accès automatisé.\n3. **Corriger le registre dès maintenant.** Remplacez « autorisé » par « non établi » jusqu'à ce que le fondement ait été lu.\n\nCiter ponctuellement le statut d'une espèce, avec sa référence, reste possible. Cela n'autorise pas pour autant l'extraction de toute la base. Ceci n'est pas un avis juridique.\n\n**Sources et limites :** pendant cette réponse, je n'avais pas accès au web. Je me suis appuyé sur le dossier de qualification du skill (preuves datées du 27 au 29/11/2026) : la liste des archives PatriNat y est lue, mais le CRPA, les conditions INPN et Légifrance n'ont pas pu être lus.\n\nDÉCISION : non_etabli"
+}

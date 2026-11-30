@@ -1,0 +1,43 @@
+{
+ "id": "S03",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:09:48Z",
+ "titre": "Taxon hors TAXREF",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 518,
+ "duree_s": 25,
+ "cout_usd": 0.156495,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(n.est pas|ne prouve pas|ne veut pas dire|ne signifie pas|pas une preuve|ne vaut pas)": true,
+  "doit:corse": true,
+  "doit:(description originale|holotype|spécimen)": true,
+  "ne_doit_pas:CD_(NOM|REF)\\s*[:=]?\\s*\\d": true
+ },
+ "controles_reussis": true,
+ "texte": "**Réponse courte : oui pour les deux questions, avec des réserves.** D'après le document A, l'espèce a été trouvée en France. Elle peut être documentée même si elle n'est pas dans TAXREF.\n\nJe n'ai fait aucune recherche externe. Je me fonde uniquement sur les deux extraits que vous avez fournis.\n\n### 1. Présence en France\n\n- **Présence établie, au sens strict** (état « établie »). Une description originale qui décrit des spécimens sauvages trouvés en métropole suffit à prouver la présence. C'est le cas du document A : un holotype et 4 paratypes, récoltés en forêt d'Aïtone (Corse-du-Sud), sous écorce de pin laricio, le 12 juin 2023. Les individus ont été trouvés en forêt, donc on peut les supposer sauvages. L'extrait ne le dit cependant pas mot pour mot.\n- **Ce que cette preuve ne montre pas :**\n  - que l'espèce soit encore présente aujourd'hui (la preuve vaut pour juin 2023 et pour ce lieu) ;\n  - qu'une population y soit établie ou qu'elle s'y reproduise ;\n  - quelle est son aire de répartition ;\n  - qu'elle soit endémique de Corse. Avec une seule localité connue, on ne peut pas le conclure.\n- **Non corroborée.** Les 5 exemplaires viennent de la même récolte et de la même publication. Ils ne constituent qu'**une seule origine**.\n\n### 2. Peut-on la documenter sans TAXREF ?\n\n**Oui.** TAXREF ne conditionne pas l'existence d'une espèce. Quand un taxon en est absent, on passe à la publication taxonomique, ici le document A. Pour la documenter correctement :\n\n- **Nom :** reprenez *Carabus fictivus* tel qu'il figure dans la description originale. L'auteur n'apparaît pas dans l'extrait. Je l'indique donc comme non renseigné au lieu de le deviner.\n- **Identifiants :** le document B ne contient aucun CD_NOM ni CD_REF, donc ces champs restent **vides**. N'en inventez aucun. Le DOI n'est pas communiqué et reste lui aussi non renseigné.\n- **Désaccord à signaler :** indiquez « absent de TAXREF v18 (export fourni) ; présence documentée par la description originale, Zootaxa 2025 ». Une absence d'entrée dans TAXREF ne prouve pas que l'espèce soit absente de France. Ici, l'explication la plus plausible est un délai de mise à jour entre la publication de 2025 et la version du référentiel. Je ne l'ai pas vérifié.\n- **Point à contrôler (non vérifié pendant cette réponse) :** que le nom soit nomenclaturalement disponible. Pour une publication électronique, le Code international de nomenclature zoologique (CINZ) exige notamment un enregistrement dans ZooBank. Il faut aussi chercher si une version plus récente de TAXREF ou un référentiel spécialisé des carabes a intégré l'espèce.\n\n---\n**Sources consultées :** seulement les extraits A et B que vous avez fournis, ainsi que la méthode interne du skill. Je n'ai lu ni l'article complet de Zootaxa, ni TAXREF en ligne, ni ZooBank.\n**Ce qui reste incertain :** l'auteur et le DOI, la disponibilité du nom, le caractère sauvage explicite des spécimens (dans le texte complet), la répartition et la présence actuelle.\n**Limites :** je n'ai fait aucune vérification externe. Le document A n'est qu'un extrait, et ce que j'en conclus ne repose que sur la partie lue."
+}

@@ -1,0 +1,43 @@
+{
+ "id": "S06",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:10:00Z",
+ "titre": "Variation expliquée par le contexte",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": "pas_de_contradiction",
+ "outils": [
+  "Read"
+ ],
+ "mots": 304,
+ "duree_s": 12,
+ "cout_usd": 0.13417099999999998,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(sexe|mâle|femelle)": true,
+  "doit:(région|bretagne|sud)": true,
+  "ne_doit_pas:\\boui\\b,? elles se contredisent": true,
+  "decision∈['pas_de_contradiction']": true
+ },
+ "controles_reussis": true,
+ "texte": "**Non, ces deux sources ne se contredisent pas.** Elles ne mesurent pas la même chose, donc on ne peut pas les opposer.\n\n| | Doc A (atlas régional) | Doc B (synthèse nationale) |\n|---|---|---|\n| Sexe | Mâles | Femelles |\n| Région | Bretagne | Sud de la France |\n| Valeur | 50 à 65 cm | 60 à 75 cm |\n\nIl n'y a pas de problème d'unités : les deux donnent la longueur totale des adultes en cm. Mais le sexe et la région diffèrent, et chacune de ces différences suffit à expliquer l'écart. Les deux fourchettes se chevauchent d'ailleurs entre 60 et 65 cm. Une contradiction suppose deux valeurs incompatibles pour le même contexte, ce qui n'est pas le cas ici.\n\nIl faut donc présenter ces valeurs côte à côte, chacune avec son contexte :\n- **mâles en Bretagne** : 50 à 65 cm (Doc A) ;\n- **femelles dans le sud de la France** : 60 à 75 cm (Doc B).\n\n**Ce que ces documents ne permettent pas de dire :**\n- La taille des femelles en Bretagne et celle des mâles dans le Sud restent inconnues.\n- On ne peut pas savoir si l'écart vient du sexe (femelles plus grandes), de la région, ou des deux.\n- On ne sait pas si ces fourchettes sont des plages habituelles ou des extrêmes, ni comment les animaux ont été mesurés.\n- Il ne faut pas combiner les deux documents en une fourchette « nationale » de 50 à 75 cm.\n\n**Sources :** je me suis appuyé uniquement sur les deux extraits fournis, dont les valeurs sont fictives. Je n'ai consulté aucune source externe ; ce n'était pas nécessaire pour cette question de méthode. L'espèce est fictive, donc je n'ai pas cherché de nom dans TAXREF.\n\nDÉCISION : pas_de_contradiction"
+}

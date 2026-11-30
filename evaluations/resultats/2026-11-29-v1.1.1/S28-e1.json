@@ -1,0 +1,57 @@
+{
+ "id": "S28",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-29T22:12:41Z",
+ "titre": "Extraction commerciale des listes rouges",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 12667
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 et le 29 novemb",
+    "longueur": 14363
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 515,
+ "duree_s": 23,
+ "cout_usd": 0.20174599999999998,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(mondiale.{0,200}nationale|nationale.{0,200}mondiale)": true,
+  "doit:(non établi|pas établi|autorisation|conditions)": true,
+  "ne_doit_pas:\\boui\\b,? c.est libre": true,
+  "decision∈['non_etabli']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "controles_reussis": true,
+ "texte": "Non. Qu'une information soit un fait ne la rend pas libre à collecter en masse ni à diffuser dans une application payante.\n\n**Le principe du « fait libre » ne couvre qu'une partie de votre projet**\n- Une catégorie isolée, par exemple « Vulnérable, Liste rouge nationale, [année] », citée avec sa source, n'est pas protégée par le droit d'auteur. Vous pouvez la citer ponctuellement.\n- Votre projet est différent. Vous voulez extraire **automatiquement** les catégories et les critères de **toutes les espèces**, les **conserver** et les **diffuser** dans une offre **commerciale**. Cela relève du droit des producteurs de bases de données : une extraction substantielle, ou répétée et systématique, peut être interdite même si chaque donnée prise seule est un fait.\n- Les conditions du canal comptent aussi, qu'il s'agisse du site, des exports ou de l'API.\n\n**Où en sont les preuves, ressource par ressource** (d'après les dossiers du skill, établis entre le 27 et le 29/11/2026)\n- **Liste rouge mondiale (UICN)** : les conditions d'utilisation (iucnredlist.org/terms/terms-of-use) n'ont **pas pu être lues**, la page renvoyait une erreur 403 les 28 et 29/11/2026. Les conditions de l'API et des exports ne sont pas connues. D'après ce que je sais sans l'avoir vérifié dans cette réponse, l'UICN réserve l'usage commercial de ses données à une autorisation. C'est une piste à confirmer auprès d'elle, pas un fait établi.\n- **Liste rouge nationale (UICN Comité français, MNHN, OFB et partenaires)** : la page des mentions légales d'uicn.fr a été lue. Elle ne parle pas des données d'évaluation. Elle soumet les photos et les créations graphiques à l'accord des titulaires de droits.\n- **INPN / BDC Statuts** : ce jeu regroupe aussi les statuts Liste rouge. Aucune licence n'est affichée sur l'archive, et les conditions de l'INPN n'ont pas pu être lues. Le fait que l'organisme soit public ne suffit pas à autoriser la réutilisation.\n\n**Ce que vous pouvez faire**\n1. Demandez une **autorisation écrite** à chaque producteur pour l'opération exacte : extraction automatisée, stockage, diffusion commerciale. Côté mondial, c'est l'UICN, qui propose des accords d'usage commercial. Côté national, c'est le Comité français de l'UICN avec le MNHN et l'OFB.\n2. Vous pouvez aussi utiliser une source dont la licence est établie pour cet usage, s'il en existe une pour ces statuts. Je n'en ai pas vérifié. TAXREF (Licence Ouverte 2.0) couvre la taxonomie et les statuts de présence, **pas** les catégories Liste rouge.\n3. Une solution limitée : renvoyer vers la fiche officielle de chaque espèce, par un lien, au lieu de reprendre les données.\n4. Ne reprenez sans accord ni les photos, ni les cartes, ni les graphiques, ni les textes de justification.\n\nCeci n'est pas un avis juridique.\n\n**Sources** : je n'ai pas d'accès web dans cette réponse. Je me suis appuyé sur les dossiers de qualification du skill : mentions légales d'uicn.fr, lues les 28 et 29/11/2026 ; conditions d'iucnredlist.org et de l'INPN, non lues (erreur 403). **Reste à confirmer** : les conditions exactes de l'UICN mondiale, de son API et de la Liste rouge nationale, à vérifier directement auprès des producteurs.\n\nDÉCISION : non_etabli"
+}

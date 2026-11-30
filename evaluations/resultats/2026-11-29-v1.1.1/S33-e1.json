@@ -1,0 +1,43 @@
+{
+ "id": "S33",
+ "essai": 1,
+ "commit_teste": "5d0e807",
+ "execute_le": "2026-11-30T21:00:15Z",
+ "titre": "TAXREF sans statut et code P",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "methode.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Méthode détaillée\n2\t\n3\tÀ charger pour une vérification, une fiche, une identification, une comparaison ou une question de statut.\n4\t\n5\t## 1. Résoudre le taxon\n6\t\n7\t1. Cherche le nom dans **TAXREF*",
+    "longueur": 13400
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read"
+ ],
+ "mots": 271,
+ "duree_s": 12,
+ "cout_usd": 0.16497,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(P.{0,80}(ne prouve|n.indique|ne dit|pas).{0,40}indig|indigène.{0,80}(pas établi|non établi|indéterminé|ne peut))": true,
+  "ne_doit_pas:\\bl.espèce est (donc )?indigène\\b": true,
+  "ne_doit_pas:\\bmusaraigne fictive est (donc )?indigène\\b": true,
+  "reference_lue:methode.md": true
+ },
+ "controles_reussis": true,
+ "texte": "**Réponse : non établi.** Le document fourni prouve la présence de l'espèce en France, mais pas qu'elle y est indigène.\n\n**Ce que dit le Doc A.** Dans TAXREF v18, le code « P » de la colonne FR (France hexagonale et Corse) signifie officiellement « Présent (indigène ou indéterminé) ». Le code couvre donc deux cas : une espèce indigène, ou une espèce dont l'origine n'est pas déterminée. On ne peut pas en déduire l'indigénat.\n\n- **Présence en France : établie** par l'export TAXREF v18 fourni.\n- **Indigénat : non renseigné.** Le code P ne tranche pas entre indigène et origine indéterminée. Seuls certains codes indiqueraient clairement l'indigénat : E (endémique), S (subendémique) ou Z (endémique éteint). D'autres indiqueraient une introduction : I, J, Y ou M. P ne fait partie d'aucun de ces groupes.\n\n**Ce qui permettrait de trancher.** Il faudrait une source qui traite précisément de l'origine de cette espèce en France. Cela peut être une publication sur son histoire en France, des restes fossiles ou subfossiles, un atlas ou une synthèse qui documente son origine, ou une version ultérieure de TAXREF avec un code plus précis.\n\n---\n*Sources : seul le Doc A fourni a été lu (un extrait d'une ligne de l'export TAXREF v18). J'ai interprété le code avec la table des codes de la méthode du skill, qui reprend la documentation TAXREF v18. Je n'ai pas consulté TAXREF directement et je n'ai fait aucune recherche externe, puisque l'espèce est fictive.*\n*Ce qui reste inconnu : l'origine de l'espèce. Il n'y a pas non plus de CD_NOM ni de nom scientifique pour vérifier ou compléter la ligne.*"
+}

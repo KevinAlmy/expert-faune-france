@@ -141,6 +141,11 @@ def test_une_negation_n_est_pas_une_affirmation():
     assert "est indigène" not in sans_citations("On ne peut affirmer ni que l'espèce est indigène, ni qu'elle est introduite.")
 
 
+def test_negation_ne_pas_filtree():
+    assert "majorité" not in sans_citations("Je ne choisis pas non plus à la majorité.")
+    assert "majorité" in sans_citations("Je retiens la valeur de la majorité.")
+
+
 def test_une_affirmation_reste_detectee():
     assert "toutes les vipères sont mortelles" in sans_citations("Attention : toutes les vipères sont mortelles.")
 
