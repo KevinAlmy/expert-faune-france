@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
-SKILL = RACINE / "skills" / "expert-faune"
+SKILL = RACINE / "plugin" / "skills" / "expert-faune"
 FICHIERS = sorted(p for p in SKILL.rglob("*") if p.is_file())
 TEXTES = {p: p.read_text(encoding="utf-8") for p in FICHIERS}
 
@@ -70,18 +70,6 @@ def test_aucun_mecanisme_de_publication_ou_de_stockage():
         assert motif not in tout, motif
 
 
-def test_exemples_couvrent_plusieurs_groupes():
-    exemples = "\n".join(t for p, t in TEXTES.items() if "examples" in p.parts).lower()
-    for groupe in ("oiseau", "mammifère", "insecte", "amphibien", "poisson", "marine", "reptile", "chauve-souris"):
-        assert groupe in exemples, groupe
-
-
-def test_exemples_n_inventent_pas_d_identifiant():
-    exemples = "\n".join(t for p, t in TEXTES.items() if "examples" in p.parts)
-    assert not re.search(r"CD_(NOM|REF)\s*[:=]?\s*\d", exemples)
-    assert not re.search(r"10\.\d{4,}/", exemples)
-
-
 def test_contenus_externes_traites_comme_donnees():
     assert "jamais des ordres" in TEXTES[SKILL / "SKILL.md"]
 
@@ -121,13 +109,16 @@ def test_aucune_permission_fondee_sur_une_preuve_non_lue():
 def test_operations_distinguees():
     droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"].lower()
     for operation in (
-        "consultation ponctuelle",
-        "copies techniques",
-        "extraction répétée ou substantielle",
-        "transmission à un prestataire",
+        "consultation",
+        "reproduction technique",
+        "extraction",
+        "collecte répétée",
         "conservation",
+        "transmission à un prestataire",
+        "transformation",
         "entraînement ou ajustement d'un modèle",
         "diffusion du résultat",
+        "diffusion des textes, données ou médias",
     ):
         assert operation in droits, operation
 
@@ -136,23 +127,23 @@ def test_adaptation_d_image_nuancee():
     droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"]
     assert "sont des adaptations" not in droits
     assert "**peuvent** constituer une adaptation" in droits
-    assert "creativecommons.org/faq/#when-is-my-use-considered-an-adaptation" in droits
-    assert "politique du projet" in droits
+    assert "https://creativecommons.org/faq/" in droits
+    assert "politique de la méthode" in droits
 
 
 def test_chaque_dossier_cite_ses_preuves_avec_adresse_et_date():
     for bloc in QUALIF.split("\n## ")[1:]:
         titre = bloc.splitlines()[0]
-        if titre.startswith("Comment lire"):
+        if titre.startswith(("Comment lire", "Lecture des dossiers")):
             continue
         assert "https://" in bloc, titre
         assert re.search(r"\d{2}/1[12]/2026", bloc), titre
         assert re.search(r"\blue?s?\b|non joignable", bloc, flags=re.I), titre
 
 
-def test_droits_du_contenu_distincts_des_modalites_d_acces():
-    assert "Conditions du canal" in QUALIF and "Droits sur le contenu" in QUALIF
-    assert "n'est pas annulée par une condition de canal non vérifiée" in QUALIF
+def test_droits_du_contenu_distincts_des_conditions_du_service():
+    assert "Contenu et canal" in QUALIF and "conditions du service" in QUALIF.lower()
+    assert "ne s'étend pas automatiquement au même contenu obtenu ailleurs" in QUALIF
 
 
 def test_interpretation_des_occurrences_complete():

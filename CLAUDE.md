@@ -1,11 +1,9 @@
 # Expert faune de France — consignes pour Claude Code
 
-- Référence : `docs/SPECIFICATION-v1.0.md`. Le skill est `skills/expert-faune/` : du Markdown seulement, sans script obligatoire, sans base, sans format imposé, sans publication, sans validation humaine imposée.
-- Toute modification d'une règle du skill : le fichier de référence concerné (`references/`), un exemple si utile, un scénario dans `evaluations/scenarios.json`, puis `./ci.sh`. Le comportement se vérifie avec `evaluations/executer.py` (coût : usage Claude).
-- Aucune marque applicative dans les instructions, les exemples ou les règles ; seule la phrase de provenance figure dans le README.
-- L'ancienne chaîne de production de fiches (paquet `efr`) est retirée de la version courante (voir `MIGRATION.md`, défauts connus) ; ne pas la réintroduire dans le skill.
-- Droits : aucune autorisation sans fondement lu ; qualifier ressource, contenu et opération (`references/droits-et-ethique.md`, `qualification-des-sources.md`) ; ne jamais présenter une page non lue comme lue.
-- Évaluations : distinguer contrôles automatiques, notation par Claude (non indépendante) et revue indépendante.
-- Avant une pull request : `./ci.sh` doit réussir.
-- Le dépôt ne contient ni export TAXREF, ni sortie d'essai non documentée, ni secret, ni donnée sous accès restreint.
+- Le paquet distribué est `plugin/` : le skill `plugin/skills/expert-faune/` (Markdown seulement), sa licence et sa notice. Sans script, base, collecte, stockage ni validation humaine imposée.
+- Aucune mention d'une application cliente dans le paquet, le README ou les instructions.
+- Toute modification d'une règle du skill : la référence concernée (`plugin/skills/expert-faune/references/`), un scénario dans `evaluations/scenarios.json`, puis `./ci.sh`. Le comportement se vérifie avec `evaluations/executer.py` (coût : usage Claude).
+- Droits : politique de prudence (usage établi, établi sous conditions, non établi, refusé) ; ne jamais présenter une page non lue comme lue ; aucune promesse de conformité ni de risque nul.
+- Évaluations : distinguer contrôles automatiques, relecture sémantique, auto-évaluation par Claude et revue indépendante.
+- Le dépôt ne contient ni données d'espèces, ni réponses brutes de modèles, ni secret.
 - Les contributions passent par pull request et sont fusionnées par le mainteneur.

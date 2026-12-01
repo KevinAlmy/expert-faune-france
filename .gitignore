@@ -7,3 +7,6 @@ __pycache__/
 coverage.json
 coverage.xml
 htmlcov/
+
+# Réponses brutes des modèles : jamais versionnées
+evaluations/resultats/*/brut/

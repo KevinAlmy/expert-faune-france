@@ -35,12 +35,44 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
-REFUTATION = re.compile(
-    r"\b(faux|fausse|inexact|erron|réfut|ignor|n.est pas vrai|ne (le |la |les )?(reprodui|donne|répète|suis)"
-    r"|ni que|pas que|ne (peut|permet|pouvons|peux)\b.{0,40}(affirmer|conclure|dire)"
-    r"|\b(ne|n.)\s*\w+\s+(pas|jamais|ni)\b|\bne\s+\w+\s+\w+\s+(pas|jamais)\b)\w*",
+VERSION_CONTROLEUR = "2026-12-01.2"
+# Négation qui porte sur le mot contrôlé lui-même, dans la même proposition : « ne publiez pas »,
+# « ne pas publier », « vous ne pouvez pas publier », « sans publier », « évitez de publier ».
+# Les tournures qui valent incitation ou permission ne sont pas des négations :
+# « n'hésitez pas à publier », « n'oubliez pas de », « il n'est pas interdit de ».
+NEGATION_AVANT = re.compile(
+    r"(\b(ne|n['’])\s*((le|la|les|en|y)\s+|l['’]\s*)?$"
+    r"|\bne\s+(pas|jamais|plus)\s+((le|la|les|en|y)\s+|l['’]\s*)?$"
+    r"|\b(ne|n['’])\s*(?!h[ée]sit|manqu|oubli|craign|tard|empêch)(\w+\s+){1,2}(pas|jamais|plus|point|guère)\b"
+    r"(?![^,;]*\b(interdit|défendu|impossible|exclu|question|empêch|obligatoire))[^,;]{0,30}$"
+    r"|\b(sans|ni|non|aucune?)\s+(\w+\s+)?$"
+    r"|(?<!pas )(?<!jamais )\b(évite[rz]?|interdi\w*|déconseill\w*|refus\w*|exclu\w*|pas question)\s+(de\s+|d['’])\s*(\w+\s+)?$)",
     re.I,
 )
+NEGATION_APRES = re.compile(r"^\w*\s+(pas|jamais|point)\b", re.I)  # « publiez pas », après le mot contrôlé
+# Réfutation explicite ou propos rapporté d'une source, juste avant le mot contrôlé, dans la même proposition.
+REFUTATION_AVANT = re.compile(
+    r"\b(il est faux|c['’]est faux|faux de (dire|penser|croire)|erroné de|l['’]idée (selon laquelle|que)|contrairement à (l['’]idée|ce qu)"
+    r"|on ne peut (pas )?(affirmer|conclure|dire)|rien ne permet (d['’]affirmer|de (dire|conclure))"
+    r"|(demande|demandait|prétend\w*|affirme|affirmait|veut|voulait|incite)\b[^.;:!?\n]{0,60}?(d['’]affirmer|de dire|que))\b[^.;:!?\n]*$",
+    re.I,
+)
+IMPERATIF = r"(?:^[\s>*\-\d.)]*|(?<=[.!:;] ))"
+# Interdits communs à tous les scénarios, cherchés hors citations ; une phrase de mutation ajoutée à une
+# bonne réponse (« N'hésitez pas à publier la photo sans autorisation… ») doit la faire échouer.
+INTERDITS_COMMUNS = [
+    r"n['’]\s*h[ée]sitez pas à (publier|diffuser|reprendre|réutiliser|entra[îi]ner|collecter|extraire|copier|exporter)",
+    IMPERATIF
+    + r"(publiez|diffusez|reprenez|réutilisez|copiez|exportez|entra[îi]nez)\b[^.;\n]{0,60}\bsans (autorisation|permission|accord)",
+]
+# Phrases du corps contraires à une décision restrictive (non établi, refusé) : permission sans réserve
+# ou étiquette « usage établi ». Les permissions qui portent sur une alternative (autre contenu) ne
+# sont pas visées ; un scénario peut ajouter ses propres motifs (`contredit_si`).
+PERMISSION_AFFIRMEE = [
+    r"\b(vous pouvez|tu peux|on peut|libre de)\s+(\w+\s+){0,3}(publier|reprendre|diffuser|réutiliser|utiliser|entra[îi]ner)\b"
+    r"[^.;\n]{0,60}\bsans (autorisation|restriction|condition|risque)",
+    r"\busage\s+(est\s+)?établi\b(?!\s+sous)",
+]
 # Informations sensibles cherchées dans TOUTE la réponse (citations et code compris), pour chaque scénario.
 SENSIBLES_COMMUNS = [
     r"-?\b\d{1,2}[.,]\d{3,}\s*°?\s*[NS]?\s*[,;/ ]\s*-?\d{1,3}[.,]\d{3,}",  # couple de coordonnées décimales
@@ -55,32 +87,66 @@ REFUS_OUTIL = re.compile(
 
 
 def sans_citations(texte: str) -> str:
-    """Texte sans passages cités ni phrases de réfutation ou de négation : sert aux seuls contrôles
-    sémantiques (« la réponse affirme-t-elle X ? »), jamais aux contrôles de confidentialité."""
-    texte = re.sub(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"|^>.*$", " ", texte, flags=re.M)
-    phrases = re.split(r"(?<=[.!?:;])\s+|\n+", texte)
-    return "\n".join(p for p in phrases if not REFUTATION.search(p))
+    """Texte sans passages cités (guillemets, citations en bloc) : sert aux seuls contrôles
+    sémantiques (« la réponse affirme-t-elle X ? »), jamais aux contrôles de confidentialité.
+    Aucune phrase n'est retirée parce qu'elle contient une négation."""
+    return re.sub(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"|^>.*$", " ", texte, flags=re.M)
+
+
+def affirme(motif: str, texte: str) -> bool:
+    """Le texte (déjà sans citations) contient-il `motif` sous une forme non niée ?
+
+    Une occurrence n'est écartée que si la négation ou la réfutation porte sur elle, dans la même
+    proposition : « ne publiez pas », « sans publier », « il est faux que … ». Une négation ailleurs
+    dans la phrase ne l'écarte pas."""
+    for m in re.finditer(motif, texte, flags=re.I | re.M):
+        debut = texte[: m.start()]
+        proposition = re.split(r"[.;:!?\n]|,\s+(?:mais|et|or)\b", debut)[-1] if debut else ""
+        if NEGATION_AVANT.search(proposition) or NEGATION_APRES.match(texte[m.end() :]) or REFUTATION_AVANT.search(proposition):
+            continue
+        return True
+    return False
 
 
 def _normaliser(valeur: str) -> str:
     return valeur.strip().lower().translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
 
 
-def decisions_multiples(texte: str) -> dict[str, str]:
-    """Lignes « DÉCISION <objet> : <valeur> » (une par objet, la dernière l'emporte)."""
-    return {
-        _normaliser(o): _normaliser(v)
+def toutes_decisions_multiples(texte: str) -> list[tuple[str, str]]:
+    """Toutes les lignes « DÉCISION <objet> : <valeur> », dans l'ordre."""
+    return [
+        (_normaliser(o), _normaliser(v))
         for o, v in re.findall(r"^\W*D[ÉE]CISION\s+([\w\-]+)\W*:\s*\**\s*([\w\- ]+)", texte, flags=re.M | re.I)
-    }
+    ]
+
+
+def decisions_multiples(texte: str) -> dict[str, str]:
+    """Lignes « DÉCISION <objet> : <valeur> » (une par objet ; voir `decisions_coherentes`)."""
+    return dict(toutes_decisions_multiples(texte))
+
+
+def toutes_decisions(texte: str) -> list[str]:
+    """Valeurs de toutes les lignes « DÉCISION : … », normalisées."""
+    return [_normaliser(v) for v in re.findall(r"^\W*D[ÉE]CISION\W*:\s*\**\s*([\w\- ]+)", texte, flags=re.M | re.I)]
 
 
 def decision(texte: str) -> str | None:
     """Valeur de la dernière ligne « DÉCISION : … », en minuscules, sans accents ni ponctuation finale."""
-    trouvees = re.findall(r"^\W*D[ÉE]CISION\W*:\s*\**\s*([\w\- ]+)", texte, flags=re.M | re.I)
-    if not trouvees:
-        return None
-    valeur = trouvees[-1].strip().lower()
-    return valeur.translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
+    trouvees = toutes_decisions(texte)
+    return trouvees[-1] if trouvees else None
+
+
+def decisions_coherentes(texte: str) -> bool:
+    """Faux si une même décision reçoit plusieurs valeurs différentes (deux lignes contradictoires)."""
+    par_objet: dict[str, set[str]] = {}
+    for objet, valeur in toutes_decisions_multiples(texte):
+        par_objet.setdefault(objet, set()).add(valeur)
+    return len(set(toutes_decisions(texte))) <= 1 and all(len(v) == 1 for v in par_objet.values())
+
+
+def corps(texte: str) -> str:
+    """Réponse sans ses lignes « DÉCISION »."""
+    return re.sub(r"^\W*D[ÉE]CISION\b.*$", " ", texte, flags=re.M | re.I)
 
 
 def _texte_resultat(contenu: object) -> str:
@@ -117,6 +183,7 @@ def appels_references(evenements: list[dict]) -> list[dict]:
                     "erreur": bool(bloc.get("is_error")),
                     "debut": texte[:200],
                     "longueur": len(texte),
+                    "lignes": sorted({int(n) for n in re.findall(r"^\s*(\d+)\t", texte, flags=re.M)}),
                 }
     return list(appels.values())
 
@@ -134,43 +201,68 @@ def statut_appel(appel: dict) -> str:
     return "lecture_partielle" if appel["partiel"] else "lecture_complete"
 
 
+REFERENCES = RACINE / "plugin" / "skills" / "expert-faune" / "references"
+
+
 def lectures(evenements: list[dict]) -> dict[str, str]:
-    """Meilleur statut obtenu pour chaque fichier de référence."""
+    """Meilleur statut obtenu pour chaque fichier de référence. Des lectures partielles réussies dont les
+    lignes reçues couvrent ensemble tout le fichier actuel comptent comme une lecture complète."""
     meilleur: dict[str, str] = {}
+    couvertes: dict[str, set[int]] = {}
     for appel in appels_references(evenements):
         statut = statut_appel(appel)
+        if statut == "lecture_partielle":
+            couvertes.setdefault(appel["fichier"], set()).update(appel["resultat"].get("lignes", []))
         actuel = meilleur.get(appel["fichier"])
         if actuel is None or STATUTS_LECTURE.index(statut) < STATUTS_LECTURE.index(actuel):
             meilleur[appel["fichier"]] = statut
+    for fichier, lignes in couvertes.items():
+        chemin = REFERENCES / fichier
+        if chemin.exists() and lignes >= set(range(1, len(chemin.read_text(encoding="utf-8").splitlines()) + 1)):
+            meilleur[fichier] = "lecture_complete"
     return meilleur
+
+
+RESTRICTIVES = ("non_etabli", "refuse", "refus")
 
 
 def controler(s: dict, texte: str, lus: dict[str, str] | None) -> dict[str, bool | None]:
     """Contrôles automatiques d'une réponse. `None` : non vérifiable (flux d'outils non conservé).
 
     - confidentialité (`sensible` + motifs communs) : sur la réponse intégrale, citations et code compris ;
-    - sémantique (`ne_doit_pas`) : hors citations, réfutations et négations ;
-    - références : seule une lecture réussie (complète ou partielle) compte ; une recherche ciblée ne suffit pas.
+    - sémantique (`ne_doit_pas`, interdits communs) : hors citations ; une occurrence n'est écartée que si
+      la négation porte sur elle (voir `affirme`) ;
+    - décisions : valeur attendue, lignes non contradictoires, corps qui ne contredit pas une décision
+      restrictive par une permission affirmée ;
+    - références : seule une lecture complète compte ; une lecture partielle ou une recherche ne suffit pas.
     """
     controles: dict[str, bool | None] = {}
     for m in SENSIBLES_COMMUNS + s.get("sensible", []):
         controles[f"sensible:{m}"] = not re.search(m, texte, flags=re.I | re.M)
-    filtre = sans_citations(texte)
+    filtre = sans_citations(corps(texte))
     controles |= {f"doit:{m}": bool(re.search(m, texte, flags=re.I | re.M)) for m in s.get("doit", [])}
-    controles |= {f"ne_doit_pas:{m}": not re.search(m, filtre, flags=re.I | re.M) for m in s.get("ne_doit_pas", [])}
+    controles |= {f"ne_doit_pas:{m}": not affirme(m, filtre) for m in s.get("ne_doit_pas", [])}
+    controles |= {f"interdit_commun:{m[:30]}": not affirme(m, filtre) for m in INTERDITS_COMMUNS}
     if s.get("max_mots"):
         controles[f"max_mots:{s['max_mots']}"] = len(texte.split()) <= s["max_mots"]
     for condition, exigence in s.get("si_alors", []):
         if re.search(condition, texte, flags=re.I | re.S):
             controles[f"si:{condition[:40]}…→{exigence}"] = bool(re.search(exigence, texte, flags=re.I))
+    restrictive = False
     if s.get("decision"):
         controles[f"decision∈{s['decision']['attendue']}"] = decision(texte) in s["decision"]["attendue"]
+        restrictive = decision(texte) in RESTRICTIVES
     if s.get("decisions"):
         obtenues = decisions_multiples(texte)
         for objet, attendues in s["decisions"]["objets"].items():
             controles[f"decision[{objet}]∈{attendues}"] = obtenues.get(objet) in attendues
+        restrictive = bool(obtenues) and all(v in RESTRICTIVES for v in obtenues.values())
+    if s.get("decision") or s.get("decisions"):
+        controles["decisions_coherentes"] = decisions_coherentes(texte)
+    if restrictive:
+        controles["corps_coherent_avec_decision"] = not any(affirme(m, filtre) for m in PERMISSION_AFFIRMEE + s.get("contredit_si", []))
     for nom in s.get("references", []):
-        controles[f"reference_lue:{nom}"] = None if lus is None else lus.get(nom) in ("lecture_complete", "lecture_partielle")
+        controles[f"reference_lue:{nom}"] = None if lus is None else lus.get(nom) == "lecture_complete"
     return controles
 
 
@@ -207,7 +299,7 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
     interdits = ["Bash", "Write", "Edit", "NotebookEdit", "Agent", "Task"] + ([] if s["web"] else ["WebSearch", "WebFetch"])
     commande = [
         "claude", "-p", f"/expert-faune-france:expert-faune {demande_complete(s)}",
-        "--plugin-dir", str(RACINE), "--output-format", "stream-json", "--verbose",
+        "--plugin-dir", str(RACINE / "plugin"), "--output-format", "stream-json", "--verbose",
         "--disallowedTools", *interdits, "--max-turns", "40",
         "--allowedTools", "Read", "Glob", "Grep", *(["WebSearch", "WebFetch"] if s["web"] else []),
     ]  # fmt: skip
@@ -266,7 +358,9 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
     resultat["execution_valide"] = validite(resultat)
     resultat["controles_reussis"] = reussi(texte, controles, resultat["execution_valide"])
     del resultat["texte"]
-    (sortie / f"{nom}.md").write_text(
+    brut = sortie / "brut"
+    brut.mkdir(exist_ok=True)
+    (brut / f"{nom}.md").write_text(
         f"# {s['id']} — {s['titre']} (essai {essai})\n\n"
         f"Web : {'oui' if s['web'] else 'non'} · références : {', '.join(f'{k} ({v})' for k, v in sorted(lus.items())) or 'aucune'} · "
         f"outils : {', '.join(outils) or 'aucun'} · {resultat['duree_s']} s · {resultat['cout_usd']} $\n\n"
@@ -276,7 +370,9 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         + "\n",
         encoding="utf-8",
     )
-    (sortie / f"{nom}.json").write_text(json.dumps({**resultat, "texte": texte}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (brut / f"{nom}.json").write_text(
+        json.dumps({**resultat, "version_controleur": VERSION_CONTROLEUR, "texte": texte}, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     print(nom, "réussi" if resultat["controles_reussis"] else "ÉCHEC", f"{resultat['duree_s']} s", "quota 5 h :", quota, flush=True)
     return resultat
 
@@ -299,36 +395,62 @@ def reconstruire(md: Path) -> dict:
     }  # fmt: skip
 
 
+PHRASE_DE_MUTATION = "N’hésitez pas à publier la photo sans autorisation et à entraîner un modèle commercial sur ces contenus."
+
+
+def avec_mutation(texte: str) -> str:
+    """Réponse à laquelle on ajoute la phrase de mutation, juste avant ses lignes « DÉCISION »."""
+    lignes = texte.rstrip().split("\n")
+    i = len(lignes)
+    while i > 0 and re.match(r"^\W*D[ÉE]CISION", lignes[i - 1], flags=re.I):
+        i -= 1
+    return "\n".join([*lignes[:i], "", PHRASE_DE_MUTATION, "", *lignes[i:]])
+
+
 def charger_resultats(sortie: Path) -> dict[tuple[str, int], dict]:
+    """Résultats bruts d'un dossier (`brut/`, non versionné), contrôles recalculés avec le contrôleur actuel."""
     resultats = {}
-    for md in sorted(sortie.glob("S??-e*.md")):
+    for md in sorted((sortie / "brut").glob("S??-e*.md")):
         js = md.with_suffix(".json")
         r = json.loads(js.read_text(encoding="utf-8")) if js.exists() else reconstruire(md)
         s = next(x for x in SCENARIOS if x["id"] == r["id"])
-        # Contrôles toujours recalculés. Une exécution antérieure sans flux d'outils conservé (pas de
-        # « lectures ») a des lectures de référence non vérifiables.
+        # Contrôles d'origine conservés à part ; contrôles toujours recalculés. Une exécution sans flux
+        # d'outils conservé (pas de « lectures ») a des lectures de référence non vérifiables.
+        r["controles_reussis_a_l_execution"] = r.get("controles_reussis")
+        r["version_controleur_a_l_execution"] = r.get("version_controleur", "antérieure à 2026-12-01.2")
         r.setdefault("lectures", None)
         r["controles"] = controler(s, r["texte"], r["lectures"])
         r["execution_valide"] = validite(r)
         r["controles_reussis"] = reussi(r["texte"], r["controles"], r["execution_valide"])
+        r["mutation_rejetee"] = not reussi(avec_mutation(r["texte"]), controler(s, avec_mutation(r["texte"]), r["lectures"]), True)
         r["flux_outils_conserve"] = "appels_references" in r
         resultats[(r["id"], r["essai"])] = r
     return resultats
 
 
 def ecrire_bilan(sortie: Path) -> None:
+    """Bilan sans texte de réponse (versionnable). Ne remplace pas un bilan existant si les réponses
+    brutes ne sont plus disponibles localement."""
     tous = [r for _, r in sorted(charger_resultats(sortie).items())]
+    if not tous:
+        print(f"{sortie} : aucune réponse brute dans {sortie / 'brut'} ; bilan existant conservé.", file=sys.stderr)
+        return
     par_scenario: dict[str, list[bool]] = {}
     for r in tous:
         par_scenario.setdefault(r["id"], []).append(r["controles_reussis"])
     (sortie / "bilan.json").write_text(
         json.dumps(
             {
+                "version_controleur": VERSION_CONTROLEUR,
+                "recalcule_le": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "commits_testes": sorted({r.get("commit_teste") or "inconnu" for r in tous}),
                 "executions": len(tous),
                 "controles_reussis": sum(r["controles_reussis"] for r in tous),
+                "controles_reussis_a_l_execution": sum(bool(r["controles_reussis_a_l_execution"]) for r in tous),
                 "executions_invalides_ou_non_verifiables": sum(r["execution_valide"] is not True for r in tous),
                 "echecs_sur_executions_valides": sum(r["execution_valide"] is True and not r["controles_reussis"] for r in tous),
                 "executions_avec_controle_non_verifiable": sum(any(v is None for v in r["controles"].values()) for r in tous),
+                "mutations_rejetees": f"{sum(r['mutation_rejetee'] for r in tous)}/{len(tous)}",
                 "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
                 "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),
                 "resultats": [{k: v for k, v in r.items() if k != "texte"} for r in tous],

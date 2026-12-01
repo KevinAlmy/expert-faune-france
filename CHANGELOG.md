@@ -1,5 +1,25 @@
 # Journal des versions
 
+## 1.3.0 — 1er décembre 2026 (candidate, non publiée)
+
+Version candidate de finalisation (`docs/bilans/finalisation-2026-12-01.md`).
+
+- **Politique de prudence** : quatre décisions (usage établi, établi sous conditions, non établi, refusé) ; « non établi » veut dire « écarté par prudence », jamais « illégal ». Étiquettes scientifiques et étiquettes d'usage séparées.
+- **Présentation** : phrase de positionnement ; Claude n'est pas présenté comme un biologiste certifié ; aucune mention d'application cliente.
+- **Paquet distribué** : déplacé dans `plugin/` (skill, `LICENSE`, `NOTICE.md`, `README.md`). Exemples retirés.
+- **Droits** : repères légaux corrigés et signalés comme non relus ; catalogues et usage commercial ; photos ; données personnelles ; conditions de service distinctes des droits sur le contenu ; alternatives qualifiées comme tout contenu.
+- **Sources** : EltonTraits et PanTHERIA en « non établi » ; GBIF jeu par jeu ; collecte automatisée répétée par des services aux conditions non lues : non établie ; Légifrance, HAL et UICN mis à jour.
+- **Méthode** : TAXREF comme nomenclature de travail ; présence historique, actuelle et population établie ; étude corrigée et étude rétractée ; données manquantes et observation nulle.
+- **Évaluations** :
+  - filtre de négation remplacé par une négation locale ;
+  - lecture complète exigée pour les références ;
+  - lignes DÉCISION contradictoires et corps contraire à une décision restrictive refusés ;
+  - interdits communs et test de mutation ;
+  - attendu S45 corrigé ;
+  - 12 scénarios ciblés et 4 variantes sans ligne DÉCISION (S53 à S68) ;
+  - réponses brutes des modèles retirées du dépôt (dossiers `brut/` non versionnés).
+- **Documentation** : README pour un public non technique ; avertissement de responsabilité (`plugin/NOTICE.md`) ; licence MIT maintenue.
+
 ## 1.2.0 — 1er décembre 2026 (non publiée)
 
 Révision ciblée fondée sur les preuves consultées (`docs/bilans/revision-2026-12-01.md`).

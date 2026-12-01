@@ -5,7 +5,7 @@ Les contributions sont bienvenues par pull request ; elles sont relues puis fusi
 ## Processus
 
 1. Une issue ou une description claire du changement voulu.
-2. Pour une règle du skill : modifier la référence concernée dans `skills/expert-faune/references/`, ajouter ou adapter un scénario dans `evaluations/scenarios.json` (et un exemple si la forme de réponse change).
+2. Pour une règle du skill : modifier la référence concernée dans `plugin/skills/expert-faune/references/` et ajouter ou adapter un scénario dans `evaluations/scenarios.json`.
 3. `./ci.sh` doit réussir : structure du skill, outil d'évaluation, plugin.
 4. Faire passer les scénarios concernés : `python3 evaluations/executer.py evaluations/resultats/<date> S01 …`, puis noter les résultats avec `evaluations/grille.md`.
 
@@ -13,13 +13,12 @@ Les contributions sont bienvenues par pull request ; elles sont relues puis fusi
 
 | Contenu | Emplacement |
 |---|---|
-| Instructions principales (courtes) | `skills/expert-faune/SKILL.md` |
-| Règles scientifiques | `skills/expert-faune/references/methode.md` |
-| Sources, domaines de compétence, constats sur les droits | `skills/expert-faune/references/sources.md` |
-| Réutilisation, photos, localisations, observation | `skills/expert-faune/references/droits-et-ethique.md` |
-| Formes de réponse | `skills/expert-faune/references/formats.md` |
-| Exemples (sans valeur ni référence inventées) | `skills/expert-faune/examples/` |
-| Dossiers de droits des ressources | `skills/expert-faune/references/qualification-des-sources.md` |
+| Instructions principales (courtes) | `plugin/skills/expert-faune/SKILL.md` |
+| Règles scientifiques | `plugin/skills/expert-faune/references/methode.md` |
+| Sources, domaines de compétence, constats sur les droits | `plugin/skills/expert-faune/references/sources.md` |
+| Réutilisation, photos, localisations, observation | `plugin/skills/expert-faune/references/droits-et-ethique.md` |
+| Formes de réponse | `plugin/skills/expert-faune/references/formats.md` |
+| Dossiers de droits des ressources | `plugin/skills/expert-faune/references/qualification-des-sources.md` |
 
 ## Règles
 

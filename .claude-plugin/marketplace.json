@@ -2,14 +2,14 @@
   "name": "faune-france",
   "description": "Marketplace du skill Expert faune de France",
   "owner": {
-    "name": "KevinAlmy",
+    "name": "Kévin ALMY",
     "url": "https://github.com/KevinAlmy"
   },
   "plugins": [
     {
       "name": "expert-faune-france",
-      "source": "./",
-      "description": "Méthode d'expertise naturaliste sourcée sur la faune sauvage de France métropolitaine"
+      "source": "./plugin",
+      "description": "Méthode d'expertise en biologie et en naturalisme pour une IA, sur les animaux sauvages de France métropolitaine, Corse comprise"
     }
   ]
 }

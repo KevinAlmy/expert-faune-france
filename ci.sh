@@ -8,5 +8,5 @@ cd "$(dirname "$0")"
 echo "== format"; ruff format --check tests evaluations
 echo "== lint";   ruff check tests evaluations
 echo "== tests";  python3 -m pytest -q
-if command -v claude >/dev/null 2>&1; then echo "== plugin"; claude plugin validate .; fi
+if command -v claude >/dev/null 2>&1; then echo "== plugin"; claude plugin validate . && claude plugin validate plugin; fi
 echo "✔ contrôle réussi"

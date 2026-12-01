@@ -1,5 +1,19 @@
 # Migration
 
+## 1.2 → 1.3 (1er décembre 2026) : paquet distribué dans `plugin/`
+
+| Élément | Avant | Après |
+|---|---|---|
+| Skill | `skills/expert-faune/` | `plugin/skills/expert-faune/` |
+| Manifeste du plugin | `.claude-plugin/plugin.json` | `plugin/.claude-plugin/plugin.json` ; la place de marché (`.claude-plugin/marketplace.json`) pointe vers `./plugin` |
+| Avertissement et contenus tiers | `NOTICE.md` à la racine | `plugin/NOTICE.md`, distribué avec le skill |
+| Exemples (`skills/expert-faune/examples/`, 9 fichiers) | Distribués | Retirés : ils contenaient des réponses rédigées qui pouvaient passer pour des contenus validés |
+| Réponses brutes des évaluations (`Sxx*.md`, `Sxx*.json`) | Versionnées | Retirées du suivi ; écrites désormais dans `evaluations/resultats/<dossier>/brut/`, ignoré par Git. Seuls `bilan.json` et les jugements restent |
+
+Chargement local : `claude --plugin-dir <dossier du dépôt>/plugin` (au lieu de la racine du dépôt).
+
+Les éléments retirés restent présents dans l'historique Git (voir `docs/bilans/finalisation-2026-12-01.md`, audit de l'historique). Aucune réécriture n'a été faite.
+
 ## 1.0 → 1.1 (29 novembre 2026) : nettoyage du dépôt
 
 Le dépôt ne contient plus que le skill, ses évaluations et ses tests de structure. Les composants ci-dessous sont retirés de la **version courante**. Ils restent consultables dans l'historique Git : commit `0315f37`, branche `claude/skill-v0.1`. Aucun n'a été transféré dans un autre dépôt.
