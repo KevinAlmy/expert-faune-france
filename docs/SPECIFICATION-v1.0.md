@@ -8,11 +8,11 @@ Le skill est une méthode d’expertise naturaliste utilisable par une IA. Il ac
 
 Il doit fonctionner sans scripts exécutables obligatoires, sans compte applicatif, sans base de données, sans serveur propre et sans clé propre au projet. L’environnement utilisateur fournit les capacités éventuelles de consultation, de recherche et de lecture d’images. Le skill ne confère pas ces capacités : quand elles manquent, l’IA le signale et ne prétend pas avoir vérifié une source.
 
-Le dépôt, les versions, les tests et la documentation sont indépendants de tout produit consommateur. Seule mention de provenance autorisée dans la présentation :
+Le dépôt, les versions, les tests et la documentation sont indépendants de tout produit consommateur.
 
-> Créé pour l’application Daffut et mis à disposition de toute personne souhaitant accéder à une expertise sourcée sur la faune française.
+> **Remplacé le 1er décembre 2026** (version 1.3.0) : la mention de provenance d'une application cliente, prévue ici à l'origine, est retirée de la présentation, du README, des instructions et des exemples. La présentation utilise la phrase de positionnement du README.
 
-Cette signature ne doit apparaître ni comme une dépendance fonctionnelle ni comme une obligation de format ou d’usage. Aucune marque applicative dans les instructions métier, les exemples de requêtes ou les règles d’admission.
+Aucune mention d'une application cliente n'apparaît comme dépendance fonctionnelle ou obligation de format ou d’usage. Aucune marque applicative dans les instructions métier, les exemples de requêtes ou les règles d’admission.
 
 ## 2. Périmètre naturaliste
 
