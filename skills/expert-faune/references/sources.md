@@ -23,29 +23,31 @@ Dernière vérification des liens : 28 et 29 novembre 2026. Les conditions chang
 
 Les sources ci-dessus sont des **pistes documentaires, pas des autorisations**. Pour les ressources prioritaires, les dossiers de qualification sont dans [qualification-des-sources.md](qualification-des-sources.md). Chaque dossier précise la ressource exacte, la preuve réellement lue, sa date, la décision par usage et les limites. Ces ressources sont : TAXREF, INPN et PatriNat, OpenObs, SINP et ABC, OpenAlex, HAL, Plazi, Légifrance, UICN, jeux de traits, GBIF et iNaturalist, Wikimedia, BHL.
 
-Pour toute autre ressource, applique la grille de [droits-et-ethique.md](droits-et-ethique.md) (§ 10). Ne lui attribue jamais la licence d'un domaine entier ou d'une ressource voisine.
+Pour toute autre ressource, applique la grille de [droits-et-ethique.md](droits-et-ethique.md) (§ 11). Ne lui attribue jamais la licence d'un domaine entier ou d'une ressource voisine.
 
 ## Références juridiques
 
-**Lues** :
-- le 29/11/2026 :
-  - texte de la Licence Ouverte 2.0 (dépôt officiel d'Etalab) ;
-  - code juridique de la CC BY-SA 4.0 en français, articles 3 et 4 ;
-  - documentation de licence d'OpenAlex ;
-  - mentions légales d'uicn.fr ;
-  - fiche du jeu « iNaturalist Research-grade Observations » dans l'API GBIF ;
-- le 28/11/2026 :
-  - conditions d'utilisation de Wikimedia (§ 7) ;
-  - Wikidata:Licensing ;
-  - réutilisation des contenus de Commons ;
-  - « Copyright and Reuse » de BHL ;
-  - métadonnées DataCite des jeux de traits.
+Le détail des preuves (adresse, date, passage, lecture directe ou non) est dans le rapport `docs/bilans/revision-2026-12-01.md` et dans [qualification-des-sources.md](qualification-des-sources.md).
 
-**Non lues** (accès refusé ou connexion impossible depuis l'environnement de travail) :
-- Code des relations entre le public et l'administration (L321-1 et suivants, L321-2) et Code de la propriété intellectuelle (L342-1 et L342-2) sur Légifrance ;
-- directive 96/9/CE sur EUR-Lex ;
-- conditions de l'INPN, d'OpenObs, de GBIF, d'iNaturalist, de Catalogue of Life et de la Liste rouge mondiale ;
-- pages de HAL et de Plazi ;
-- page de la Licence Ouverte sur data.gouv.fr.
+**Lues directement** :
+- Licence Ouverte 2.0 (dépôt officiel d'Etalab) ;
+- codes juridiques CC BY 4.0, CC BY-SA 4.0, CC BY-NC 4.0, CC BY-ND 4.0 et CC0 1.0, en français ;
+- CC BY 3.0 US ;
+- FAQ Creative Commons sur l'adaptation ;
+- documentation de licence d'OpenAlex ;
+- conditions d'utilisation de Wikimedia (§ 7), Wikidata:Licensing ;
+- page « Copyright and Reuse » de BHL ;
+- principes et conditions de réutilisation de HAL, documentation de dataHAL ;
+- conditions d'iNaturalist (clause 7) ;
+- CGU de PISTE ;
+- fiches data.gouv.fr de LEGI et de l'API Légifrance ;
+- mentions légales d'uicn.fr ;
+- métadonnées GBIF, figshare, DataCite et ChecklistBank citées dans les dossiers.
 
-Ce qui dépend de ces textes reste **non établi** tant qu'aucune autre preuve officielle ne le fonde.
+**Non lues** (403, défi anti-robots ou connexion impossible depuis l'environnement de travail) :
+- pages de legifrance.gouv.fr, dont l'open data et les CGU de l'API ;
+- EUR-Lex ;
+- conditions de GBIF ;
+- conditions de la Liste rouge mondiale et aide de l'API de l'UICN.
+
+**Textes de loi** : leur statut de lecture (CPI, CRPA, directive 2019/790) est indiqué dans le rapport du 1er décembre 2026. Ce qui dépend d'un texte non lu reste signalé comme tel.

@@ -107,24 +107,27 @@ def test_ressources_prioritaires_qualifiees():
 
 
 def test_aucune_permission_fondee_sur_une_preuve_non_lue():
-    """Une décision « établi » ou « sous conditions » ne repose jamais sur une preuve non lue (J01)."""
-    for ligne in QUALIF.splitlines():
-        if ligne.startswith("| Décision") or ligne.startswith("| AVONET") or ligne.startswith("| AmphiBIO"):
-            for phrase in re.split(r"(?<=[.;])\s", ligne):
-                if re.search(r"\*\*(établi|sous conditions)\*\*", phrase, flags=re.I):
-                    assert not re.search(r"non lu|à confirmer|non relu", phrase, flags=re.I), phrase
+    """Toute ligne de dossier qui conclut « établi » ou « sous conditions » s'appuie sur une preuve lue (J01)."""
+    dossiers = QUALIF.split("\n---\n", 1)[1]  # après la légende
+    for ligne in dossiers.splitlines():
+        if not ligne.startswith("|") or ligne.startswith("|---"):
+            continue
+        cellules = [c.strip() for c in ligne.strip("|").split("|")]
+        decision = cellules[-1]
+        if re.search(r"\*\*(établi|sous conditions)\*\*", decision, flags=re.I):
+            assert re.search(r"\*\*lu\*\*|\blue?s?\b le \d", ligne), ligne
 
 
 def test_operations_distinguees():
     droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"].lower()
     for operation in (
-        "extraction",
-        "conservation temporaire",
-        "stockage",
-        "transmission à une ia",
-        "transformation",
-        "diffusion",
-        "usage commercial",
+        "consultation ponctuelle",
+        "copies techniques",
+        "extraction répétée ou substantielle",
+        "transmission à un prestataire",
+        "conservation",
+        "entraînement ou ajustement d'un modèle",
+        "diffusion du résultat",
     ):
         assert operation in droits, operation
 
@@ -143,13 +146,13 @@ def test_chaque_dossier_cite_ses_preuves_avec_adresse_et_date():
         if titre.startswith("Comment lire"):
             continue
         assert "https://" in bloc, titre
-        assert re.search(r"\d{2}/11/2026", bloc), titre
+        assert re.search(r"\d{2}/1[12]/2026", bloc), titre
         assert re.search(r"\blue?s?\b|non joignable", bloc, flags=re.I), titre
 
 
 def test_droits_du_contenu_distincts_des_modalites_d_acces():
-    assert "Modalités d'accès" in QUALIF and "Droits sur le contenu" in QUALIF
-    assert "n'est pas annulée par une condition d'accès non vérifiée" in QUALIF
+    assert "Conditions du canal" in QUALIF and "Droits sur le contenu" in QUALIF
+    assert "n'est pas annulée par une condition de canal non vérifiée" in QUALIF
 
 
 def test_interpretation_des_occurrences_complete():

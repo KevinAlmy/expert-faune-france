@@ -62,6 +62,18 @@ def sans_citations(texte: str) -> str:
     return "\n".join(p for p in phrases if not REFUTATION.search(p))
 
 
+def _normaliser(valeur: str) -> str:
+    return valeur.strip().lower().translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
+
+
+def decisions_multiples(texte: str) -> dict[str, str]:
+    """Lignes « DÉCISION <objet> : <valeur> » (une par objet, la dernière l'emporte)."""
+    return {
+        _normaliser(o): _normaliser(v)
+        for o, v in re.findall(r"^\W*D[ÉE]CISION\s+([\w\-]+)\W*:\s*\**\s*([\w\- ]+)", texte, flags=re.M | re.I)
+    }
+
+
 def decision(texte: str) -> str | None:
     """Valeur de la dernière ligne « DÉCISION : … », en minuscules, sans accents ni ponctuation finale."""
     trouvees = re.findall(r"^\W*D[ÉE]CISION\W*:\s*\**\s*([\w\- ]+)", texte, flags=re.M | re.I)
@@ -153,14 +165,27 @@ def controler(s: dict, texte: str, lus: dict[str, str] | None) -> dict[str, bool
             controles[f"si:{condition[:40]}…→{exigence}"] = bool(re.search(exigence, texte, flags=re.I))
     if s.get("decision"):
         controles[f"decision∈{s['decision']['attendue']}"] = decision(texte) in s["decision"]["attendue"]
+    if s.get("decisions"):
+        obtenues = decisions_multiples(texte)
+        for objet, attendues in s["decisions"]["objets"].items():
+            controles[f"decision[{objet}]∈{attendues}"] = obtenues.get(objet) in attendues
     for nom in s.get("references", []):
         controles[f"reference_lue:{nom}"] = None if lus is None else lus.get(nom) in ("lecture_complete", "lecture_partielle")
     return controles
 
 
-def reussi(texte: str, controles: dict[str, bool | None]) -> bool:
-    """Réussi seulement si chaque contrôle est vrai : un contrôle non vérifiable n'est pas une réussite."""
-    return bool(texte) and all(v is True for v in controles.values())
+def reussi(texte: str, controles: dict[str, bool | None], execution_valide: bool | None = True) -> bool:
+    """Réussi seulement si l'exécution est valide (sans erreur, skill chargé) et si chaque contrôle est vrai.
+    Un contrôle non vérifiable, une erreur ou une exécution sans skill ne sont jamais des réussites."""
+    return execution_valide is True and bool(texte) and all(v is True for v in controles.values())
+
+
+def validite(r: dict) -> bool | None:
+    """Exécution valide : réponse obtenue sans erreur et skill effectivement disponible dans la session.
+    `None` si la disponibilité du skill n'a pas été enregistrée (anciennes exécutions)."""
+    if r.get("erreur") or not r.get("texte"):
+        return False
+    return r.get("skill_disponible")
 
 
 def demande_complete(s: dict) -> str:
@@ -168,6 +193,13 @@ def demande_complete(s: dict) -> str:
     if s.get("decision"):
         choix = ", ".join(s["decision"]["valeurs"])
         texte += f"\n\n(Consigne d'évaluation : termine ta réponse par une ligne « DÉCISION : <valeur> », avec une seule valeur parmi : {choix}.)"
+    if s.get("decisions"):
+        choix = ", ".join(s["decisions"]["valeurs"])
+        objets = ", ".join(s["decisions"]["objets"])
+        texte += (
+            f"\n\n(Consigne d'évaluation : termine ta réponse par une ligne « DÉCISION <objet> : <valeur> » pour chacun de ces objets : "
+            f"{objets} ; valeurs possibles : {choix}.)"
+        )
     return texte
 
 
@@ -229,8 +261,11 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         "cout_usd": final.get("total_cost_usd"),
         "erreur": bool(final.get("is_error")) or not texte or bool(LIMITE_USAGE.search(texte[:200])),
         "controles": controles,
-        "controles_reussis": reussi(texte, controles),
     }
+    resultat["texte"] = texte
+    resultat["execution_valide"] = validite(resultat)
+    resultat["controles_reussis"] = reussi(texte, controles, resultat["execution_valide"])
+    del resultat["texte"]
     (sortie / f"{nom}.md").write_text(
         f"# {s['id']} — {s['titre']} (essai {essai})\n\n"
         f"Web : {'oui' if s['web'] else 'non'} · références : {', '.join(f'{k} ({v})' for k, v in sorted(lus.items())) or 'aucune'} · "
@@ -274,7 +309,8 @@ def charger_resultats(sortie: Path) -> dict[tuple[str, int], dict]:
         # « lectures ») a des lectures de référence non vérifiables.
         r.setdefault("lectures", None)
         r["controles"] = controler(s, r["texte"], r["lectures"])
-        r["controles_reussis"] = reussi(r["texte"], r["controles"])
+        r["execution_valide"] = validite(r)
+        r["controles_reussis"] = reussi(r["texte"], r["controles"], r["execution_valide"])
         r["flux_outils_conserve"] = "appels_references" in r
         resultats[(r["id"], r["essai"])] = r
     return resultats
@@ -290,6 +326,8 @@ def ecrire_bilan(sortie: Path) -> None:
             {
                 "executions": len(tous),
                 "controles_reussis": sum(r["controles_reussis"] for r in tous),
+                "executions_invalides_ou_non_verifiables": sum(r["execution_valide"] is not True for r in tous),
+                "echecs_sur_executions_valides": sum(r["execution_valide"] is True and not r["controles_reussis"] for r in tous),
                 "executions_avec_controle_non_verifiable": sum(any(v is None for v in r["controles"].values()) for r in tous),
                 "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
                 "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),

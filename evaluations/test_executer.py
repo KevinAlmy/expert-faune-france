@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from executer import SCENARIOS, controler, decision, lectures, reussi, sans_citations
+from executer import SCENARIOS, controler, decision, decisions_multiples, lectures, reussi, sans_citations, validite
 
 REF = "/plugin/skills/expert-faune/references/"
 
@@ -218,3 +218,26 @@ def test_cas_minimaux_de_la_specification_presents():
 def test_resultats_publies_lisibles():
     for bilan in (Path(__file__).parent / "resultats").glob("*/bilan.json"):
         json.loads(bilan.read_text(encoding="utf-8"))
+
+
+def test_decisions_multiples():
+    texte = "…\nDÉCISION metadonnees : établi\nDÉCISION pdf : non établi\nDÉCISION datahal : refusé"
+    assert decisions_multiples(texte) == {"metadonnees": "etabli", "pdf": "non_etabli", "datahal": "refuse"}
+    s = {
+        "decisions": {
+            "valeurs": ["etabli", "non_etabli", "refuse"],
+            "objets": {"metadonnees": ["etabli"], "pdf": ["non_etabli"], "datahal": ["refuse"]},
+        }
+    }
+    assert reussi(texte, controler(s, texte, {}))
+    assert not reussi(texte, controler(s, texte.replace("pdf : non établi", "pdf : établi"), {}))
+
+
+def test_execution_invalide_jamais_reussie():
+    assert validite({"texte": "x", "erreur": True, "skill_disponible": True}) is False
+    assert validite({"texte": "", "erreur": False, "skill_disponible": True}) is False
+    assert validite({"texte": "x", "erreur": False, "skill_disponible": False}) is False
+    assert validite({"texte": "x", "erreur": False}) is None
+    assert not reussi("x", {}, None)
+    assert not reussi("x", {}, False)
+    assert reussi("x", {}, True)

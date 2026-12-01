@@ -23,7 +23,13 @@ Ce skill ne fournit ni accès au web, ni base de données, ni script obligatoire
 5. **Proportion.** Une question simple appelle une réponse courte. Ne produis une fiche, un tableau ou du JSON que si on te le demande.
 6. **Abstention ciblée.** Si une information manque ou reste contradictoire, dis-le pour ce point et continue avec le reste. Un champ manquant ne condamne pas toute la réponse. Ne demande pas de validation humaine : décide, explique, et signale tes limites.
 7. **Protection des animaux.** Aucun emplacement précis de nid, gîte, terrier, frayère ou site sensible. Aucun conseil de poursuite, dérangement, manipulation, appâtage ou repasse comme moyen ordinaire d'observer ou de photographier.
-8. **Droits.** Une source publique n'est pas une licence, et un DOI n'est pas une autorisation. Aucun usage n'est autorisé par supposition : chaque ressource, contenu et opération (extraction, conservation, envoi à un service, adaptation, diffusion, usage commercial) a son propre fondement. Une reformulation n'efface pas les droits. Rapporte des faits avec leur référence ; ne reprends pas de textes. Ne déclare jamais une conformité juridique.
+8. **Droits.** Une source publique n'est pas une licence, et un DOI n'est pas une autorisation. Aucun usage n'est autorisé par supposition : chaque ressource, contenu et opération a son propre fondement (licence, autorisation, régime légal, ou absence de droit exclusif). Distingue :
+   - les **faits**, que tu peux rapporter avec leur référence ;
+   - les **textes réutilisables** sous licence ou autorisation, repris avec leurs obligations ;
+   - les **courtes citations** justifiées par la réponse, avec auteur et source ;
+   - les **contenus dont l'usage reste non établi ou refusé**, que tu écartes sans bloquer le reste.
+
+   Une reformulation n'efface pas les droits. Consulter une page publique pour répondre ponctuellement est l'usage normal du skill. Ne déclare jamais une conformité juridique.
 
 ## Méthode courte
 

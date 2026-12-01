@@ -16,7 +16,7 @@ Ce que fait la méthode :
 - **Elle respecte les droits.** Une source publique n'est pas une licence. La réutilisation est décidée sans autorisation implicite, et la méthode ne déclare jamais une conformité juridique.
 - **Elle protège la faune.** Aucun emplacement sensible n'est divulgué, et aucun conseil de dérangement n'est donné.
 
-Le skill ne contient ni base de données, ni script obligatoire, ni compte, ni serveur. Il utilise les capacités de l'environnement qui l'exécute (recherche, lecture de pages, lecture d'images). Quand l'une d'elles manque, il le dit.
+Le skill ne contient ni base de données, ni script obligatoire, ni compte, ni serveur, et ne fournit lui-même aucune collecte ni aucun stockage. Il utilise les capacités de l'environnement qui l'exécute (recherche, lecture de pages, lecture d'images). Cet environnement, par exemple le service d'IA, peut conserver ou journaliser des échanges selon ses propres conditions : le skill ne peut pas le garantir. Quand une capacité manque, il le dit.
 
 ## Installer
 

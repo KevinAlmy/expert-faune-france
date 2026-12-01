@@ -1,5 +1,7 @@
 # Analyse juridique critique du skill — 1er décembre 2026
 
+> **Document historique.** Certaines conclusions sont remplacées par la révision du 1er décembre 2026 (`docs/bilans/revision-2026-12-01.md`), notamment Légifrance, Plazi, PatriNat, les jeux de traits et Catalogue of Life. Les résultats ci-dessous sont conservés tels qu'obtenus à leur date.
+
 **Nature du document.** Revue critique de **mon propre travail** : j'ai rédigé le skill et ses règles. Ce n'est **pas un audit indépendant**, ni un avis juridique. Aucune conclusion de « conformité » ou d'« absence de risque » n'en découle. Les règles du skill n'ont **pas** été modifiées : ce document propose des corrections.
 
 ## 1. Commit et périmètre examinés

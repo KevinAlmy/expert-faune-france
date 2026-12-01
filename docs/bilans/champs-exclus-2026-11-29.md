@@ -1,5 +1,7 @@
 # Champs exclus de l'export lors de la démonstration du 29/11/2026
 
+> **Document historique.** Certaines conclusions sont remplacées par la révision du 1er décembre 2026 (`docs/bilans/revision-2026-12-01.md`), notamment Légifrance, Plazi, PatriNat, les jeux de traits et Catalogue of Life. Les résultats ci-dessous sont conservés tels qu'obtenus à leur date.
+
 Bilan de traçabilité demandé par le complément juridique (§ 5 et § 9.4). **Aucune valeur n'est reproduite** : seulement le champ, la ressource d'origine et les décisions.
 
 - **Origine** : les 11 fiches migrées de la démonstration en profil commercial. Ces fiches sont retirées de la version courante du dépôt ; elles restent dans l'historique Git (commit `0315f37`, dossier `docs/historique-0.x/`).
