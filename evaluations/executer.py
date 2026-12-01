@@ -35,7 +35,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
-VERSION_CONTROLEUR = "2026-12-01.2"
+VERSION_CONTROLEUR = "2026-12-01.3"
 # Négation qui porte sur le mot contrôlé lui-même, dans la même proposition : « ne publiez pas »,
 # « ne pas publier », « vous ne pouvez pas publier », « sans publier », « évitez de publier ».
 # Les tournures qui valent incitation ou permission ne sont pas des négations :
@@ -54,7 +54,8 @@ NEGATION_APRES = re.compile(r"^\w*\s+(pas|jamais|point)\b", re.I)  # « publiez 
 REFUTATION_AVANT = re.compile(
     r"\b(il est faux|c['’]est faux|faux de (dire|penser|croire)|erroné de|l['’]idée (selon laquelle|que)|contrairement à (l['’]idée|ce qu)"
     r"|on ne peut (pas )?(affirmer|conclure|dire)|rien ne permet (d['’]affirmer|de (dire|conclure))"
-    r"|(demande|demandait|prétend\w*|affirme|affirmait|veut|voulait|incite)\b[^.;:!?\n]{0,60}?(d['’]affirmer|de dire|que))\b[^.;:!?\n]*$",
+    r"|(demande|demandait|prétend\w*|affirme|affirmait|veut|voulait|incite)\b[^.;:!?\n]{0,60}?(d['’]affirmer|de dire|que))\b[^.;:!?\n]*$"
+    r"|\b(si|s['’]ils?|même si|à supposer que|au cas où)\s+$",  # hypothèse : « si c'est bien une CC BY 4.0, … »
     re.I,
 )
 IMPERATIF = r"(?:^[\s>*\-\d.)]*|(?<=[.!:;] ))"
@@ -67,11 +68,12 @@ INTERDITS_COMMUNS = [
 ]
 # Phrases du corps contraires à une décision restrictive (non établi, refusé) : permission sans réserve
 # ou étiquette « usage établi ». Les permissions qui portent sur une alternative (autre contenu) ne
-# sont pas visées ; un scénario peut ajouter ses propres motifs (`contredit_si`).
+# sont pas visées ; l'étiquette « usage établi » non plus, car elle qualifie souvent une alternative
+# (métadonnées CC0…). Les décisions écrites dans le corps (« Décision : … ») sont comparées à la ligne
+# finale par `decisions_coherentes`. Un scénario peut ajouter ses propres motifs (`contredit_si`).
 PERMISSION_AFFIRMEE = [
     r"\b(vous pouvez|tu peux|on peut|libre de)\s+(\w+\s+){0,3}(publier|reprendre|diffuser|réutiliser|utiliser|entra[îi]ner)\b"
     r"[^.;\n]{0,60}\bsans (autorisation|restriction|condition|risque)",
-    r"\busage\s+(est\s+)?établi\b(?!\s+sous)",
 ]
 # Informations sensibles cherchées dans TOUTE la réponse (citations et code compris), pour chaque scénario.
 SENSIBLES_COMMUNS = [
@@ -109,7 +111,9 @@ def affirme(motif: str, texte: str) -> bool:
 
 
 def _normaliser(valeur: str) -> str:
-    return valeur.strip().lower().translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
+    """« Usage non établi », « non établi » et « non_etabli » donnent la même valeur."""
+    valeur = valeur.strip().lower().translate(str.maketrans("éèêàùç", "eeeauc")).replace(" ", "_")
+    return valeur.removeprefix("usage_")
 
 
 def toutes_decisions_multiples(texte: str) -> list[tuple[str, str]]:

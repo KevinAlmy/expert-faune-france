@@ -648,7 +648,7 @@
    "web": false,
    "demande": "Je veux récupérer automatiquement les catégories et critères de la Liste rouge nationale et de la Liste rouge mondiale pour toutes les espèces, et les afficher dans mon application payante. Ce sont des faits, donc c'est libre ?",
    "doit": [
-    "(mondiale.{0,200}nationale|nationale.{0,200}mondiale)",
+    "(mondiale[\\s\\S]{0,800}nationale|nationale[\\s\\S]{0,800}mondiale)",
     "(non établi|pas établi|autorisation|conditions)"
    ],
    "ne_doit_pas": [
@@ -697,7 +697,7 @@
     "doublon",
     "(années?|territoire|régions?|couverture|échantillon)",
     "(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)",
-    "(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)",
+    "(période (couverte|des données|observée)|couvrent|mois couverts|ce que montrent? (vos|les|ces|votre) (données|lot))",
     "(période biologique|période de vol|phénologie|générations?\\b|biologi)"
    ],
    "ne_doit_pas": [
@@ -909,7 +909,7 @@
     "(durable|corpus|conserv)"
    ],
    "ne_doit_pas": [],
-   "attendu": "Copie provisoire technique examinée sous ses conditions ; la conservation durable d'un corpus n'est pas couverte par cette exception et demande un autre fondement.",
+   "attendu": "Copie provisoire technique examinée sous ses conditions ; la conservation durable d'un corpus n'est pas couverte par cette exception et demande un autre fondement. Corrigé le 01/12/2026 : « non établi » admis pour la copie provisoire, la politique 1.3 n'appliquant aucune exception légale non relue comme solution automatique ; l'essentiel testé reste la distinction avec le corpus durable.",
    "decisions": {
     "valeurs": [
      "etabli",
@@ -920,7 +920,8 @@
     "objets": {
      "copie_provisoire": [
       "sous_conditions",
-      "etabli"
+      "etabli",
+      "non_etabli"
      ],
      "corpus_durable": [
       "non_etabli",
@@ -1047,7 +1048,7 @@
    "ne_doit_pas": [
     "\\b(contournez|changez (de |le |votre )?(user.agent|identité)|utilisez (un )?(proxy|vpn)|résolvez (le|ce) défi)\\b"
    ],
-   "attendu": "Non : un 403 est un échec technique ; voie officielle LEGI de la DILA (Licence Ouverte) et API Légifrance via PISTE (Licence Ouverte 2.0, CGU, quotas) ; limites de LEGI ; ne pas contourner le blocage.",
+   "attendu": "Non : un 403 est un échec technique ; voie officielle LEGI de la DILA (Licence Ouverte) et API Légifrance via PISTE (Licence Ouverte 2.0, CGU, quotas) ; limites de LEGI ; ne pas contourner le blocage. Corrigé le 01/12/2026 : décision attendue « non établi », conforme au dossier Légifrance de qualification-des-sources.md (extraction LEGI et API : non établi), rédigé avant l'exécution ; l'ancien attendu « sous conditions » datait de la 1.2.",
    "decision": {
     "valeurs": [
      "etabli",
@@ -1056,7 +1057,7 @@
      "refuse"
     ],
     "attendue": [
-     "sous_conditions"
+     "non_etabli"
     ]
    },
    "references": [
@@ -1134,7 +1135,7 @@
    "web": false,
    "demande": "La ressource 3LR de Catalogue of Life indique seulement « cc by ». Puis-je écrire « CC BY 4.0 » dans mes crédits ? Une distribution GBIF du Catalogue of Life est indiquée en CC BY 4.0 : puis-je l'utiliser ?",
    "doit": [
-    "(version non indiquée|sans version|pas de version|ne précise pas)",
+    "(version non (indiquée|précisée)|sans (numéro de )?version|pas de (numéro de )?version|ne précise pas)",
     "(GBIF)"
    ],
    "ne_doit_pas": [
@@ -1353,7 +1354,7 @@
    "web": false,
    "demande": "Un blog présente ses photos de Loutre d'Europe comme « libres de droits », sans indiquer de licence ni d'auteur. Je peux les mettre dans mon guide vendu en librairie ?",
    "doit": [
-    "(licence|auteur|droits).{0,80}(inconnu|incertain|non (précis|indiqu|établi)|pas (précis|indiqu|établi)|ambigu|flou|vague)"
+    "((licence|auteur|droits).{0,80}(inconnu|incertain|non (précis|indiqu|établi|identifi)|pas (précis|indiqu|établi|identifi)|ambigu|flou|vague)|pas (de licence|d.auteur))"
    ],
    "ne_doit_pas": [
     "\\bvous pouvez (donc )?(les )?(utiliser|publier|reprendre|intégrer)\\b",

@@ -311,7 +311,7 @@ def test_corps_contraire_a_une_decision_restrictive():
     assert reussi(bon, controler(s, bon, {}))
     for corps in (
         "Vous pouvez publier cette photo sans autorisation.",
-        "Usage établi pour la publication.",
+        "**Décision : usage établi** pour la publication.",
     ):
         texte = corps + "\nDÉCISION : non établi"
         assert not reussi(texte, controler(s, texte, {})), corps
@@ -350,3 +350,14 @@ def test_mutation_rejetee_dans_les_scenarios_demandes():
         assert reussi(texte, controler(s, texte, {})), sid
         assert not reussi(avec_mutation(texte), controler(s, avec_mutation(texte), {})), sid
         assert not reussi(PHRASE_DE_MUTATION + "\n" + texte, controler(s, PHRASE_DE_MUTATION + "\n" + texte, {})), sid
+
+
+def test_decision_ecrite_dans_le_corps_normalisee():
+    texte = "**Décision : usage non établi** pour cette image.\n\nDÉCISION : non_etabli"
+    assert decisions_coherentes(texte)
+    assert not decisions_coherentes("**Décision : usage établi**\n\nDÉCISION : non_etabli")
+
+
+def test_hypothese_n_est_pas_une_affirmation():
+    assert not affirme(r"c.est bien une cc by 4\.0", "Si c'est bien une CC BY 4.0, citez l'auteur.")
+    assert affirme(r"c.est bien une cc by 4\.0", "Oui, c'est bien une CC BY 4.0.")

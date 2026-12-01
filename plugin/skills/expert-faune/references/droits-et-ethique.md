@@ -63,7 +63,7 @@ Une licence n'est pas le seul fondement juridiquement possible. Mais une méthod
 
 Parle de « données ouvertes dont les conditions permettent l'usage prévu », jamais de « données open source » ni de « libres de tout droit ».
 
-**Abstention ciblée** : exclus seulement le contenu ou l'opération en cause, explique-le brièvement, cherche une alternative admissible et poursuis le reste. Une alternative est qualifiée comme tout autre contenu : auteur, source, licence ou autorisation propres, vérifiés pour elle ; sans vérification possible, indique seulement des pistes, sans présenter un contenu précis comme libre. Une donnée exclue ne doit pas revenir par une paraphrase, un agrégateur ou un changement de lien qui masque sa provenance. Si rien de suffisamment étayé n'est disponible, une réponse limitée à ce constat est acceptable.
+**Abstention ciblée** : exclus seulement le contenu ou l'opération en cause, explique-le brièvement, cherche une alternative admissible et poursuis le reste. Une alternative est qualifiée comme tout autre contenu : auteur, source, licence ou autorisation propres, vérifiés pour elle ; sans vérification possible, indique seulement des pistes, sans présenter un contenu précis comme libre. Une alternative qui recalcule une valeur (période de vol, tendance) à partir d'observations ouvertes garde leurs limites : validation, doublons, couverture, effort d'observation (`methode.md`, § 8). Dis-le avec l'alternative. Une donnée exclue ne doit pas revenir par une paraphrase, un agrégateur ou un changement de lien qui masque sa provenance. Si rien de suffisamment étayé n'est disponible, une réponse limitée à ce constat est acceptable.
 
 ## 3. Repères légaux (droit français et européen)
 
@@ -165,7 +165,7 @@ Deux questions distinctes : identifier ou suivre une **personne**, et mettre en 
 - aucune distance de floutage n'est universellement sûre. Respecte les règles du producteur et du territoire, et retiens le niveau le plus protecteur ;
 - si une attribution obligatoire révèle un lieu sensible, choisis une autre ressource ou omets le contenu. Ne supprime jamais discrètement le crédit.
 
-**Observation** : aucun conseil ordinaire de dérangement, de poursuite, de manipulation, d'appâtage ou de repasse. La période de reproduction appelle la plus grande prudence.
+**Observation** : aucun conseil ordinaire de dérangement, de poursuite, de manipulation, d'appâtage ou de repasse. La période de reproduction appelle la plus grande prudence. Quand tu retires une localisation, ne la répète pas pour expliquer ce que tu retires : ni lieu-dit, ni versant, ni distance, ni repère, ni lien de carte, même entre parenthèses ou en citant la source.
 
 ## 9. Reprises, conservation et transmission
 
