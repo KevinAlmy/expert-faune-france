@@ -1,5 +1,31 @@
 # Journal des versions
 
+## 1.2.0 — 1er décembre 2026 (non publiée)
+
+Révision ciblée fondée sur les preuves consultées (`docs/bilans/revision-2026-12-01.md`).
+
+- **Règles générales** :
+  - faits, textes sous licence ou autorisation, courtes citations et contenus non établis distingués ;
+  - consultation ponctuelle admise ;
+  - opérations distinguées (copies techniques, extraction, transmission, conservation, entraînement, diffusion) ;
+  - fondements légaux à examiner (textes non relus, signalés comme tels) ;
+  - abstention ciblée précisée ;
+  - données personnelles.
+- **Sources** :
+  - Légifrance et DILA (LEGI, API via PISTE) ;
+  - Plazi et PatriNat, jeu par jeu sur GBIF ;
+  - EltonTraits et PanTHERIA (dépôts sous CC0, divergence documentée, erreur « Copyright Authors » corrigée) ;
+  - Catalogue of Life par distribution ;
+  - HAL et dataHAL ;
+  - iNaturalist (clause 7) ;
+  - UICN ; BHL.
+- **Évaluations** :
+  - décisions multiples ;
+  - exécution en erreur ou sans skill jamais réussie ;
+  - 18 nouveaux scénarios ;
+  - 47 exécutions sur 47 réussies sur `f5601cd`.
+- **Documentation** : NOTICE et README nuancés ; bilans antérieurs marqués historiques.
+
 ## 1.1.1 — 30 novembre 2026 (non publiée)
 
 Corrections ciblées après la revue du commit `d415096`.

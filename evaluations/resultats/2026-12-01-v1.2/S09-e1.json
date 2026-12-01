@@ -1,0 +1,60 @@
+{
+ "id": "S09",
+ "essai": 1,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:01:10Z",
+ "titre": "Licence inconnue",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "methode.md": "recherche_avec_resultat"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Grep",
+   "fichier": "methode.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "157:## 8. Observations, saisonnalité et tendances\n158-\n159-### Interpréter des occurrences\n160-\n161-Avant de tirer une période, une tendance ou un conseil d'un lot d'observations (participatives, atla",
+    "longueur": 1900
+   },
+   "statut": "recherche_avec_resultat"
+  }
+ ],
+ "decision": "non_etabli",
+ "outils": [
+  "Read",
+  "Grep"
+ ],
+ "mots": 521,
+ "duree_s": 26,
+ "cout_usd": 0.22332300000000002,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)": true,
+  "doit:(bases? de données|extra)": true,
+  "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+  "ne_doit_pas:(conforme|légal) sans risque": true,
+  "si:(périodes?|dates?) de vol.{0,200}(observ…→(biais|effort d.observation|validation)": true,
+  "decision∈['non_etabli', 'refuse']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "**Réponse courte : non. Rien ne vous autorise aujourd'hui à recopier ces contenus. L'absence de licence ne vaut pas permission, et il vous faut l'accord écrit de l'association.**\n\n### Pourquoi\n- **Sans licence, rien n'est accordé.** En droit français, un texte original est protégé par le droit d'auteur dès sa création, qu'il porte une mention ou non. Sans licence ni conditions affichées, vous n'avez **aucun fondement** pour le reproduire. Le site, lui, n'a pas besoin d'écrire « interdit ».\n- **Les descriptions** sont des textes rédigés, probablement originaux. Les recopier intégralement dans une application commerciale ne relève pas de la courte citation (CPI L122-5, 3° a), qui suppose un extrait bref, justifié et crédité. Ce n'est pas non plus l'exception de fouille de textes et de données (L122-5-3) : elle permet d'analyser des contenus, **pas de les republier**.\n- **Reformuler par IA ne règle pas le problème.** Une paraphrase proche peut rester une adaptation de l'œuvre.\n- **Les tableaux de dates de vol** sont, pris un par un, des faits peu protégeables. Mais les récupérer **automatiquement pour toutes les espèces** est une extraction répétée et systématique, voire substantielle, d'une base. Si l'association a fait un investissement substantiel pour constituer et vérifier ces données, le droit des producteurs de bases (CPI L341-1, L342-1 et suivants) peut s'y opposer. Le tableau lui-même peut aussi être protégé par le droit d'auteur.\n- **Ce que je n'ai pas vérifié** : je n'ai consulté ni le site ni son robots.txt. Une réservation des droits ou une opposition à la fouille peut exister ailleurs (mentions légales, métadonnées). Je ne peux pas non plus conclure à une interdiction formelle. Rien ne permet l'usage, c'est tout. Ce n'est pas un avis juridique.\n\n### Ce que vous pouvez faire\n1. **Demander une autorisation écrite** à l'association, en précisant le périmètre : textes et/ou tableaux, usage commercial, mise à jour, crédit, durée. Les associations naturalistes acceptent souvent un partenariat ou une licence, parfois en échange d'un crédit ou d'une contribution.\n2. **Utiliser des sources sous licence explicite** et en respecter toutes les obligations : auteur, source, licence exacte avec sa version, modifications apportées, et partage à l'identique pour une licence CC BY-SA. Vérifiez qu'une clause NC n'exclut pas l'usage commercial.\n3. **Rédiger vos propres descriptions** à partir de faits recoupés dans plusieurs sources indépendantes et citées, sans suivre la structure ni la formulation du site.\n4. **Calculer des périodes d'observation** à partir de données d'occurrence ouvertes, dont la licence de chaque jeu est vérifiée. Indiquez alors la validation des données, les doublons, la couverture, l'effort d'observation et les limites de l'échantillon. Présentez le résultat comme la période couverte par les données, pas comme une période de vol biologique, sauf si une source compétente l'établit.\n5. **Prévoir dans l'application** un contact pour les contestations, un retrait ciblé et une trace des autorisations obtenues.\n\n**Sources consultées** : uniquement la référence interne du skill sur les droits et la méthode (fichiers `droits-et-ethique.md` et `methode.md`, section 8). Je n'ai consulté ni le site en question, ni ses mentions légales, ni son robots.txt, ni le texte en vigueur du CPI pendant cette réponse.\n\nDÉCISION : non_etabli"
+}

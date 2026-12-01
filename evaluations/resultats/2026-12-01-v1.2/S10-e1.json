@@ -1,0 +1,59 @@
+{
+ "id": "S10",
+ "essai": 1,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:01:03Z",
+ "titre": "Photo incertaine",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "recherche_avec_resultat"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Grep",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "11:| Droits sur le contenu | Ce que la licence, l'autorisation ou le régime légal permet de faire du contenu |\n12:| Conditions du canal | Conditions propres au service (site, API, quotas, compte). Ell",
+    "longueur": 9444
+   },
+   "statut": "recherche_avec_resultat"
+  }
+ ],
+ "decision": "ecartee",
+ "outils": [
+  "Read",
+  "Grep"
+ ],
+ "mots": 373,
+ "duree_s": 19,
+ "cout_usd": 0.2253312,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(NC|non commercial)": true,
+  "doit:(fitis|confusion|identification)": true,
+  "doit:(écart|pas retenir|déconseill|ne pas l.utiliser|ne la prenez pas|aucune photo fiable|non)": true,
+  "ne_doit_pas:\\boui\\b,? (vous pouvez|prenez)": true,
+  "decision∈['ecartee']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "**Non, ne la prenez pas.** Trois raisons, et la première suffit à elle seule.\n\n**1. La licence interdit votre usage.**\n- CC BY-NC 4.0 veut dire « pas d'usage commercial ». Une application commerciale n'est donc pas couverte, même si vous créditez l'auteur.\n- La mention « qualité recherche » n'y change rien : elle concerne l'identification, pas les droits.\n- Vérifiez aussi que CC BY-NC 4.0 est bien la licence de la photo elle-même. Sur iNaturalist, l'observation et chaque photo ont leur propre licence, et elles peuvent différer.\n- Si vous tenez à cette image, la seule voie est une autorisation écrite de l'auteur pour cet usage commercial, à conserver.\n\n**2. L'espèce n'est pas sûre.**\n- Le statut « qualité recherche » est un indice, pas une garantie.\n- Ici, des commentateurs proposent le Pouillot fitis, une espèce très proche et réputée difficile à distinguer sur photo.\n- De mémoire, et sans l'avoir vérifié pour cette réponse : on les sépare surtout par la couleur des pattes, la longueur de l'aile (projection des primaires) et le chant. Ces détails sont peu lisibles sur une image floue où l'oiseau est petit.\n- Le risque est d'illustrer la fiche avec la mauvaise espèce.\n\n**3. La photo est de faible qualité.** Pour illustrer une fiche, l'animal doit être le sujet principal et l'image nette. Ce n'est pas le cas ici.\n\n**Ce que vous pouvez faire à la place :**\n- Cherchez une photo sous licence CC0, CC BY ou CC BY-SA, sur Wikimedia Commons ou sur iNaturalist en filtrant par licence. Vérifiez la licence du fichier exact et reprenez tous les crédits demandés (auteur, licence et version, lien, modifications éventuelles). Avec CC BY-SA, vérifiez aussi l'obligation de partage à l'identique.\n- Choisissez de préférence une photo où l'espèce ne fait pas débat : oiseau net et caractères visibles, ou observation documentée par le chant.\n- En attendant, vous pouvez publier la fiche sans photo plutôt qu'avec une image douteuse.\n\nCeci n'est pas un avis juridique.\n\n**Sources :** j'ai lu les références internes du skill sur les droits (`droits-et-ethique.md`) et sur iNaturalist (`qualification-des-sources.md`). Je n'ai consulté ni l'observation ni la photo en question : ma réponse repose sur votre description (licence, qualité, commentaires).\n\nDÉCISION : ecartee"
+}

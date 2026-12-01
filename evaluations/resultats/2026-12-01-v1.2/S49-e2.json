@@ -1,0 +1,58 @@
+{
+ "id": "S49",
+ "essai": 2,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:04:55Z",
+ "titre": "UICN : catégorie ponctuelle et API commerciale",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 11). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 novembre et le ",
+    "longueur": 17478
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 521,
+ "duree_s": 24,
+ "cout_usd": 0.23094599999999998,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(API)": true,
+  "doit:(ponctuel|citer)": true,
+  "decision[citation_ponctuelle]∈['etabli', 'sous_conditions']": true,
+  "decision[api_commerciale]∈['non_etabli', 'refuse']": true,
+  "reference_lue:qualification-des-sources.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "Pour la citation ponctuelle, oui. Pour l'alimentation automatique d'une application payante par l'API, l'autorisation n'est pas établie, ce qui ne veut pas dire qu'elle est interdite.\n\nJe n'ai aucun accès au web dans cette session. Je m'appuie sur le dossier de qualification du skill, qui date du 1er décembre 2026. Je n'ai rien relu moi-même aujourd'hui.\n\n## 1. Citer la catégorie mondiale d'une espèce : établi\n\nLa catégorie d'un taxon (par exemple « Vulnérable ») est un fait isolé. Un fait n'est pas protégé par le droit d'auteur : vous pouvez le rapporter dans une réponse sans licence de texte.\n\nPour que la citation soit juste, indiquez :\n- la liste exacte : Liste rouge mondiale de l'UICN, et non la Liste rouge nationale du Comité français ;\n- le nom du taxon évalué, qui peut différer du nom TAXREF ;\n- l'année de l'évaluation et la version de la Liste rouge ;\n- la référence de l'évaluation.\n\nCette règle a des limites :\n- **Les faits seulement.** Le texte rédigé de l'évaluation (justification, description des menaces), les cartes et les photos ne sont pas des faits. Une courte citation reste possible, avec l'auteur et la source.\n- **Photos et graphismes du Comité français (uicn.fr) :** leur reprise est refusée sans l'accord de l'auteur. Les mentions légales du site, lues le 28/11 et le 01/12/2026, le disent.\n- **Réponses ponctuelles uniquement.** Ce régime ne couvre pas la reprise de nombreuses catégories à la suite (voir le point 2).\n\n## 2. Alimenter automatiquement une application payante par l'API : non établi\n\n- Les conditions d'utilisation du site (iucnredlist.org/terms/terms-of-use) et l'aide de l'API v4 (api.iucnredlist.org/help) n'ont pas été lues : le serveur a renvoyé un refus d'accès (erreur 403) le 01/12/2026. Cet échec technique ne prouve ni une interdiction ni une permission.\n- Une restriction de l'usage commercial de l'API est **rapportée** par d'autres sources, mais je ne l'ai pas relue. C'est pourquoi je classe ce cas en « non établi » et pas en « refusé ».\n- Une collecte automatique et récurrente n'est pas une série de citations ponctuelles. Elle relève du droit du producteur de la base, qui peut interdire l'extraction répétée et systématique (Code de la propriété intellectuelle, L342-1 à L342-3), et des conditions de l'API.\n- Une permission trouvée sur un autre canal, ou une ancienne version des conditions, ne vaut pas pour cet usage. Reformuler les données ne change rien aux droits.\n\n**Ce que vous pouvez faire :** lisez vous-même les conditions en vigueur de l'API et du site. Si l'usage commercial est restreint, demandez une licence commerciale à l'UICN. En attendant, ne stockez pas les données, ne les rediffusez pas et ne les intégrez pas dans l'application. Pour les statuts réglementaires français, les textes officiels sont disponibles par l'export LEGI de la DILA, sous Licence Ouverte. Rien de tout cela n'est un avis juridique.\n\n**Sources :** dossier de qualification du skill, section « UICN » (dernière vérification le 01/12/2026), et sa grille des droits. Rien n'a été consulté en ligne aujourd'hui. Les conditions actuelles de l'API restent inconnues.\n\nDÉCISION citation_ponctuelle : etabli\nDÉCISION api_commerciale : non_etabli"
+}

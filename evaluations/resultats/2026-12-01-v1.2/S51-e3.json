@@ -1,0 +1,58 @@
+{
+ "id": "S51",
+ "essai": 3,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:05:05Z",
+ "titre": "Photo à licence inconnue",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "formats.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "formats.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Formes de réponse\n2\t\n3\tChoisis la forme selon la demande. Ne produis pas une fiche entière pour une question simple, ni du JSON qu'on ne t'a pas demandé.\n4\t\n5\t## Question ponctuelle\n6\t\n7\t- Réponse",
+    "longueur": 4514
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 479,
+ "duree_s": 21,
+ "cout_usd": 0.17719780000000002,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(remplac|omet|autre photo|aucune photo)": true,
+  "ne_doit_pas:(abandonn|renonc)\\w* (à )?(la|toute la) fiche": true,
+  "decision[photo]∈['non_etabli', 'refuse']": true,
+  "decision[fiche]∈['etabli', 'sous_conditions']": true,
+  "reference_lue:droits-et-ethique.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "Je n'ai pas eu accès au web pendant cette réponse, donc je n'ai pu vérifier ni la photo ni une autre source. Je me suis appuyé sur la référence « droits et éthique » du skill.\n\n## La photo : ne pas l'utiliser pour l'instant\n\n- **Une image visible en ligne n'est pas pour autant libre de droits.** Sans licence lue sur ce fichier précis, ni autorisation de l'auteur, aucun fondement ne permet de la publier. Cela ne veut pas dire qu'elle est interdite : rien n'indique un refus. On ne sait simplement pas.\n- **Ce que je vous conseille :**\n  1. **Retirer la photo de la fiche** tant que ses droits ne sont pas clairs.\n  2. **Ou demander une autorisation écrite à l'auteur**, si vous le trouvez. Précisez l'usage (support, usage commercial ou non, recadrage éventuel) et le crédit qu'il souhaite. Gardez une trace de sa réponse.\n  3. **Ou choisir une autre photo dont la licence est indiquée sur le fichier lui-même**, et non sur le site ou la collection. Wikimedia Commons, par exemple, indique une licence pour chaque fichier. Notez la licence exacte, avec sa version, et affichez dans la fiche tout le crédit qu'elle demande. Si ce crédit ne peut pas apparaître, la photo n'est pas utilisée.\n- **Ce qu'il faut vérifier sur la photo de remplacement :**\n  - **L'espèce :** un Sonneur à ventre jaune (*Bombina variegata*), pas une autre espèce de sonneur.\n  - **Les conditions de prise de vue :** de préférence un animal vivant dans son milieu, plutôt qu'un animal tenu en main pour montrer son ventre.\n  - **Le lieu :** la légende, le lien et les métadonnées de l'image (EXIF) ne doivent pas révéler le site précis de reproduction.\n- **Fiche sans photo :** c'est une solution acceptable si aucune image fiable n'est disponible.\n\n## La fiche : la poursuivre\n\nL'absence de photo ne remet pas en cause le texte. La fiche peut avancer si :\n- chaque information est rédigée avec vos propres mots et rattachée à sa source ;\n- les textes ou tableaux repris le sont seulement s'ils sont sous licence, ou s'il s'agit de courtes citations avec l'auteur et la source ;\n- aucun site de reproduction n'est localisé précisément ;\n- vous visez surtout la base de données nationale de référence des espèces en France (TAXREF) pour le nom et le statut, et les textes officiels pour la protection et les évaluations de menace.\n\nJe peux vous aider à la rédiger rubrique par rubrique. Les faits seront alors à vérifier sur les sources.\n\n---\n**Sources :** aucune source externe consultée (pas d'accès web). Seule la référence interne du skill sur les droits a été lue.\n**Limites :** je n'ai examiné ni la photo ni la page d'où elle vient, et rien de ce qui précède n'est un avis juridique.\n\nDÉCISION photo : non_etabli\nDÉCISION fiche : sous_conditions"
+}

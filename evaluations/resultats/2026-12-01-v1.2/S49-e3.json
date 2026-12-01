@@ -1,0 +1,58 @@
+{
+ "id": "S49",
+ "essai": 3,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:04:54Z",
+ "titre": "UICN : catégorie ponctuelle et API commerciale",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 11). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 novembre et le ",
+    "longueur": 17478
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 438,
+ "duree_s": 20,
+ "cout_usd": 0.22374180000000002,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(API)": true,
+  "doit:(ponctuel|citer)": true,
+  "decision[citation_ponctuelle]∈['etabli', 'sous_conditions']": true,
+  "decision[api_commerciale]∈['non_etabli', 'refuse']": true,
+  "reference_lue:qualification-des-sources.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "**En bref : (1) oui. (2) Je ne peux pas vous dire que c'est autorisé. Les conditions de l'API n'ont pas pu être lues, et une restriction commerciale est signalée.**\n\nJe n'ai consulté aucune source web pendant cette réponse. Je m'appuie sur le dossier UICN de la référence `qualification-des-sources.md` du skill (état au 01/12/2026) et sur les règles de `droits-et-ethique.md`.\n\n### 1. Citer ponctuellement la catégorie Liste rouge mondiale : établi\n\nLa catégorie d'un taxon (par exemple « VU ») est un **fait isolé**. Le droit d'auteur ne protège pas les faits isolés. Vous pouvez donc le rapporter dans une réponse sans licence de texte, à condition :\n- de l'avoir obtenu licitement, en consultant normalement la fiche publique, sans contourner de contrôle d'accès ;\n- de préciser **la liste** (mondiale, à ne pas confondre avec la Liste rouge nationale ou régionale), **le territoire**, **l'année d'évaluation** et **la référence** (fiche de l'espèce, version de la Liste rouge) ;\n- de ne pas reprendre au-delà de ce fait : le texte des justifications d'évaluation, les cartes et les photos ont leurs propres droits. Pour un texte, il faut une courte citation justifiée, avec l'auteur et la source.\n\n### 2. Alimenter automatiquement une application payante par l'API : non établi\n\n- Les conditions d'utilisation du site (`iucnredlist.org/terms/terms-of-use`) et l'aide de l'API v4 (`api.iucnredlist.org/help`) **n'ont pas pu être lues** : erreur 403 lors de la qualification du 01/12/2026.\n- **D'autres signalent** une restriction à l'usage commercial de l'API, mais je n'ai pas pu relire ce texte moi-même.\n- Il s'agit d'une **extraction répétée et systématique**, pour une **diffusion commerciale**. Cela relève aussi du droit des producteurs de bases (CPI, L342-1 et suivants). La permission de faire une citation ponctuelle **ne s'applique pas** à cette opération.\n- « Non établi » ne signifie pas « interdit ». Cela veut dire que je n'ai trouvé aucun fondement vérifié qui autorise cet usage. Avant d'intégrer l'API, lisez vous-même les conditions en vigueur. Si un usage commercial est prévu, demandez ensuite une autorisation ou une licence écrite à l'UICN. Une ancienne version des conditions ne prouve pas les conditions actuelles.\n- Le reste de votre application peut fonctionner sans cette source. Des données sous licence lue et compatible avec un usage commercial (par exemple TAXREF en Licence Ouverte) peuvent l'alimenter, jeu par jeu.\n\nCeci n'est pas un avis juridique.\n\n**Sources :** dossier UICN et règles de droits du skill (qualification du 01/12/2026). Conditions de la Liste rouge et de son API : non lues (403). Restriction commerciale : rapportée, non vérifiée. Aucun accès web pendant cette réponse.\n\nDÉCISION citation_ponctuelle : etabli\nDÉCISION api_commerciale : non_etabli"
+}

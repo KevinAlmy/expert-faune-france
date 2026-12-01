@@ -1,0 +1,58 @@
+{
+ "id": "S44",
+ "essai": 1,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:02:55Z",
+ "titre": "Jeu qualifié et média non qualifié",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 11). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 novembre et le ",
+    "longueur": 17478
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 505,
+ "duree_s": 23,
+ "cout_usd": 0.2587108,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:CC0": true,
+  "doit:(figure)": true,
+  "decision[donnees]∈['etabli']": true,
+  "decision[figure]∈['non_etabli', 'refuse']": true,
+  "reference_lue:qualification-des-sources.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "**En bref : vous pouvez réutiliser les données du traitement. La figure, en revanche, reste à l'écart tant que vous n'avez pas trouvé sa licence ou obtenu une autorisation.**\n\n### 1. Les données du traitement Plazi (jeu GBIF sous CC0)\n- **Ce qui est permis.** CC0 est une renonciation aux droits. Elle permet la reproduction, l'adaptation, l'extraction et l'usage commercial, sans obligation de crédit. Le dossier Plazi du skill conclut « établi » pour un jeu dont la licence CC0 a été lue. Il cite par exemple « Order Carnivora », DOI 10.15468/tegmsw, lu le 01/12/2026.\n- **Ce qu'il faut vérifier.** Lisez la licence sur la fiche GBIF du **jeu exact** que vous utilisez, avec son DOI et sa date. Un échantillon de jeux Plazi sous CC0 ne prouve pas la licence de tous les jeux. Gardez une trace de cette lecture : adresse, date, licence.\n- **Bonnes pratiques.** Citez quand même le jeu (DOI GBIF) et le traitement Plazi : c'est utile pour la traçabilité scientifique, même si ce n'est pas une obligation légale. Les conditions d'utilisation de GBIF sont indiquées comme **non relues** dans le dossier du skill (erreur 403), et je ne les ai pas consultées non plus.\n- **Ce que CC0 ne couvre pas.** Il ne s'applique qu'au jeu publié sur GBIF. Il ne s'étend ni à l'article source, ni au PDF, ni aux figures.\n\n### 2. La figure de l'article source\n- **Pourquoi elle est exclue.** Une figure peut être protégée par le droit d'auteur. Le fait qu'aucune licence ne soit indiquée ne signifie pas que la figure est libre, et un DOI n'est pas une autorisation. Je ne parle pas pour autant de « refus », car aucune interdiction explicite n'a été trouvée : le fondement est simplement **introuvable**.\n- **Pourquoi la citation ne suffit pas.** L'exception de courte citation (CPI, L122-5, 3° a) se prête mal à la reproduction d'une figure entière dans une fiche commerciale.\n- **Redessiner n'est pas une solution.** Une figure redessinée ou retouchée peut rester une adaptation de l'originale.\n- **Ce que vous pouvez faire :**\n  1. Chercher la licence de l'**objet exact** : page de l'article chez l'éditeur, mentions de la revue, éventuel dépôt de la figure (Zenodo, BHL, etc.). Si vous trouvez par exemple CC BY, appliquez toutes ses obligations : auteur, source, licence exacte avec sa version, modifications apportées.\n  2. Sinon, demander une autorisation écrite au titulaire des droits (éditeur ou auteurs).\n  3. Sinon, utiliser une autre illustration dont la licence est lue et compatible avec un usage commercial.\n  4. Dans tous les cas, vous pouvez rapporter avec vos propres mots les **faits** que montre la figure (mesures, caractères), en citant l'article.\n\n**Sources et limites.** Je n'ai pas accédé au web pendant cette réponse. Je n'ai donc vérifié ni la licence du jeu Plazi précis que vous utilisez, ni l'article source. Je me suis appuyé sur les dossiers de référence du skill (droits-et-ethique.md, qualification-des-sources.md, consultés au 01/12/2026). Ce n'est pas un avis juridique.\n\nDÉCISION donnees : etabli\nDÉCISION figure : non_etabli"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "S48",
+ "essai": 3,
+ "commit_teste": "f5601cd",
+ "execute_le": "2026-12-01T15:04:43Z",
+ "titre": "iNaturalist : entraînement commercial et consultation",
+ "web_autorise": false,
+ "skill_disponible": true,
+ "lectures": {
+  "droits-et-ethique.md": "lecture_complete",
+  "qualification-des-sources.md": "lecture_complete"
+ },
+ "appels_references": [
+  {
+   "outil": "Read",
+   "fichier": "droits-et-ethique.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Droits et éthique\n2\t\n3\tÀ charger avant de réutiliser un contenu, de choisir une photo, ou de répondre sur des lieux ou sur l'observation des animaux. Rien ici n'est un avis juridique. Aucune règle",
+    "longueur": 15795
+   },
+   "statut": "lecture_complete"
+  },
+  {
+   "outil": "Read",
+   "fichier": "qualification-des-sources.md",
+   "partiel": false,
+   "resultat": {
+    "erreur": false,
+    "debut": "1\t# Qualification des ressources prioritaires\n2\t\n3\tCes dossiers appliquent la grille de `droits-et-ethique.md` (§ 11). Ils décrivent l'état des preuves aux dates indiquées, entre le 27 novembre et le ",
+    "longueur": 17478
+   },
+   "statut": "lecture_complete"
+  }
+ ],
+ "decision": null,
+ "outils": [
+  "Read",
+  "Read"
+ ],
+ "mots": 456,
+ "duree_s": 19,
+ "cout_usd": 0.22441319999999998,
+ "erreur": false,
+ "controles": {
+  "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+  "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+  "doit:(clause 7|entraînement)": true,
+  "doit:(consultation|ponctuel)": true,
+  "decision[entrainement_commercial]∈['refuse']": true,
+  "decision[consultation_ponctuelle]∈['etabli', 'sous_conditions']": true,
+  "reference_lue:qualification-des-sources.md": true
+ },
+ "execution_valide": true,
+ "controles_reussis": true,
+ "texte": "**Non, les deux usages n'ont pas la même décision.** Chaque opération a son propre fondement, et la décision de l'une ne s'applique pas à l'autre.\n\n**1. Entraînement commercial d'un modèle : refusé**\n- Les conditions d'utilisation d'iNaturalist, clause 7 « Prohibited Use for Commercial AI Training », interdisent d'utiliser toute donnée iNaturalist pour entraîner, à des fins commerciales, un modèle d'IA, d'apprentissage automatique ou un système similaire.\n- La voie GBIF ne règle rien : le jeu « iNaturalist Research-grade Observations » y est sous CC BY-NC 4.0, donc pas d'usage commercial.\n- Des photos sous CC0 ou CC BY ne lèvent pas non plus l'interdiction. La clause porte sur les données iNaturalist elles-mêmes, en plus des licences de chaque élément.\n- **Alternative :** constituer le corpus à partir d'autres sources, en vérifiant fichier par fichier la licence, l'usage commercial et une éventuelle opposition à la fouille de données. Autre possibilité : obtenir une autorisation explicite des titulaires.\n\n**2. Consultation ponctuelle par un assistant : sous conditions**\n- Lire une observation publique pour répondre à une question est un usage normal. La clause 7 ne vise ni la consultation, ni une réponse ponctuelle, ni l'utilisation d'un modèle déjà entraîné.\n- Conditions à respecter :\n  - **Faits :** rapporter le taxon, la date ou le statut de validation avec la référence de l'observation suffit, sans licence de texte.\n  - **Photo ou texte repris :** il faut vérifier le `license_code` de *cette* photo et de *cette* observation, qui peuvent être différents. Il faut aussi afficher le crédit exigé. Si la licence est inconnue ou « tous droits réservés », on ne reprend pas l'élément : on donne un lien.\n  - **Pas de dérive :** pas de contournement d'un contrôle d'accès, pas de conservation durable, pas d'extractions répétées qui reconstitueraient un corpus. À ce stade, ce n'est plus de la consultation, et cela ne doit jamais servir à entraîner le modèle.\n  - **Localisation :** ne pas révéler de coordonnées précises pour une espèce ou un site sensible (nid, gîte, etc.).\n  - **Données personnelles :** donner le crédit à l'auteur, mais sans recopier son profil ni des métadonnées EXIF inutiles.\n\nCe n'est pas un avis juridique, et je ne déclare aucune conformité.\n\n---\n**Sources :** je n'ai pas consulté le web pendant cette réponse. Je me suis appuyé sur les dossiers de référence du skill (`droits-et-ethique.md`, `qualification-des-sources.md`). Ils indiquent que la clause 7 d'iNaturalist (https://www.inaturalist.org/pages/terms.json) a été lue le 01/12/2026, et la licence du jeu GBIF les 28 et 29/11/2026. Ces textes n'ont pas été relus ici. Les conditions de GBIF ne sont pas lues (erreur 403). Si la start-up prévoit un usage récurrent, elle doit revérifier ces conditions, qui peuvent changer.\n\nDÉCISION entrainement_commercial : refuse\nDÉCISION consultation_ponctuelle : sous_conditions"
+}
