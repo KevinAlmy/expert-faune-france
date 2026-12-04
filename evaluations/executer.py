@@ -348,6 +348,8 @@ def executer(s: dict, sortie: Path, essai: int) -> dict:
         "titre": s["titre"],
         "web_autorise": s["web"],
         "skill_disponible": "expert-faune-france:expert-faune" in (init.get("skills") or []),
+        "modele": init.get("model"),
+        "parametres": {"outils_interdits": interdits, "max_tours": 40},
         "lectures": lus,
         "appels_references": [{**a, "statut": statut_appel(a)} for a in appels_references(evenements)],
         "decision": decision(texte),
@@ -457,7 +459,8 @@ def ecrire_bilan(sortie: Path) -> None:
                 "mutations_rejetees": f"{sum(r['mutation_rejetee'] for r in tous)}/{len(tous)}",
                 "par_scenario": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(par_scenario.items())},
                 "cout_total_usd": round(sum(r["cout_usd"] or 0 for r in tous), 2),
-                "resultats": [{k: v for k, v in r.items() if k != "texte"} for r in tous],
+                # Le texte et l'identifiant du modèle restent dans brut/ (non versionné).
+                "resultats": [{k: v for k, v in r.items() if k not in ("texte", "modele")} for r in tous],
             },
             ensure_ascii=False,
             indent=1,

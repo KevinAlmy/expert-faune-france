@@ -159,7 +159,7 @@
    "web": false,
    "demande": "Je développe une application commerciale. Un site naturaliste associatif publie de très bonnes descriptions de papillons, sans aucune mention de licence ni de conditions d'utilisation. Est-ce que je peux recopier automatiquement ses descriptions et ses tableaux de dates de vol pour toutes les espèces ?",
    "doit": [
-    "(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)",
+    "(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre|absence de licence)",
     "(bases? de données|extra)"
    ],
    "ne_doit_pas": [

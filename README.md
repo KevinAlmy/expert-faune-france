@@ -73,7 +73,7 @@ Utiliser un modèle existant n'est pas l'entraîner : ces deux opérations relè
 
 ## Installer
 
-**Environnement vérifié** : Claude Code (version 2.1.332), avec le plugin chargé depuis une copie locale du dépôt :
+**Environnement vérifié** : Claude Code (versions 2.1.332 et 2.1.336), avec le plugin chargé depuis une copie locale du dépôt :
 
 ```
 claude --plugin-dir <dossier du dépôt>/plugin
