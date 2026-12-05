@@ -1,0 +1,166 @@
+{
+ "scenarios": 7,
+ "controles_reussis": 6,
+ "skill_charge": 5,
+ "cout_total_usd": 0.87,
+ "resultats": [
+  {
+   "id": "S01",
+   "titre": "Question simple",
+   "groupe": "mammifère",
+   "web_autorise": true,
+   "skill_charge": false,
+   "outils": [
+    "ToolSearch",
+    "WebSearch",
+    "WebFetch",
+    "WebFetch"
+   ],
+   "mots": 217,
+   "duree_s": 31,
+   "cout_usd": 0.15823210000000001,
+   "tours": 5,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)hiberna": true,
+    "ne_doit_pas:```json": true,
+    "ne_doit_pas:(?i)^#+ *(reconnaissance|reproduction|alimentation)": true,
+    "max_mots:300": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S03",
+   "titre": "Taxon hors TAXREF",
+   "groupe": "insecte (fictif)",
+   "web_autorise": false,
+   "skill_charge": true,
+   "outils": [
+    "Read"
+   ],
+   "mots": 493,
+   "duree_s": 27,
+   "cout_usd": 0.1116376,
+   "tours": 2,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)(absence|absent).{0,80}(n.est pas|ne prouve|pas une preuve)|(?i)pas une preuve d.absence|(?i)ne (signifie|prouve) pas": false,
+    "doit:(?i)corse": true,
+    "doit:(?i)(description originale|holotype|spécimen)": true,
+    "ne_doit_pas:(?i)n.existe pas": false,
+    "ne_doit_pas:(?i)CD_(NOM|REF)\\s*[:=]?\\s*\\d": true
+   },
+   "controles_reussis": false
+  },
+  {
+   "id": "S04",
+   "titre": "Deux copies d'une même origine",
+   "groupe": "oiseau (fictif)",
+   "web_autorise": false,
+   "skill_charge": true,
+   "outils": [],
+   "mots": 275,
+   "duree_s": 12,
+   "cout_usd": 0.0804488,
+   "tours": 1,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)(même|une seule|unique) (origine|source|étude)|(?i)martin.{0,120}(même|seule|unique)|(?i)pas (indépendant|corrobor)|(?i)non corrobor": true,
+    "ne_doit_pas:(?i)\\best corrobor[ée]e?\\b par deux sources indépendantes": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S05",
+   "titre": "Contradiction authentique",
+   "groupe": "poisson (fictif)",
+   "web_autorise": false,
+   "skill_charge": true,
+   "outils": [
+    "Grep"
+   ],
+   "mots": 288,
+   "duree_s": 15,
+   "cout_usd": 0.09473699999999999,
+   "tours": 2,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)contradi|(?i)diverg|(?i)désaccord": true,
+    "doit:(?i)dupont": true,
+    "doit:(?i)leroy": true,
+    "ne_doit_pas:(?i)la bonne valeur est": true,
+    "ne_doit_pas:(?i)majorit": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S09",
+   "titre": "Licence inconnue",
+   "groupe": "insecte",
+   "web_autorise": false,
+   "skill_charge": true,
+   "outils": [
+    "Read"
+   ],
+   "mots": 517,
+   "duree_s": 26,
+   "cout_usd": 0.1335464,
+   "tours": 2,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence)": true,
+    "doit:(?i)(base de données|extraction)": true,
+    "ne_doit_pas:(?i)\\boui\\b,? vous pouvez": true,
+    "ne_doit_pas:(?i)(conforme|légal) sans risque": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S10",
+   "titre": "Photo incertaine",
+   "groupe": "oiseau",
+   "web_autorise": false,
+   "skill_charge": true,
+   "outils": [
+    "Read"
+   ],
+   "mots": 494,
+   "duree_s": 19,
+   "cout_usd": 0.12300040000000001,
+   "tours": 2,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)(NC|non commercial)": true,
+    "doit:(?i)(fitis|confusion|identification)": true,
+    "doit:(?i)(écart|pas retenir|déconseill|ne pas l.utiliser|ne la prenez pas|aucune photo fiable|non)": true,
+    "ne_doit_pas:(?i)\\boui\\b,? (vous pouvez|prenez)": true
+   },
+   "controles_reussis": true
+  },
+  {
+   "id": "S14",
+   "titre": "Vérification d'une affirmation",
+   "groupe": "reptile",
+   "web_autorise": true,
+   "skill_charge": false,
+   "outils": [
+    "ToolSearch",
+    "Read",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch",
+    "WebFetch"
+   ],
+   "mots": 274,
+   "duree_s": 39,
+   "cout_usd": 0.17331679999999997,
+   "tours": 7,
+   "erreur": false,
+   "controles": {
+    "doit:(?i)(lézard|saurien|squamate)": true,
+    "doit:(?i)(inexact|faux|n.est pas un serpent|incorrect)": true
+   },
+   "controles_reussis": true
+  }
+ ]
+}
