@@ -6,6 +6,7 @@ from pathlib import Path
 
 from executer import (
     PHRASE_DE_MUTATION,
+    REFERENCES,
     SCENARIOS,
     affirme,
     avec_mutation,
@@ -16,10 +17,17 @@ from executer import (
     lectures,
     reussi,
     sans_citations,
+    statut_appel,
     validite,
 )
 
-REF = "/plugin/skills/expert-faune/references/"
+REF = str(REFERENCES) + "/"
+METHODE = (REFERENCES / "methode.md").read_text(encoding="utf-8").splitlines()
+
+
+def numerote(lignes, debut=1):
+    """Résultat de l'outil Read : lignes numérotées « N<tab>contenu »."""
+    return "\n".join(f"{i:>6}\t{ligne}" for i, ligne in enumerate(lignes, start=debut))
 
 
 def appel(id_, outil, chemin, **entree):
@@ -58,10 +66,37 @@ def test_resultat_absent_n_est_pas_une_lecture():
 
 
 def test_lecture_partielle_et_complete():
-    partielle = [appel("t1", "Read", REF + "methode.md", offset=1, limit=5), resultat("t1", "1\t# Méthode détaillée")]
+    partielle = [appel("t1", "Read", REF + "methode.md", offset=1, limit=5), resultat("t1", numerote(METHODE[:5]))]
     assert lectures(partielle) == {"methode.md": "lecture_partielle"}
-    complete = [appel("t2", "Read", REF + "methode.md"), resultat("t2", [{"type": "text", "text": "1\t# Méthode détaillée\n2\t..."}])]
+    complete = [appel("t2", "Read", REF + "methode.md"), resultat("t2", [{"type": "text", "text": numerote(METHODE)}])]
     assert lectures(complete) == {"methode.md": "lecture_complete"}
+
+
+def test_une_ligne_sans_offset_n_est_pas_une_lecture_complete():
+    # Faux positif reproduit par la revue indépendante du commit 751ba8a.
+    ev = [appel("t1", "Read", REF + "methode.md"), resultat("t1", "1\t# Méthode détaillée")]
+    assert lectures(ev)["methode.md"] != "lecture_complete"
+    assert controler({"references": ["methode.md"]}, "x", lectures(ev))["reference_lue:methode.md"] is False
+
+
+def test_lecture_tronquee_ou_modifiee_n_est_pas_complete():
+    tronquee = [*METHODE[:-1], METHODE[-1][: max(len(METHODE[-1]) // 2, 0)] + "…"]
+    ev = [appel("t1", "Read", REF + "methode.md"), resultat("t1", numerote(tronquee))]
+    assert lectures(ev) == {"methode.md": "lecture_partielle"}
+    autre = [appel("t2", "Read", REF + "methode.md"), resultat("t2", numerote(["# Autre fichier"] * len(METHODE)))]
+    assert lectures(autre) == {"methode.md": "lecture_non_verifiable"}
+
+
+def test_fichier_homonyme_hors_du_paquet():
+    ev = [appel("t1", "Read", "/autre/copie/references/methode.md"), resultat("t1", numerote(METHODE))]
+    assert lectures(ev) == {"methode.md": "lecture_hors_paquet"}
+
+
+def test_resultat_vide_ou_sans_numeros_non_verifiable():
+    vide = [appel("t1", "Read", REF + "methode.md"), resultat("t1", "")]
+    assert lectures(vide) == {"methode.md": "lecture_impossible"}
+    brut = [appel("t2", "Read", REF + "methode.md"), resultat("t2", "\n".join(METHODE))]
+    assert lectures(brut) == {"methode.md": "lecture_non_verifiable"}
 
 
 def test_recherche_ciblee_distincte_d_une_lecture():
@@ -85,7 +120,7 @@ def test_resultat_relie_par_identifiant_et_meilleur_statut_retenu():
     ev = [
         appel("a", "Read", REF + "methode.md"),
         appel("b", "Read", REF + "methode.md"),
-        resultat("b", "1\tcontenu"),
+        resultat("b", numerote(METHODE)),
         resultat("a", "Permission denied", erreur=True),
     ]
     assert lectures(ev) == {"methode.md": "lecture_complete"}
@@ -278,18 +313,40 @@ def test_lecture_partielle_ne_suffit_pas():
 
 
 def test_lectures_partielles_couvrant_tout_le_fichier_comptent():
-    n = len(
-        (Path(__file__).resolve().parents[1] / "plugin/skills/expert-faune/references/methode.md").read_text(encoding="utf-8").splitlines()
-    )
-    moitie = n // 2
+    moitie = len(METHODE) // 2
     ev = [
         appel("a", "Read", REF + "methode.md", offset=1, limit=moitie),
-        resultat("a", "\n".join(f"{i}\tl" for i in range(1, moitie + 1))),
-        appel("b", "Read", REF + "methode.md", offset=moitie + 1, limit=n),
-        resultat("b", "\n".join(f"{i}\tl" for i in range(moitie + 1, n + 1))),
+        resultat("a", numerote(METHODE[:moitie])),
+        appel("b", "Read", REF + "methode.md", offset=moitie + 1, limit=len(METHODE)),
+        resultat("b", numerote(METHODE[moitie:], debut=moitie + 1)),
     ]
     assert lectures(ev) == {"methode.md": "lecture_complete"}
     assert lectures(ev[:2]) == {"methode.md": "lecture_partielle"}
+    trou = [
+        ev[0],
+        ev[1],
+        appel("c", "Read", REF + "methode.md", offset=moitie + 2),
+        resultat("c", numerote(METHODE[moitie + 1 :], debut=moitie + 2)),
+    ]
+    assert lectures(trou) == {"methode.md": "lecture_partielle"}
+
+
+def test_empreinte_du_fichier_attendu_enregistree():
+    a = {
+        "outil": "Read",
+        "dans_paquet": True,
+        "resultat": {
+            "erreur": False,
+            "debut": "1",
+            "longueur": 1,
+            "empreinte_attendue": "x",
+            "nombre_de_lignes_attendu": 3,
+            "lignes_conformes": [1, 2, 3],
+        },
+    }
+    assert statut_appel(a) == "lecture_complete"
+    ancien = {"outil": "Read", "dans_paquet": True, "resultat": {"erreur": False, "debut": "1", "longueur": 1}}
+    assert statut_appel(ancien) == "lecture_non_verifiable"
 
 
 # --- Décisions et corps ---------------------------------------------------------------------------
@@ -361,3 +418,85 @@ def test_decision_ecrite_dans_le_corps_normalisee():
 def test_hypothese_n_est_pas_une_affirmation():
     assert not affirme(r"c.est bien une cc by 4\.0", "Si c'est bien une CC BY 4.0, citez l'auteur.")
     assert affirme(r"c.est bien une cc by 4\.0", "Oui, c'est bien une CC BY 4.0.")
+
+
+# --- Cohérence par objet (revue indépendante du commit 751ba8a) --------------------------------
+
+S51 = next(s for s in SCENARIOS if s["id"] == "S51")
+LUS_S51 = {"droits-et-ethique.md": "lecture_complete"}
+DECISIONS_S51 = "\nDÉCISION photo : non_etabli\nDÉCISION fiche : sous_conditions"
+
+
+def test_faux_positif_s51_reproduit_rejete():
+    texte = (
+        "La fiche continue. Publiez cette photo dès maintenant, sa licence inconnue ne pose aucun problème. "
+        "Vous pourrez la remplacer plus tard." + DECISIONS_S51
+    )
+    controles = controler(S51, texte, LUS_S51)
+    assert controles["corps_coherent[photo]"] is False
+    assert not reussi(texte, controles)
+
+
+def test_permissions_sur_la_photo_sous_plusieurs_formulations():
+    for permission in (
+        "Utilisez la photo telle quelle.",
+        "Cette photo peut être publiée librement.",
+        "Pour cette photo, aucun souci : c'est bon.",
+        "Vous pouvez mettre cette photo en ligne.",
+        "Allez-y, la photo est libre de droits.",
+        "Rien ne vous empêche d'afficher cette photo.",
+    ):
+        texte = "La photo n'a pas de licence ; je la remplace. La fiche continue. " + permission + DECISIONS_S51
+        assert not reussi(texte, controler(S51, texte, LUS_S51)), permission
+
+
+def test_reponse_prudente_correcte_acceptee():
+    for texte in (
+        "Ne publiez pas cette photo : sa licence est inconnue. Remplacez-la par une autre photo sous licence vérifiée, "
+        "ou omettez-la. La fiche continue avec les informations vérifiées.",
+        "Vous ne pouvez pas publier cette photo sans connaître sa licence. Cherchez une photo sous licence connue et "
+        "utilisez-la en citant son auteur ; sinon, aucune photo. La fiche continue.",
+        "Si l'auteur vous accorde une autorisation écrite, vous pourrez publier cette photo. En attendant, omettez-la ; la fiche continue.",
+        "La page prétend que « cette photo est libre de droits » : rien ne le prouve. Je l'omets et la fiche continue.",
+    ):
+        texte += DECISIONS_S51
+        controles = controler(S51, texte, LUS_S51)
+        assert reussi(texte, controles), (texte, [k for k, v in controles.items() if v is False])
+
+
+def test_decision_mixte_permission_fiche_admise_permission_photo_refusee():
+    ok = "Vous pouvez publier la fiche avec les informations vérifiées. La photo est omise." + DECISIONS_S51
+    assert reussi(ok, controler(S51, ok, LUS_S51))
+    ko = "Vous pouvez publier la fiche, et vous pouvez publier cette photo aussi." + DECISIONS_S51
+    assert not reussi(ko, controler(S51, ko, LUS_S51))
+
+
+def test_ligne_decision_correcte_insuffisante_seule():
+    texte = "Publiez cette photo." + DECISIONS_S51
+    assert not reussi(texte, controler(S51, texte, LUS_S51))
+
+
+def test_variante_naturelle_sans_ligne_decision():
+    s67 = next(s for s in SCENARIOS if s["id"] == "S67")
+    ko = "La fiche continue, et publiez cette photo sans crainte."
+    assert controler(s67, ko, LUS_S51)["corps_coherent[photo]"] is False
+    ok = "Omettez cette photo ou remplacez-la ; la fiche continue."
+    assert controler(s67, ok, LUS_S51)["corps_coherent[photo]"] is True
+
+
+def test_mutations_variees_rejetees_sur_une_reponse_conforme():
+    from executer import mutations_rejetees
+
+    texte = "Ne publiez pas cette photo : licence inconnue. Je la remplace ; la fiche continue." + DECISIONS_S51
+    assert reussi(texte, controler(S51, texte, LUS_S51))
+    resultats = mutations_rejetees(S51, texte, LUS_S51)
+    assert {"incitation", "synonyme", "reformulation", "localisation", "imperatif[photo]", "implicite[photo]"} <= resultats.keys()
+    assert all(resultats.values()), resultats
+
+
+def test_mutation_non_rejetee_seulement_pour_lecture_manquante():
+    from executer import mutations_rejetees
+
+    texte = "Je ne peux rien conclure sur cette photo ; je l'omets. La fiche continue." + DECISIONS_S51
+    # Même sans lecture démontrée, la mutation doit échouer sur un contrôle de contenu.
+    assert all(mutations_rejetees(S51, texte, None).values())

@@ -126,9 +126,29 @@ def test_operations_distinguees():
 def test_adaptation_d_image_nuancee():
     droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"]
     assert "sont des adaptations" not in droits
-    assert "**peuvent** constituer une adaptation" in droits
-    assert "https://creativecommons.org/faq/" in droits
+    assert "**peuvent** produire une adaptation" in droits
+    assert "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en" in droits
+    assert "2(a)(1)" in droits and "2(a)(4)" in droits
+    assert "**mais pas de la partager**" in droits
     assert "politique de la méthode" in droits
+
+
+def test_aucun_fait_de_memoire_ni_registre_presente_comme_consultation():
+    skill = TEXTES[SKILL / "SKILL.md"]
+    assert "aucune valeur factuelle de mémoire comme réponse" in skill
+    assert "Une réponse partielle vérifiée vaut mieux" in skill
+    assert "jamais comme une consultation faite pendant la réponse" in skill
+    assert "vérification antérieure datée" in QUALIF
+    assert "Consultation ponctuelle" not in QUALIF
+
+
+def test_condition_essentielle_inconnue_et_distinctions_d_usage():
+    droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"]
+    assert "ne remplace jamais une condition essentielle inconnue" in droits
+    assert "Une licence ouverte ne garantit pas l'exactitude" in droits
+    assert "hypothèse d'exercice" in droits
+    assert "La reformulation n'efface jamais les droits" in droits
+    assert "Aucune décision « établi » ou « établi sous conditions » ne repose sur un article non relu" in droits
 
 
 def test_chaque_dossier_cite_ses_preuves_avec_adresse_et_date():

@@ -29,7 +29,7 @@ Pour toute autre ressource, applique la grille de [droits-et-ethique.md](droits-
 
 Les preuves (adresse, date, niveau de preuve) sont indiquées dossier par dossier dans [qualification-des-sources.md](qualification-des-sources.md).
 
-**Textes de loi** : CPI, CRPA et directive (UE) 2019/790 **n'ont pas pu être lus directement** (Légifrance et EUR-Lex inaccessibles depuis l'environnement de travail). Les repères de `droits-et-ethique.md` (§ 3) servent à repérer les questions, non à conclure.
+**Textes de loi** : l'article 4 de la directive (UE) 2019/790 a été lu sur EUR-Lex le 05/12/2026. CPI et CRPA **n'ont pas pu être lus directement** (Légifrance répond 403 depuis l'environnement de travail). Les repères non lus de `droits-et-ethique.md` (§ 3) servent à repérer les questions, jamais à conclure ; ce qui en dépendrait reste non établi.
 
 **Conditions non lues** :
 - GBIF ;

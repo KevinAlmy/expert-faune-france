@@ -28,7 +28,7 @@ Tableau court des critères qui les distinguent vraiment (taille, motifs, milieu
 
 ## Fiche
 
-Ne garde que les rubriques adaptées à la demande et au groupe. Une rubrique sans objet pour le groupe peut être omise ou marquée « sans objet ».
+Ne garde que les rubriques adaptées à la demande et au groupe. Une rubrique sans objet pour le groupe peut être omise ou marquée « sans objet ». Une rubrique, une valeur ou un média qui n'a pas pu être vérifié est **omis** et signalé dans « Lacunes » ; le reste de la fiche continue.
 
 | Rubrique | Contenu, selon sa pertinence |
 |---|---|

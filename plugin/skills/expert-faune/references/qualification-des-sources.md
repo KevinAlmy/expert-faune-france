@@ -1,6 +1,6 @@
 # Qualification des ressources prioritaires
 
-Ces dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décrivent l'état des preuves entre le 27 novembre et le 1er décembre 2026. Ce ne sont ni des avis juridiques ni des autorisations générales : les conditions changent, et un usage récurrent doit être revérifié sur l'objet exact (jeu, fichier, version, canal).
+Ces dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décrivent l'état des preuves entre le 27 novembre et le 1er décembre 2026. Ce ne sont ni des avis juridiques ni des autorisations générales : les conditions changent, et un usage récurrent doit être revérifié sur l'objet exact (jeu, fichier, version, canal). Cite ce registre comme une **vérification antérieure datée**, jamais comme une consultation faite pendant ta réponse.
 
 ## Lecture des dossiers
 
@@ -11,10 +11,12 @@ Ces dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décriv
 
 **Règles de lecture** :
 - **Décisions** (`droits-et-ethique.md`, § 2) : usage établi, usage établi sous conditions, usage non établi, usage refusé. « Non établi » veut dire « écarté par prudence dans cette méthode » ; ce n'est pas une conclusion d'illégalité.
+- **Licence lue** : elle couvre les droits que le donneur de licence peut accorder sur l'objet exact. Elle ne garantit ni l'exactitude du contenu, ni l'absence de droits de tiers (personnes, œuvres reproduites, données personnelles).
 - **Contenu et canal** : les droits sur le **contenu** se jugent d'après la licence lue. Les **conditions du service** qui diffuse ce contenu (site, API, portail) forment une question distincte.
   - Quand elles n'ont pas été lues, la **collecte automatisée répétée** par ce service reste **non établie**. La licence du contenu reste valable pour le contenu obtenu.
   - Une restriction propre à un service ne s'étend pas automatiquement au même contenu obtenu ailleurs avec une permission applicable.
-- **Fait isolé** : un fait isolé, licitement consulté et rapporté avec sa référence et une rédaction indépendante, n'a pas besoin de licence de texte (`droits-et-ethique.md`, § 4).
+- **Fait isolé** : un fait isolé, vérifié, licitement consulté et rapporté avec sa référence et une rédaction indépendante, est la pratique retenue par la méthode, sans licence de texte (`droits-et-ethique.md`, § 4).
+- **Consultation** : lire une page publique sans contrôle d'accès pour vérifier un fait n'est pas une permission de reprise, d'extraction ou de collecte (`droits-et-ethique.md`, § 2).
 - **Échec technique** : un 403 ou un défi anti-robots n'est ni une interdiction juridique ni une permission.
 - **Échantillon** : un échantillon de jeux ne prouve pas la licence de tous les jeux d'un producteur.
 
@@ -27,7 +29,7 @@ Ces dossiers appliquent la grille de `droits-et-ethique.md` (§ 10). Ils décriv
 | Archive `TAXREF_v18_2025.zip` (assets.patrinat.fr), version 18 | Documentation incluse (`TAXREFv18.pdf`) : Licence Ouverte 2.0. **Lu** le 27/11/2026. Texte de la licence : https://raw.githubusercontent.com/etalab/licence-ouverte/master/LO.md, **lu** les 29/11 et 01/12/2026 | **Établi sous conditions** : téléchargement de l'archive, extraction, conservation, transformation et diffusion des données, y compris commerciales, avec mention de la source et de la date de mise à jour, sans suggérer de caution |
 | Jeu GBIF « TAXREF », DOI 10.15468/vqueam | https://api.gbif.org/v1/dataset/search?q=TAXREF : CC BY 4.0, **lu** le 01/12/2026 | Contenu : **établi sous conditions** (CC BY 4.0). Collecte automatisée répétée par GBIF : **non établi**, car les conditions de GBIF n'ont pas été lues |
 | Fiches data.gouv.fr (MNHN « fr-lo », SIB « lov2 ») | **Lu** le 01/12/2026 | Version de licence non précisée pour « fr-lo » : ce canal n'est pas utilisé ; l'archive officielle est préférée |
-| Site taxref.mnhn.fr | Conditions non lues | Consultation ponctuelle ; collecte : **non établi** |
+| Site taxref.mnhn.fr | Conditions non lues | Pages publiques consultées pour vérifier un fait rapporté avec sa référence : pratique de la méthode, sans reprise de contenu. Reprise de contenus et collecte : **non établi** |
 
 ## Catalogue of Life
 
@@ -79,7 +81,7 @@ Une permission lue sur un jeu ne s'étend ni aux photos, ni aux fiches rédigée
 
 | Objet | Preuve | Usage |
 |---|---|---|
-| Services GBIF (site, API) | Conditions https://www.gbif.org/terms/data-user : **non lues** (403, 28/11 et 01/12/2026) | Consultation ponctuelle et téléchargement d'un jeu identifié, selon sa licence. Collecte automatisée répétée : **non établi** |
+| Services GBIF (site, API) | Conditions https://www.gbif.org/terms/data-user : **non lues** (403, 28/11 et 01/12/2026) | Pages publiques consultées pour vérifier un fait rapporté avec sa référence : pratique de la méthode. Contenu d'un jeu identifié : selon **sa** licence lue. Toute opération qui dépend des conditions du service (collecte automatisée, volume, compte) : **non établi** |
 | Jeu « iNaturalist Research-grade Observations » sur GBIF | https://api.gbif.org/v1/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7 : CC BY-NC 4.0, **lu** le 28/11/2026 | Commercial : **refusé**. Non commercial : **établi sous conditions** |
 | Observations et photos iNaturalist | API iNaturalist : `license_code` par observation et par photo, **lu** le 28/11/2026 | Selon la licence de **chaque** élément |
 | Conditions d'iNaturalist | https://www.inaturalist.org/pages/terms.json (version HTML des conditions), **lu** le 01/12/2026, clause 7 « Prohibited Use for Commercial AI Training » | Entraînement commercial de modèles avec des données iNaturalist : **refusé**. La clause ne vise ni la consultation ni l'utilisation d'un modèle existant |
@@ -123,7 +125,7 @@ Les versions antérieures de ce dossier citaient un « Copyright Authors ». C'�
 
 | Objet | Preuve | Usage |
 |---|---|---|
-| Faits de Wikipédia | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use, § 7, **lu** les 28/11 et 01/12/2026 : renonciation des contributeurs à leurs droits sui generis | **Établi**, rapportés avec rédaction indépendante. La renonciation ne couvre pas les droits de tiers |
+| Faits de Wikipédia | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use, § 7, **lu** les 28/11 et 01/12/2026 : renonciation des contributeurs à leurs droits sui generis | **Établi** pour les rapporter avec rédaction indépendante. Leur exactitude se vérifie séparément. La renonciation ne couvre pas les droits de tiers |
 | Textes de Wikipédia | CC BY-SA 4.0 (code juridique **lu** le 29/11/2026) | **Établi sous conditions** : attribution, modifications, partage à l'identique |
 | Wikidata | https://www.wikidata.org/wiki/Wikidata:Licensing, **lu** le 28/11/2026 : CC0 | **Établi** |
 | Fichiers de Commons | https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia, **lu** le 28/11/2026 | Selon la licence du **fichier exact** |

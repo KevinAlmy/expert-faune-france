@@ -1,5 +1,7 @@
 # Bilan de finalisation — version candidate 1.3.0
 
+> **Document historique.** Remplacé par la révision 1.4 (`docs/bilans/bilan-1.4-2026-12-05.md`). Certaines affirmations ci-dessous ont été corrigées depuis ; elles sont signalées.
+
 Rédigé du 1er au 4 décembre 2026. Ce bilan ne vaut ni avis juridique, ni garantie de conformité, ni constat d'absence de risque. Les relectures faites par Claude sont des **auto-évaluations** : aucune revue indépendante n'a eu lieu sur cette version.
 
 ## 1. État de départ et commit candidat
@@ -215,7 +217,7 @@ Recherche de secrets dans tout l'historique (formats de clés courants) : aucun 
 |---|---|---|
 | Dépôt encore public | **Blocage nécessitant une décision** (action manuelle) | Passer le dépôt en privé (§ 2) |
 | Historique contenant photos sans crédit, anciennes fiches, réponses brutes | **Blocage nécessitant une décision** | Choisir l'option A ou B du § 10, ou conserver en l'état |
-| Textes légaux (CPI, CRPA, directive) non relus | **Incertitude documentée** ; sans effet sur le périmètre, car aucune exception n'est appliquée automatiquement | Facultatif : consultation ponctuelle d'un juriste sur une question précise, par exemple la portée de L122-5 6° et L342-3 pour un catalogue commercial |
+| Textes légaux (CPI, CRPA, directive) non relus | **Incertitude documentée**. *Corrigé en 1.4 (05/12/2026) : ce n'est pas « sans effet sur le périmètre » ; les conclusions qui dépendraient d'un texte non relu sont écartées (voir `bilan-1.4-2026-12-05.md`).* | Facultatif : consultation ponctuelle d'un juriste sur une question précise, par exemple la portée de L122-5 6° et L342-3 pour un catalogue commercial |
 | Conditions GBIF, API Légifrance, API UICN non lues (403) | **Capacité exclue** (collecte répétée : non établie) | Aucune ; à réexaminer si les pages deviennent lisibles |
 | EltonTraits, PanTHERIA | **Capacité exclue** | Aucune ; une clarification des auteurs permettrait de réexaminer |
 | Contrôles automatiques fondés sur des motifs | **Incertitude documentée** | Aucune ; une revue indépendante de la version finale est recommandée avant publication |

@@ -20,20 +20,19 @@ Il couvre tous les groupes animaux : mammifères, oiseaux, reptiles, amphibiens,
 ## Ce qu'il n'est pas
 
 - **Pas une base de données** : il ne contient aucune donnée sur les espèces.
-- **Pas un accès au web** : il utilise les outils de l'environnement où il tourne. Sans accès aux sources, il le dit et ses réponses restent non vérifiées.
+- **Pas un accès au web** : il utilise les outils de l'environnement où il tourne. Sans accès aux sources, il le dit, ne donne aucune valeur de mémoire comme réponse et peut seulement indiquer où vérifier.
 - **Pas une garantie** : une réponse peut être partielle, comporter des erreurs, ou laisser des informations manquantes. Une information incertaine ne doit pas devenir certaine lorsqu'elle est réutilisée.
 
 ## Comment fonctionne le skill ?
 
-Voici le fonctionnement que la méthode prescrit à l'IA. Ce n'est pas une garantie d'exécution parfaite.
+Voici le fonctionnement que la méthode prescrit à l'IA. Ce n'est pas une garantie d'exécution parfaite. Principe : **une réponse partielle vérifiée vaut mieux qu'une réponse complète contenant des éléments non vérifiés.**
 
-1. **Il comprend la question** : animal, territoire, période et type de réponse attendu.
-2. **Il identifie l'espèce** : nom, synonymes et confusions possibles. TAXREF est prioritaire pour la France, sans être exclusif.
-3. **Il recherche les sources pertinentes** selon la question : présence, reproduction, comportement, conservation, protection ou autre sujet.
-4. **Il compare les informations** : origine, contexte, date et contradictions. Plusieurs sites qui reprennent une même étude ne constituent pas plusieurs preuves indépendantes.
-5. **Il vérifie ce qu'il peut utiliser** : il distingue consultation, reprise, export et publication, puis examine les permissions nécessaires. Il exclut les contenus dont l'usage demandé reste insuffisamment établi.
-6. **Il construit une réponse proportionnée** : les informations manquantes restent manquantes. La complétude ne prime pas sur la fiabilité.
-7. **Il indique ses sources et ses limites** : ce qui a été réellement consulté, ce qui reste incertain et les restrictions éventuelles.
+1. **Comprendre la demande** : animal, territoire, période, type de réponse et usage prévu.
+2. **Consulter les sources pertinentes** : TAXREF d'abord pour la France, puis la source compétente pour le point traité.
+3. **Vérifier chaque élément séparément** : information, photo, localisation, conseil, source. Plusieurs sites qui reprennent une même étude ne sont pas plusieurs preuves ; une source compétente réellement consultée peut suffire.
+4. **Examiner les droits** de chaque élément et de chaque opération (consultation, reprise, export, publication). Une licence ouverte ne garantit pas l'exactitude ; une information exacte n'est pas libre de réutilisation pour autant.
+5. **Omettre seulement ce qui ne peut pas être confirmé**, en le disant : une photo à la licence inconnue est omise, la fiche continue.
+6. **Répondre avec les sources réellement consultées et les limites** : ce qui a été lu, ce qui est omis, ce qui reste non établi.
 
 ## Règles d'utilisation
 

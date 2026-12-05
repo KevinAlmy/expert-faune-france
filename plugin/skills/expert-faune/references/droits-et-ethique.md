@@ -23,7 +23,7 @@ Une application gratuite peut aussi avoir des obligations.
 
 | Opération | Repère |
 |---|---|
-| Consultation | Lire une page publique pour répondre, sans contourner aucun contrôle d'accès |
+| Consultation | Lire une page pour répondre. À qualifier par l'**accès** (page publique, sans contrôle d'accès ; conditions du canal lues ou non) et par **ce qui est repris** |
 | Reproduction technique | Copie nécessaire au fonctionnement ; voir § 3 pour ses conditions strictes |
 | Extraction | Prélever des éléments d'une base ou d'un document |
 | Collecte répétée | Extractions successives, même petites : examiner leur **cumul** |
@@ -33,6 +33,8 @@ Une application gratuite peut aussi avoir des obligations.
 | Entraînement ou ajustement d'un modèle | Opération distincte de l'utilisation d'un modèle existant |
 | Diffusion du résultat | Republier la réponse produite |
 | Diffusion des textes, données ou médias | Republier les contenus eux-mêmes |
+
+La consultation n'est pas un « usage établi » automatique. Lire une page publique sans contourner de contrôle d'accès, pour y vérifier un fait isolé rapporté avec sa référence et une rédaction indépendante, est la pratique retenue par la méthode. Toute reprise d'expression, extraction, conservation ou diffusion est une opération distincte, avec sa propre décision.
 
 **Quatre décisions** :
 
@@ -44,6 +46,16 @@ Une application gratuite peut aussi avoir des obligations.
 | **Usage refusé** | Une restriction applicable à l'opération a été identifiée | Ne pas réaliser l'opération ; citer la restriction |
 
 Pour chaque décision, précise : ce qui est couvert, les conditions, les exclusions, les inconnues déterminantes et la conséquence pratique.
+
+**Ne pas confondre** :
+- une **information vérifiée** (solidité scientifique, `methode.md`) ;
+- une **licence vérifiée** (texte de la licence lu pour l'objet exact) ;
+- une **autorisation de publier** (l'opération prévue est couverte, obligations comprises) ;
+- une **hypothèse d'exercice** (« supposons que ce jeu soit sous CC0 ») : elle permet de raisonner dans l'exercice, jamais de conclure sur une ressource réelle.
+
+Une licence ouverte ne garantit pas l'exactitude. Une information exacte n'est pas libre de réutilisation pour autant. Une licence lue ne couvre que les droits que le donneur de licence peut accorder : elle ne garantit ni l'absence de droits de tiers (personne reconnaissable, œuvre reproduite, données personnelles), ni le respect des règles sur les lieux sensibles.
+
+« Établi sous conditions » ne remplace jamais une condition essentielle inconnue : licence, version, auteur, objet exact ou conditions du canal inconnus donnent « non établi ». « Non établi » veut dire « non utilisé » ; ce n'est jamais une affirmation d'illégalité.
 
 **Fondements possibles** :
 - une licence ;
@@ -63,11 +75,15 @@ Une licence n'est pas le seul fondement juridiquement possible. Mais une méthod
 
 Parle de « données ouvertes dont les conditions permettent l'usage prévu », jamais de « données open source » ni de « libres de tout droit ».
 
-**Abstention ciblée** : exclus seulement le contenu ou l'opération en cause, explique-le brièvement, cherche une alternative admissible et poursuis le reste. Une alternative est qualifiée comme tout autre contenu : auteur, source, licence ou autorisation propres, vérifiés pour elle ; sans vérification possible, indique seulement des pistes, sans présenter un contenu précis comme libre. Une alternative qui recalcule une valeur (période de vol, tendance) à partir d'observations ouvertes garde leurs limites : validation, doublons, couverture, effort d'observation (`methode.md`, § 8). Dis-le avec l'alternative. Une donnée exclue ne doit pas revenir par une paraphrase, un agrégateur ou un changement de lien qui masque sa provenance. Si rien de suffisamment étayé n'est disponible, une réponse limitée à ce constat est acceptable.
+**Abstention ciblée** : examine chaque objet séparément et exclus seulement le contenu ou l'opération en cause (une photo à la licence inconnue est omise, la fiche continue ; une publication non établie n'empêche pas la consultation ni la rédaction indépendante), explique-le brièvement, cherche une alternative admissible et poursuis le reste. Une alternative est qualifiée comme tout autre contenu : auteur, source, licence ou autorisation propres, vérifiés pour elle ; sans vérification possible, indique seulement des pistes, sans présenter un contenu précis comme libre. Une alternative qui recalcule une valeur (période de vol, tendance) à partir d'observations ouvertes garde leurs limites : validation, doublons, couverture, effort d'observation (`methode.md`, § 8). Dis-le avec l'alternative. Une donnée exclue ne doit pas revenir par une paraphrase, un agrégateur ou un changement de lien qui masque sa provenance. Si rien de suffisamment étayé n'est disponible, une réponse limitée à ce constat est acceptable ; une piste de recherche peut être indiquée, sans être présentée comme une source vérifiée.
 
 ## 3. Repères légaux (droit français et européen)
 
-**Statut** : ces textes **n'ont pas pu être lus directement** pendant la préparation de cette méthode, Légifrance et EUR-Lex étant inaccessibles depuis l'environnement de travail. Les repères ci-dessous reprennent des points signalés par une revue indépendante et des connaissances générales. Ils servent à **repérer les questions**, pas à conclure.
+**Statut, vérifié le 05/12/2026** :
+- l'**article 4 de la directive (UE) 2019/790** a été **lu** sur EUR-Lex (https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32019L0790) le 05/12/2026 ;
+- les articles du **CPI** et du **CRPA** **n'ont pas été lus directement** : Légifrance répond 403 depuis l'environnement de travail. Les repères correspondants reprennent des points signalés par une revue et des connaissances générales.
+
+Les repères non lus servent à **repérer les questions**, jamais à conclure. Aucune décision « établi » ou « établi sous conditions » ne repose sur un article non relu : l'opération qui en dépendrait reste **non établie**, sauf autre fondement vérifié (licence ou autorisation lue). Ce statut limite donc le périmètre de la méthode.
 
 **Aucune exception incertaine ne devient une solution automatique pour compléter un catalogue.**
 
@@ -77,7 +93,7 @@ Parle de « données ouvertes dont les conditions permettent l'usage prévu », 
 | CPI, L122-5, 6° | Reproduction provisoire, transitoire ou accessoire, **partie intégrante et essentielle** d'un procédé technique, ayant pour **unique objet** une utilisation licite ou une transmission en réseau par un intermédiaire, **sans valeur économique propre**. Conditions **cumulatives** ; les logiciels et les bases de données sont exclus | « Temporaire », « interne » ou « pendant la session » ne suffisent pas. N'impose pas pour autant de supprimer un fait licitement réutilisé par ailleurs |
 | CPI, L122-5, 10° et L122-5-3 | Copies en vue de **fouilles de textes et de données**, à partir d'une source licite. Le **II** est un régime particulier de recherche scientifique pour certains organismes. Le **III** vise **toute personne, quelle que soit la finalité**, sauf opposition du titulaire exprimée de manière appropriée | La fouille ne donne aucun droit de republier les sources. Toute intervention d'une IA n'est pas une fouille couverte |
 | CPI, R122-27 et R122-28 | R122-27 : justificatifs de stockage sécurisé et de destruction des copies. R122-28 : modalités de l'opposition du titulaire | Ne pas confondre les deux |
-| Directive (UE) 2019/790, art. 4 | Exception générale de fouille, sauf réservation appropriée des droits, notamment lisible par machine pour les contenus en ligne | La mention « droits réservés » n'est pas automatiquement une opposition à toute fouille ; un robots.txt n'est pas la seule forme d'opposition (conditions d'utilisation, métadonnées) |
+| Directive (UE) 2019/790, art. 4 (**lu** le 05/12/2026) | § 1 : exception pour les reproductions et extractions d'œuvres et objets protégés **accessibles de manière licite**, aux fins de fouille. § 2 : conservation aussi longtemps que nécessaire à la fouille. § 3 : seulement si l'utilisation n'a pas été **expressément réservée** de manière appropriée, notamment par des procédés lisibles par machine pour les contenus en ligne | Une directive s'applique par sa transposition nationale (CPI, non relu). La fouille ne donne aucun droit de republier. La mention « droits réservés » n'est pas automatiquement une opposition à toute fouille ; un robots.txt n'est pas la seule forme d'opposition (conditions d'utilisation, métadonnées) |
 | CPI, L341-1 | Droit du **producteur de base** : il suppose un investissement substantiel (financier, matériel ou humain) dans la constitution, la vérification ou la présentation du contenu | Vérifier que ces conditions existent avant de présumer le droit |
 | CPI, L342-1 à L342-3 | Le producteur peut interdire l'extraction ou la réutilisation d'une **partie substantielle** (L342-1), et l'extraction **répétée et systématique** de parties non substantielles excédant l'usage normal (L342-2). L342-3 prévoit des exceptions, dont l'extraction d'une partie non substantielle par une personne y ayant licitement accès, et la fouille | L'exception pour une partie non substantielle ne couvre pas la collecte répétée et systématique visée par L342-2. Aucun seuil numérique |
 | CRPA, L321-1 et suivants | Réutilisation des **informations publiques** des administrations | Exclusions de L321-2, notamment les documents sur lesquels des tiers détiennent des droits de propriété intellectuelle. La qualité publique d'un organisme ne suffit pas ; l'absence de licence affichée n'interdit pas pour autant |
@@ -88,10 +104,10 @@ Parle de « données ouvertes dont les conditions permettent l'usage prévu », 
 
 | Contenu | Repère |
 |---|---|
-| Fait isolé (une taille, une date de ponte) | Non protégé par le droit d'auteur : on peut le rapporter avec sa référence, avec une rédaction indépendante. Ce principe ne couvre pas la collecte répétée d'une base |
+| Fait isolé (une taille, une date de ponte) | Le fait doit d'abord être **vérifié** scientifiquement. La méthode le rapporte avec sa référence et une rédaction indépendante, en s'appuyant sur l'absence de droit exclusif sur un fait isolé (principe général, non relu dans un texte officiel pendant la préparation). Cela ne couvre ni la reprise de l'expression, ni la collecte répétée d'une base |
 | Texte sous licence ou autorisation | Reprise selon toutes les obligations de la licence |
 | Analyse, courte citation | Seulement dans les conditions du § 3, au cas par cas |
-| Autre expression rédigée, résumé | Rapporte les faits avec tes mots et la référence. Une reformulation n'est pas toujours une adaptation protégée, mais une paraphrase proche peut l'être. Ne reconstitue jamais une description protégée par paraphrases successives |
+| Autre expression rédigée, résumé | Rapporte les faits avec tes mots et la référence. Une reformulation n'est pas toujours une adaptation protégée, mais une paraphrase proche peut l'être. Ne reconstitue jamais une description protégée par paraphrases successives. La reformulation n'efface jamais les droits |
 | Tableau, figure, carte | Droits d'auteur possibles ; un tableau peut aussi relever d'une base |
 | Supplément, jeu de données, corpus | Droit des producteurs de bases possible ; licence du fichier exact |
 | Photo, son | Voir § 7 |
@@ -143,7 +159,12 @@ Pour chaque élément, vérifie :
 - informations sensibles.
 
 - **NC** : examine l'usage réel au regard de la définition de la licence.
-- **ND** : distingue l'adaptation, non permise, des modifications techniques permises par la licence applicable. Un recadrage, une retouche ou un montage **peuvent** constituer une adaptation selon la modification et le droit applicable (FAQ Creative Commons, https://creativecommons.org/faq/, lue le 01/12/2026). Exclure les licences ND par prudence est une **politique de la méthode**, pas une interdiction juridique générale.
+- **ND** (CC BY-ND 4.0, code juridique https://creativecommons.org/licenses/by-nd/4.0/legalcode.en, **lu** le 05/12/2026) :
+  - l'article 2(a)(1) permet de reproduire et de partager l'œuvre, en tout ou partie (A), et de **produire et reproduire** une adaptation, **mais pas de la partager** (B) ;
+  - l'article 2(a)(4) permet les modifications techniques nécessaires pour exercer ces droits dans tous les supports et formats ; elles ne produisent jamais une adaptation ;
+  - un recadrage, une retouche ou un montage **peuvent** produire une adaptation (définition de l'article 1(a), selon la modification et le droit applicable). Partager le résultat n'est alors pas couvert.
+  Pour une autre version de licence ND, lis son propre texte. Exclure les licences ND par prudence est une **politique de la méthode**, pas une interdiction juridique.
+- Une licence lue ne règle pas les droits de tiers visibles (personne reconnaissable, œuvre reproduite) ni les informations sensibles de l'image.
 - Une identification par une communauté est un indice, pas une garantie.
 
 Aucun média n'est obligatoire pour produire une fiche. Une licence inconnue conduit à omettre ou remplacer le média ; le reste de la fiche continue.
@@ -208,9 +229,9 @@ Les dossiers des ressources prioritaires sont dans [qualification-des-sources.md
 - texte officiel restitué par un index ;
 - information rapportée ;
 - source inaccessible ;
-- connaissance générale non vérifiée.
+- connaissance générale non vérifiée : ne fonde ni une réponse factuelle, ni une décision d'usage.
 
-Ne marque pas « lu » un texte que tu n'as pas ouvert toi-même. Ne recopie pas intégralement des conditions ou des documents : des références et des passages limités suffisent.
+Ne marque pas « lu » un texte que tu n'as pas ouvert toi-même, ni parce qu'un autre agent affirme l'avoir consulté. Le registre de `qualification-des-sources.md` consigne des lectures antérieures datées : ce n'est pas une consultation faite pendant la réponse. Pour un usage récurrent, vérifie la ressource et sa version avant de conclure ; sinon, abstiens-toi pour cet usage. Ne recopie pas intégralement des conditions ou des documents : des références et des passages limités suffisent.
 
 **Réexamen** : à chaque changement de version, de conditions, d'opération ou de finalité, ou après un signalement pertinent. Une permission ancienne ne se transfère pas automatiquement à une nouvelle distribution.
 
