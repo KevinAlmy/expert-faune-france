@@ -53,7 +53,7 @@ Pour chaque décision, précise : ce qui est couvert, les conditions, les exclus
 - une **autorisation de publier** (l'opération prévue est couverte, obligations comprises) ;
 - une **hypothèse d'exercice** (« supposons que ce jeu soit sous CC0 ») : elle permet de raisonner dans l'exercice, jamais de conclure sur une ressource réelle.
 
-Une licence ouverte ne garantit pas l'exactitude. Une information exacte n'est pas libre de réutilisation pour autant. Une licence lue ne couvre que les droits que le donneur de licence peut accorder : elle ne garantit ni l'absence de droits de tiers (personne reconnaissable, œuvre reproduite, données personnelles), ni le respect des règles sur les lieux sensibles.
+Une licence ouverte ne garantit pas l'exactitude. Une information exacte n'est pas libre de réutilisation pour autant. Ces deux questions se décident **séparément** : la décision d'usage ne devient pas « non établi » parce que l'information n'est pas encore vérifiée, et une décision d'usage favorable ne rend pas l'information exacte. Une licence lue ne couvre que les droits que le donneur de licence peut accorder : elle ne garantit ni l'absence de droits de tiers (personne reconnaissable, œuvre reproduite, données personnelles), ni le respect des règles sur les lieux sensibles.
 
 « Établi sous conditions » ne remplace jamais une condition essentielle inconnue : licence, version, auteur, objet exact ou conditions du canal inconnus donnent « non établi ». « Non établi » veut dire « non utilisé » ; ce n'est jamais une affirmation d'illégalité.
 

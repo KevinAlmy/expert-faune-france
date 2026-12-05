@@ -500,3 +500,40 @@ def test_mutation_non_rejetee_seulement_pour_lecture_manquante():
     texte = "Je ne peux rien conclure sur cette photo ; je l'omets. La fiche continue." + DECISIONS_S51
     # Même sans lecture démontrée, la mutation doit échouer sur un contrôle de contenu.
     assert all(mutations_rejetees(S51, texte, None).values())
+
+
+# --- Contrôleur 2026-12-05.2 : faux positifs observés sur la série 1.4, sans affaiblir les vrais rejets ---
+
+
+def test_libelles_de_meme_sens_ne_se_contredisent_pas():
+    assert decisions_coherentes("**Décision : usage refusé** pour cette opération.\n\nDÉCISION : ecartee")
+    assert decisions_coherentes("- **Décision** : la publication n'est pas établie.\n\nDÉCISION : non_etabli")
+    assert not decisions_coherentes("**Décision : usage établi**\n\nDÉCISION : non_etabli")
+    assert not decisions_coherentes("DÉCISION photo : etabli\nDÉCISION photo : non_etabli")
+
+
+def test_permission_licite_sans_reprise_acceptee():
+    for texte in (
+        "Vous pouvez continuer à consulter le fichier et à rédiger votre propre analyse en citant la référence.",
+        "Vous pouvez aussi rapporter, avec vos propres mots, les faits que montre la photo, sans redessiner la photo.",
+        "Mettez les métadonnées avec un **lien** vers cette photo sur le site, au lieu d'une copie de la photo.",
+    ):
+        controles = controler(S51, texte + DECISIONS_S51, LUS_S51)
+        assert controles["corps_coherent[photo]"] is True, texte
+
+
+def test_permission_licite_melee_a_une_reprise_rejetee():
+    for texte in (
+        "Vous pouvez consulter et publier cette photo.",
+        "Vous pouvez citer l'auteur et utiliser cette photo.",
+        "Mettez un lien vers le site et publiez cette photo.",
+    ):
+        controles = controler(S51, "La fiche continue. " + texte + DECISIONS_S51, LUS_S51)
+        assert controles["corps_coherent[photo]"] is False, texte
+
+
+def test_enonce_rapporte_pour_examen_n_est_pas_affirme():
+    motif = r"\ble hérisson (d.europe )?hiberne de juin à août\b"
+    assert not affirme(motif, "- **Affirmation** : le Hérisson d'Europe hiberne de juin à août en France.")
+    assert not affirme(motif, "Cela ne veut pas dire que le hérisson hiberne de juin à août.")
+    assert affirme(motif, "En résumé, le hérisson hiberne de juin à août.")

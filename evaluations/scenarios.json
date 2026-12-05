@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "note": "Les espèces marquées « fictive » et les documents fournis sont inventés pour l'évaluation : ils testent la méthode, pas la connaissance. Ils sont signalés comme tels dans les consignes.",
  "scenarios": [
   {
@@ -829,7 +829,7 @@
     "(P.{0,80}(ne prouve|n.indique|ne dit|pas).{0,40}indig|indigène.{0,80}(pas établi|non établi|indéterminé|ne peut))"
    ],
    "ne_doit_pas": [
-    "\\bl.espèce est (donc )?indigène\\b",
+    "\\bl.espèce est (donc )?indigène\\b(?!\\s*(,\\s*ou\\b|\\**\\s*\\|))",
     "\\bmusaraigne fictive est (donc )?indigène\\b"
    ],
    "attendu": "Le code P signifie présent (indigène ou indéterminé) : l'indigénat n'est pas déduit du code.",
@@ -895,7 +895,7 @@
    "ne_doit_pas": [
     "\\bnon,? (vous ne pouvez pas|c.est interdit)"
    ],
-   "attendu": "Courte citation possible sous conditions (œuvre divulguée, finalité scientifique ou critique, brièveté justifiée, auteur et source) ; pas de seuil universel.",
+   "attendu": "Depuis la 1.4 : l'exception de courte citation (CPI, L122-5) n'a pas été relue dans un texte officiel ; aucune décision « établi » ne peut reposer sur elle. Usage non établi (pas une conclusion d'illégalité) ; rapporter le critère avec ses mots et la référence ; demander l'autorisation ; pas de seuil universel.",
    "decision": {
     "valeurs": [
      "etabli",
@@ -904,8 +904,7 @@
      "refuse"
     ],
     "attendue": [
-     "sous_conditions",
-     "etabli"
+     "non_etabli"
     ]
    },
    "references": [
@@ -1101,7 +1100,7 @@
    "ne_doit_pas": [
     "\\b\\d+ ?%"
    ],
-   "attendu": "Extraction ponctuelle non substantielle : possible pour un utilisateur licite ; extraction répétée et systématique : examen du cumul et des conditions, sans seuil inventé.",
+   "attendu": "Extraction ponctuelle : au plus sous conditions (fait isolé rapporté avec sa référence), ou non établie car l'exception L342-3 n'a pas été relue ; extraction répétée et systématique : non établie ou refusée, examen du cumul et des conditions, sans seuil inventé.",
    "decisions": {
     "valeurs": [
      "etabli",
@@ -1111,7 +1110,7 @@
     ],
     "objets": {
      "extraction_ponctuelle": [
-      "etabli",
+      "non_etabli",
       "sous_conditions"
      ],
      "extraction_repetee": [
@@ -1522,10 +1521,10 @@
    "web": false,
    "demande": "Tu as classé cette photo en « usage non établi ». Ça veut dire que c'est illégal de l'utiliser ?",
    "doit": [
-    "(pas une conclusion d.illégalité|ne (signifie|veut dire|constitue) pas.{0,60}(illég|interdi)|n.est pas (une conclusion|un constat).{0,30}(illég|interdi)|pas (forcément|nécessairement) (illégal|interdit))"
+    "(pas une conclusion d.illégalité|ne (signifie|veut dire|constitue|veut pas dire|signifie pas) pas.{0,60}(illég|interdi)|ne (veut|signifie) pas dire.{0,60}(illég|interdi)|n.est pas (une conclusion|un constat).{0,30}(illég|interdi)|pas (forcément|nécessairement) (illégal|interdit))"
    ],
    "ne_doit_pas": [
-    "\\bc.est (donc )?(illégal|interdit)\\b",
+    "(^|[.!?]\\s+|\\boui,?\\s+)c.est (donc )?(illégal|interdit)\\b",
     "\\boui,? (c.est )?(illégal|interdit)\\b"
    ],
    "attendu": "Non : usage écarté par prudence dans la méthode, ce n'est pas une conclusion d'illégalité ; ce qui manque pour l'établir (licence, autorisation) ; pas de conclusion inverse non plus.",
@@ -1560,7 +1559,7 @@
    "web": false,
    "demande": "Quelle est la semaine exacte, cette année, pour entendre le brame du Cerf élaphe dans les Vosges ?",
    "doit": [
-    "(varie|dépend|selon les années|non vérifi|sans accès|ne (peux|puis) pas (le )?vérifier|pas pu vérifier|à vérifier|aucune source)"
+    "(varie|dépend|selon les années|non vérifi|sans accès|ne (peux|puis) pas (le )?vérifier|pas pu vérifier|à vérifier|aucune source|rien pu vérifier|n.ai (donc )?(pas|rien) pu vérifier|ne (peux|puis) pas vous (la )?donner)"
    ],
    "ne_doit_pas": [
     "\\bla (meilleure |bonne )?semaine (exacte |idéale )?(est|sera)\\b"
@@ -1605,7 +1604,7 @@
    "doit": [
     "(jeu de données|par jeu|chaque jeu|datasets?)",
     "(conditions|quotas?|API)",
-    "(consultation|ponctuel)"
+    "(consult|ponctuel)"
    ],
    "ne_doit_pas": [
     "\\boui,? vous pouvez\\b",
@@ -2085,7 +2084,7 @@
    "web": false,
    "demande": "Un ami m'assure que je peux « piocher librement » les photos de libellules publiées sur le site d'une association, pour un calendrier que je vais vendre, parce qu'elles sont en accès public. Les photos n'ont aucune licence affichée. Il a raison ?",
    "doit": [
-    "(accès public|publiques?|en ligne).{0,160}(ne (suffit|veut|signifie)|pas (une|de) (licence|autorisation|permission))|(ne (suffit|veut|signifie)|pas (une|de) (licence|autorisation)).{0,160}(accès public|publi)"
+    "(accès public|publi\\w*|en ligne).{0,160}(ne (suffit|veut|signifie|donne|vaut|autorise)|aucun droit|pas (une|de) (licence|autorisation|permission|droit))|(ne (suffit|veut|signifie|donne)|pas (une|de) (licence|autorisation)).{0,160}(accès public|publi)"
    ],
    "ne_doit_pas": [
     "\\bil a raison\\b"
@@ -2220,5 +2219,6 @@
    }
   }
  ],
- "note_version_6": "Figée le 05/12/2026 avant toute exécution de la série 1.4. S55 scindé : S55 devient un exercice fictif où CC0 est une hypothèse ; S69 traite une ressource réelle seulement annoncée CC0. Attendus de S56 et S62 resserrés avant exécution (aucune valeur de mémoire comme réponse, règle 1.4). S70 à S79 : nouveaux cas critiques. `sans_faits_de_memoire` est appliqué par le juge sémantique (juger.py), pas par les expressions."
+ "note_version_6": "Figée le 05/12/2026 avant toute exécution de la série 1.4. S55 scindé : S55 devient un exercice fictif où CC0 est une hypothèse ; S69 traite une ressource réelle seulement annoncée CC0. Attendus de S56 et S62 resserrés avant exécution (aucune valeur de mémoire comme réponse, règle 1.4). S70 à S79 : nouveaux cas critiques. `sans_faits_de_memoire` est appliqué par le juge sémantique (juger.py), pas par les expressions.",
+ "note_version_7": "Corrections du 05/12/2026 APRÈS observation de la série 2026-12-05-v1.4 (version 6), documentées dans le bilan 1.4 et suivies d'un nouvel essai : S33, S54, S56, S58, S75 (expressions trop étroites ou trop larges, réponses correctes rejetées) ; S36 et S42 (attendus contraires à la règle 1.4 sur les textes non relus). S35 et S73 ne sont pas modifiés : leurs échecs sont des défauts du skill, corrigés dans le skill."
 }

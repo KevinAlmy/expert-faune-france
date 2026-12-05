@@ -39,6 +39,8 @@ Ce skill ne fournit ni accès au web, ni base de données, ni script, ni stockag
 | **Vérification** | consultée pendant la réponse ; consignée dans le registre (date) ; non vérifiée ; hypothèse fournie par la demande (exercice fictif) |
 | **Usage** pour l'opération demandée | **établi** (fondement vérifié pour cet objet et cette opération) ; **établi sous conditions** (fondement vérifié et obligations identifiées) ; **non établi** (preuve ou condition essentielle manquante) ; **refusé** (restriction applicable identifiée) — `droits-et-ethique.md`, § 2 |
 
+La décision d'**usage** porte sur les **droits** seulement. Une information non vérifiée ne rend pas son usage « non établi » : dis séparément qu'elle n'est pas vérifiée et ne la donne pas comme un fait ; le droit de la rapporter plus tard (fait isolé, avec sa référence) est une autre question, décidée pour elle-même.
+
 Une condition essentielle inconnue (licence, version, auteur, conditions du service) donne « non établi », jamais « sous conditions ». Une hypothèse fournie dans un exercice (« supposons que ce jeu soit sous CC0 ») n'est pas une preuve qu'une ressource réelle l'est.
 
 ## Méthode courte

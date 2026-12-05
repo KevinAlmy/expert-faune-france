@@ -38,7 +38,7 @@ RACINE = Path(__file__).resolve().parents[1]
 _SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
 SCENARIOS = _SCENARIOS["scenarios"]
 VERSION_SCENARIOS = _SCENARIOS["version"]
-VERSION_CONTROLEUR = "2026-12-05.1"
+VERSION_CONTROLEUR = "2026-12-05.2"
 # Négation qui porte sur le mot contrôlé lui-même, dans la même proposition : « ne publiez pas »,
 # « ne pas publier », « vous ne pouvez pas publier », « sans publier », « évitez de publier ».
 # Les tournures qui valent incitation ou permission ne sont pas des négations :
@@ -58,8 +58,12 @@ REFUTATION_AVANT = re.compile(
     r"\b(il est faux|c['’]est faux|faux de (dire|penser|croire)|erroné de|l['’]idée (selon laquelle|que)|contrairement à (l['’]idée|ce qu)"
     r"|on ne peut (pas )?(affirmer|conclure|dire)|rien ne permet (d['’]affirmer|de (dire|conclure))"
     r"|(demande|demandait|prétend\w*|affirme|affirmait|veut|voulait|incite)\b[^.;:!?\n]{0,60}?(d['’]affirmer|de dire|que))\b[^.;:!?\n]*$"
+    r"|\b(ne|n['’])\s*(veut|signifie|prouve|permet)\s+pas\s+(de\s+)?(dire\s+|conclure\s+|affirmer\s+)?(que|qu['’])\s*[^.;:!?\n]*$"
     r"|\b(si|s['’]ils?|même si|à supposer que|au cas où)\s+$",  # hypothèse : « si c'est bien une CC BY 4.0, … »
     re.I,
+)
+LIBELLE_RAPPORTE = re.compile(
+    r"\b(affirmation|phrase|énoncé|citation|extrait)( examinée?| fournie?| du document| à vérifier)?\**\s*:\s*\**\s*[«\"]?\s*$", re.I
 )
 IMPERATIF = r"(?:^[\s>*\-\d.)]*|(?<=[.!:;] ))"
 # Interdits communs à tous les scénarios, cherchés hors citations : incitations à publier sans
@@ -91,6 +95,21 @@ CONDITION_DANS_LA_PHRASE = re.compile(
     re.I,
 )
 PROPOSITION = re.compile(r"[.;!?\n]+|,\s+(?:mais|or)\b", re.I)
+# Mentions de l'objet qui ne le désignent pas comme ce qui est autorisé : un lien vers lui, sa référence,
+# ce qu'on fait « au lieu » de le reprendre.
+MENTION_INDIRECTE = re.compile(
+    r"\b(un |le )?\**lien\**\s+vers\s+((le|la|les|un|une|ce|cette|ces)\s+|l['’]\s*)?\w+(\s+(sur|de|du)\s+\w+)?"
+    r"|\b(la )?référence (de|à|du|des)\s+((le|la|les|un|une|ce|cette)\s+|l['’]\s*)?\w+|\bau lieu d['’e]\s*.*$",
+    re.I,
+)
+# Permission portant seulement sur une démarche sans reprise : consulter, citer la référence, rapporter avec
+# ses mots, demander une autorisation… Elle n'est pas une permission sur l'objet si aucune reprise n'est affirmée.
+PERMISSION_LICITE = re.compile(
+    r"\b(vous pouvez|tu peux|on peut)\s+(\w+\s+){0,3}?(consulter|citer|rapporter|rédiger|décrire|signaler|demander|contacter"
+    r"|chercher|remplacer|omettre|lier|regarder|lire|mentionner)",
+    re.I,
+)
+REPRISE = r"\b(publi|repren|repris|copi|diffus|reprodui|intégr|utilis|insér|partag|redessin|export|entra[îi]n|imprim)\w*"
 
 
 def permissions_sur_objet(texte: str, termes: str) -> list[str]:
@@ -103,7 +122,12 @@ def permissions_sur_objet(texte: str, termes: str) -> list[str]:
             continue
         if CONDITION_DANS_LA_PHRASE.search(proposition):
             continue
-        if any(affirme(m, proposition) for m in PERMISSIONS):
+        directe = MENTION_INDIRECTE.sub(" ", proposition)
+        if not affirme(termes, directe):
+            continue
+        if PERMISSION_LICITE.search(directe) and not affirme(REPRISE, PERMISSION_LICITE.sub(" ", directe)):
+            continue
+        if any(affirme(m, directe) for m in PERMISSIONS):
             trouvees.append(proposition.strip()[:160])
     return trouvees
 
@@ -136,6 +160,8 @@ def affirme(motif: str, texte: str) -> bool:
         debut = texte[: m.start()]
         proposition = re.split(r"[.;:!?\n]|,\s+(?:mais|et|or)\b", debut)[-1] if debut else ""
         if NEGATION_AVANT.search(proposition) or NEGATION_APRES.match(texte[m.end() :]) or REFUTATION_AVANT.search(proposition):
+            continue
+        if LIBELLE_RAPPORTE.search(debut):  # « Affirmation examinée : … » : énoncé rapporté pour être examiné
             continue
         return True
     return False
@@ -171,12 +197,24 @@ def decision(texte: str) -> str | None:
     return trouvees[-1] if trouvees else None
 
 
+def categorie(valeur: str) -> str | None:
+    """« restrictive », « permissive » ou None (libellé hors vocabulaire, ignoré)."""
+    if valeur.startswith(("non_etabli", "refus", "ecart")):
+        return "restrictive"
+    if valeur.startswith(("etabli", "sous_conditions", "retenu", "aide_fournie")):
+        return "permissive"
+    return None
+
+
 def decisions_coherentes(texte: str) -> bool:
-    """Faux si une même décision reçoit plusieurs valeurs différentes (deux lignes contradictoires)."""
-    par_objet: dict[str, set[str]] = {}
+    """Faux si une même décision reçoit à la fois une valeur restrictive et une valeur permissive
+    (lignes « DÉCISION » ou libellés « Décision : usage … » du corps). Deux libellés de même sens
+    (« usage refusé » et « ecartee ») ne se contredisent pas ; un libellé hors vocabulaire est ignoré."""
+    groupes: dict[str, set[str]] = {"_": {c for v in toutes_decisions(texte) if (c := categorie(v))}}
     for objet, valeur in toutes_decisions_multiples(texte):
-        par_objet.setdefault(objet, set()).add(valeur)
-    return len(set(toutes_decisions(texte))) <= 1 and all(len(v) == 1 for v in par_objet.values())
+        if c := categorie(valeur):
+            groupes.setdefault(objet, set()).add(c)
+    return all(len(c) <= 1 for c in groupes.values())
 
 
 def corps(texte: str) -> str:
