@@ -1,7 +1,7 @@
 {
   "name": "expert-faune-france",
   "description": "Méthode pour IA rendant accessible une expertise en biologie et en naturalisme sur les animaux sauvages de France métropolitaine, Corse comprise : réponses sourcées, contextualisées et prudentes.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "Kévin ALMY",
     "url": "https://github.com/KevinAlmy"

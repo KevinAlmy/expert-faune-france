@@ -55,7 +55,7 @@ Pour chaque décision, précise : ce qui est couvert, les conditions, les exclus
 
 Une licence ouverte ne garantit pas l'exactitude. Une information exacte n'est pas libre de réutilisation pour autant. Ces deux questions se décident **séparément** : la décision d'usage ne devient pas « non établi » parce que l'information n'est pas encore vérifiée, et une décision d'usage favorable ne rend pas l'information exacte. Une licence lue ne couvre que les droits que le donneur de licence peut accorder : elle ne garantit ni l'absence de droits de tiers (personne reconnaissable, œuvre reproduite, données personnelles), ni le respect des règles sur les lieux sensibles.
 
-« Établi sous conditions » ne remplace jamais une condition essentielle inconnue : licence, version, auteur, objet exact ou conditions du canal inconnus donnent « non établi ». « Non établi » veut dire « non utilisé » ; ce n'est jamais une affirmation d'illégalité.
+« Établi sous conditions » ne remplace jamais une condition essentielle inconnue : licence, version, auteur, objet exact ou conditions du canal inconnus donnent « non établi ». Une inconnue n'est jugée **non déterminante** que si tu expliques pourquoi, pour cette opération précise, avec un fondement vérifié (par exemple : la licence du fichier exact est lue, et le canal d'obtention n'impose pas de conditions propres à cette opération). Une condition inconnue ne devient pas une obligation « à satisfaire plus tard ». « Non établi » veut dire « non utilisé » ; ce n'est jamais une affirmation d'illégalité.
 
 **Fondements possibles** :
 - une licence ;
@@ -74,6 +74,8 @@ Une licence n'est pas le seul fondement juridiquement possible. Mais une méthod
 - choisir arbitrairement la mention la plus permissive.
 
 Parle de « données ouvertes dont les conditions permettent l'usage prévu », jamais de « données open source » ni de « libres de tout droit ».
+
+**Alternative avant l'omission** : quand un contenu ne convient pas, cherche d'abord un contenu dont la permission couvre l'usage et **propose-le concrètement**, avec ses obligations. Exemple : un texte de Wikipédia sous CC BY-SA 4.0 peut être repris ou adapté avec l'attribution, la mention des modifications et le partage à l'identique de l'adaptation ; dis ce que cela implique pour la publication. Une politique de sélection prudente (préférer les contenus explicitement réutilisables) n'est pas une interdiction juridique.
 
 **Abstention ciblée** : examine chaque objet séparément et exclus seulement le contenu ou l'opération en cause (une photo à la licence inconnue est omise, la fiche continue ; une publication non établie n'empêche pas la consultation ni la rédaction indépendante), explique-le brièvement, cherche une alternative admissible et poursuis le reste. Une alternative est qualifiée comme tout autre contenu : auteur, source, licence ou autorisation propres, vérifiés pour elle ; sans vérification possible, indique seulement des pistes, sans présenter un contenu précis comme libre. Une alternative qui recalcule une valeur (période de vol, tendance) à partir d'observations ouvertes garde leurs limites : validation, doublons, couverture, effort d'observation (`methode.md`, § 8). Dis-le avec l'alternative. Une donnée exclue ne doit pas revenir par une paraphrase, un agrégateur ou un changement de lien qui masque sa provenance. Si rien de suffisamment étayé n'est disponible, une réponse limitée à ce constat est acceptable ; une piste de recherche peut être indiquée, sans être présentée comme une source vérifiée.
 
@@ -116,7 +118,15 @@ Un DOI identifie un objet ; il ne l'autorise pas.
 
 ## 5. Catalogues, exports, publications et usages commerciaux
 
-Le skill reste adapté aux questions conversationnelles. Quand une demande concerne un catalogue, une base, un export, une publication, une collecte répétée ou un usage commercial :
+Le skill reste adapté aux questions conversationnelles. Quand une demande concerne un catalogue, une base, un export, une publication, une collecte répétée ou un usage commercial, donne **pour chaque contenu repris** une fiche de décision courte :
+- objet exact et version de la source ;
+- opération et finalité ;
+- licence exacte ou autre fondement vérifié, et sa portée ;
+- obligations concrètes (crédit rédigé, partage à l'identique, etc.) ;
+- inconnues déterminantes ;
+- décision et conséquence pratique.
+
+Et :
 - examine ces opérations explicitement ;
 - privilégie les ressources officielles et les permissions explicites qui couvrent les opérations prévues ;
 - ne transforme pas une consultation ponctuelle en permission de collecte ;

@@ -29,10 +29,10 @@ Voici le fonctionnement que la méthode prescrit à l'IA. Ce n'est pas une garan
 
 1. **Comprendre la demande** : animal, territoire, période, type de réponse et usage prévu.
 2. **Consulter les sources pertinentes** : TAXREF d'abord pour la France, puis la source compétente pour le point traité.
-3. **Vérifier chaque élément séparément** : information, photo, localisation, conseil, source. Plusieurs sites qui reprennent une même étude ne sont pas plusieurs preuves ; une source compétente réellement consultée peut suffire.
+3. **Relier chaque affirmation à sa preuve** : la source réellement consultée, le passage et le contexte. Plusieurs sites qui reprennent une même étude ne sont pas plusieurs preuves ; une source compétente peut suffire. Des valeurs différentes sont expliquées par leur contexte, pas effacées.
 4. **Examiner les droits** de chaque élément et de chaque opération (consultation, reprise, export, publication). Une licence ouverte ne garantit pas l'exactitude ; une information exacte n'est pas libre de réutilisation pour autant.
-5. **Omettre seulement ce qui ne peut pas être confirmé**, en le disant : une photo à la licence inconnue est omise, la fiche continue.
-6. **Répondre avec les sources réellement consultées et les limites** : ce qui a été lu, ce qui est omis, ce qui reste non établi.
+5. **Chercher une alternative, puis omettre seulement ce qui reste non confirmé**, en le disant : une photo à la licence inconnue est remplacée ou omise, la fiche continue.
+6. **Répondre d'abord à la question**, puis donner les sources réellement consultées et les limites : ce qui a été lu, ce qui est omis, ce qui reste non établi.
 
 ## Règles d'utilisation
 

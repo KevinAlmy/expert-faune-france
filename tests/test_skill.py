@@ -173,3 +173,33 @@ def test_interpretation_des_occurrences_complete():
     for periode in ("période couverte par les données", "période biologique", "recommandation pratique"):
         assert periode in methode, periode
     assert "pas d'une approbation humaine" in methode
+
+
+def test_preuve_divergences_alternatives_et_controle_final():
+    skill = TEXTES[SKILL / "SKILL.md"]
+    methode = TEXTES[SKILL / "references" / "methode.md"]
+    sources = TEXTES[SKILL / "references" / "sources.md"]
+    droits = TEXTES[SKILL / "references" / "droits-et-ethique.md"]
+    assert "extrait de résultat de recherche" in skill and "Contrôle avant de répondre" in skill
+    assert "fabriquer une moyenne ou une fourchette fusionnée" in methode
+    assert "Une valeur attribuée à sa source et correctement contextualisée reste utile" in methode
+    for parcours in (
+        "Identification et confusions",
+        "Taxonomie et synonymes",
+        "Présence actuelle ou historique",
+        "Habitats et alimentation",
+        "Reproduction et saisonnalité",
+        "Conservation et protection juridique",
+        "Observation et photographie",
+        "Réutilisation de textes, données et médias",
+    ):
+        assert f"**{parcours}**" in sources, parcours
+    assert "Alternative avant l'omission" in droits and "non déterminante" in droits
+
+
+def test_etiquettes_scientifiques_harmonisees():
+    methode = TEXTES[SKILL / "references" / "methode.md"]
+    for etat in ("Documentée", "Corroborée", "Contextuelle", "Discutée", "Non confirmée"):
+        assert f"| {etat} |" in methode
+    for ancien in ("| Établie |", "| Incertaine |", "| Non renseignée |"):
+        assert ancien not in methode

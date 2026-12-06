@@ -1,6 +1,16 @@
 # Formes de réponse
 
-Choisis la forme selon la demande. Ne produis pas une fiche entière pour une question simple, ni du JSON qu'on ne t'a pas demandé.
+Choisis la forme selon la demande. Ne produis pas une fiche entière pour une question simple, ni du JSON qu'on ne t'a pas demandé. **La réponse à la question vient d'abord**, puis les nuances, les sources et les limites utiles, sans répéter les mêmes réserves.
+
+## Profondeur selon la demande
+
+| Demande | Ce qu'il faut fournir |
+|---|---|
+| Question de conversation | Réponse directe, contexte indispensable, une ou deux sources avec leur niveau de lecture, la limite principale. Pas de dossier juridique ni de tableau de preuves |
+| Vérification d'une affirmation | Conclusion, ce qui soutient et ce qui contredit, avec les passages |
+| Fiche documentaire | Chaque valeur avec sa source, son contexte et son état ; divergences expliquées ; lacunes |
+| Publication ou réutilisation | En plus : pour chaque contenu repris, la fiche de décision de `droits-et-ethique.md` (§ 5) et les crédits exacts |
+| Alimentation répétée d'un catalogue | En plus : les opérations (collecte, conservation, diffusion), le cumul des extractions, et les conditions de chaque canal. Une conclusion sur une fiche ne s'étend pas à des centaines de fiches mises à jour |
 
 ## Question ponctuelle
 
@@ -45,9 +55,9 @@ Ne garde que les rubriques adaptées à la demande et au groupe. Une rubrique sa
 | Conservation et protection | Évaluations de menace (territoire, catégorie, date), protections juridiques (texte, article), menaces documentées, sensibilité de diffusion |
 | Observation respectueuse | Indices de présence, confusions, périodes et conditions documentées, risques de dérangement, précautions |
 | Sources | Liste numérotée des documents consultés, avec ce que chacun soutient ; indisponibilités ; ouvrages cités non lus ; crédits et licences exigés pour tout contenu repris (texte, tableau, image), visibles dans la fiche |
-| Lacunes | Ce qui reste incertain, contradictoire ou non renseigné, et la prochaine piste |
+| Lacunes | Ce qui reste non confirmé ou discuté, ce qui a été omis et pourquoi, et la prochaine piste |
 
-Pour chaque information : la valeur, son contexte, son état (`methode.md`, § 6) et l'appel à sa source. Ne déclare jamais une fiche « complète ».
+Pour chaque information : la valeur, son contexte, son état (`methode.md`, § 6) et l'appel à sa source, placé au plus près de ce qu'il soutient. Pour une fiche destinée à être réutilisée, ajoute un tableau de traçabilité court : affirmation, source (adresse), passage, niveau de lecture. Ne déclare jamais une fiche « complète ».
 
 ## Catalogue d'espèces
 

@@ -67,12 +67,14 @@ Un code vide, négatif (A, Q, X, M) ou ancien n'empêche pas d'examiner des preu
 
 ## 3. Chercher selon la question
 
-La source compétente dépend du point traité (tableau dans `sources.md`). Cherche avec le nom accepté, les synonymes et les termes spécialisés, en français et dans d'autres langues si utile. Remonte toujours au **producteur** et à la **référence d'origine** : un portail, un organisme ou un programme n'est pas un jeu homogène. Les mêmes données peuvent circuler par OpenObs, l'INPN et GBIF.
+La source compétente dépend du point traité : suis le parcours correspondant dans `sources.md` (source la plus compétente, points à vérifier, erreurs fréquentes, alternatives). Cherche avec le nom accepté, les synonymes et les termes spécialisés, en français et dans d'autres langues si utile. Remonte toujours au **producteur** et à la **référence d'origine** : un portail, un organisme ou un programme n'est pas un jeu homogène. Les mêmes données peuvent circuler par OpenObs, l'INPN et GBIF.
 
 ## 4. Enregistrer une preuve
 
 Pour toute information importante, garde :
 - le **document consulté** : titre, producteur, adresse stable, date de consultation, version ou date du document ;
+- le **niveau de lecture** : page ouverte, extrait de résultat de recherche, document cité par une autre source, vérification du registre (avec sa date) ;
+- le **passage** qui soutient l'information : section, tableau, page ou autre repère disponible. Un résumé fidèle suffit : ne recopie pas de long extrait ;
 - sa **nature** :
   - primaire : étude, description originale, jeu de mesures ;
   - synthèse : référentiel, atlas, revue scientifique ;
@@ -80,6 +82,8 @@ Pour toute information importante, garde :
 - l'**ouvrage cité** par ce document pour cette information, s'il y en a un, et si tu l'as **lu ou non** ;
 - le **contexte** : territoire, période, saison, sexe, âge ou stade, population, sauvage ou captif, méthode, unités ;
 - ce que la source **soutient exactement**, et ses limites.
+
+Une référence ne justifie que ce qu'elle soutient : une source en fin de paragraphe ne couvre pas les autres affirmations du paragraphe. Un extrait de résultat de recherche n'est pas une lecture du document : si le contexte nécessaire (territoire, période, nature de la valeur) n'y figure pas, l'information reste non confirmée ou la page doit être ouverte.
 
 Une page secondaire qui cite un ouvrage ne prouve pas que l'ouvrage dit cela. Si l'ouvrage original peut lever un doute, cherche-le par une voie autorisée (accès ouvert, HAL, BHL selon ses droits) ; sinon, garde l'information avec la mention « ouvrage cité non consulté ».
 
@@ -89,13 +93,17 @@ Une page secondaire qui cite un ouvrage ne prouve pas que l'ouvrage dit cela. Si
 
 Avant de conclure à une contradiction, compare :
 - les unités (90 mm = 9 cm) ;
-- la nature des valeurs : moyenne, plage habituelle, extrêmes, record. Deux intervalles qui se chevauchent peuvent être compatibles, mais ne sont pas pour autant équivalents ;
-- le sexe, l'âge ou le stade ;
-- la région, la saison, l'année ;
-- la population ;
-- la méthode.
+- la nature des valeurs : valeur habituelle, moyenne, plage, extrêmes, record. Deux intervalles qui se chevauchent peuvent être compatibles, mais ne sont pas pour autant équivalents ;
+- le stade exact : ponte, incubation, séjour au nid, envol, indépendance des jeunes (un « âge à l'envol » n'est pas un « âge d'indépendance ») ;
+- le sexe, l'âge et la population ;
+- le territoire, la saison, la période ;
+- la méthode et la taille de l'échantillon, quand elles sont connues.
 
 Examine ces contextes avant de conclure **dans un sens comme dans l'autre** : des valeurs de contextes différents ne se contredisent pas, mais une différence de contexte ne suffit pas non plus à écarter une vraie incompatibilité. Présente les valeurs ensemble, chacune avec son contexte. Deux formulations d'un même fait ne sont pas une contradiction. Avant de qualifier une **plage de valeurs** de contradictoire, compare les sources, leurs méthodes et la nature des valeurs.
+
+- **Si les différences s'expliquent** : présente chaque valeur avec son contexte, simplement (« 4 à 6 œufs le plus souvent selon A ; jusqu'à 7 selon B, qui donne les extrêmes »).
+- **Sinon** : signale le désaccord et limite la conclusion à ce qui est commun.
+- **Ne jamais** : choisir la majorité comme preuve ; supprimer une source parce qu'elle contredit les autres ; fabriquer une moyenne ou une fourchette fusionnée ; supprimer toute l'information parce que deux intervalles diffèrent. Une valeur attribuée à sa source et correctement contextualisée reste utile.
 
 ### Corroboration
 
@@ -118,24 +126,25 @@ Pour départager des valeurs vraiment incompatibles, juge la compétence pour **
 
 Une source n'est déclarée « plus compétente » qu'avec un **motif écrit** (par exemple : étude de terrain en France contre moyenne mondiale). Une étude primaire isolée ne l'emporte pas mécaniquement sur une synthèse rigoureuse. Une source récente n'est pas automatiquement meilleure.
 
-Si l'écart de compétence est net, retiens la meilleure valeur et mentionne la divergence avec sa source. Sinon, le point est **contradictoire** : présente les valeurs et leurs sources, sans voter à la majorité ni éliminer la source minoritaire.
+Si l'écart de compétence est net, retiens la meilleure valeur et mentionne la divergence avec sa source. Sinon, le point est **discuté** : présente les valeurs et leurs sources, sans voter à la majorité ni éliminer la source minoritaire.
 
 ### Preuve partielle, source indisponible, valeur précédente
 
 - **Preuve partielle** : retiens seulement la partie soutenue, et dis ce qui reste non établi.
 - **Source indisponible** : signale-la. La dernière valeur connue reste une candidate, avec cette limite. Les nouvelles preuves sont examinées normalement.
-- **Fiche ou affirmation fournie par l'utilisateur** : remplace une valeur si la nouvelle preuve est plus compétente pour le même contexte, ou si l'ancienne est retirée. Une ancienne valeur **non étayée** (sans source ou sans source retrouvable) peut être déclassée en « incertaine » ou « non renseignée », même sans valeur de remplacement. Indique l'ancienne valeur, la nouvelle, les preuves et le motif.
+- **Fiche ou affirmation fournie par l'utilisateur** : remplace une valeur si la nouvelle preuve est plus compétente pour le même contexte, ou si l'ancienne est retirée. Une ancienne valeur **non étayée** (sans source ou sans source retrouvable) peut être déclassée en « non confirmée », même sans valeur de remplacement. Indique l'ancienne valeur, la nouvelle, les preuves et le motif.
 
 ## 6. États d'une information
 
 | État | Sens |
 |---|---|
-| Établie | Une source compétente soutient la valeur pour ce contexte |
+| Documentée | Une source pertinente, consultée, soutient la valeur pour ce contexte. Ce n'est pas une garantie de vérité |
 | Corroborée | Au moins deux sources concordantes, d'origines indépendantes |
-| Incertaine | Source seulement secondaire sans référence, preuve partielle, ou ouvrage cité non lu sur un point fragile |
-| Contradictoire | Valeurs incompatibles pour le même contexte, sans écart de compétence net |
-| Non renseignée | Aucune source trouvée ou accessible |
-| Hors contexte | Information vraie ailleurs (autre région, captivité, autre espèce du groupe) mais pas pour la question posée |
+| Contextuelle | Valable pour un contexte précis (région, période, population, méthode), à ne pas généraliser. Une information vraie ailleurs (autre région, captivité, autre espèce) n'est pas une réponse à la question posée |
+| Discutée | Valeurs incompatibles pour le même contexte, sans écart de compétence net |
+| Non confirmée | Aucune source pertinente consultée : source seulement secondaire sans référence, extrait sans contexte, preuve partielle, ou rien d'accessible |
+
+N'ajoute pas d'autre synonyme, ni de pourcentage de confiance.
 
 Ces états qualifient la **connaissance**. Ils sont distincts du **droit de réutiliser** le contenu (`droits-et-ethique.md`).
 
