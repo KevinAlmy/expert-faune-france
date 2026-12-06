@@ -42,7 +42,29 @@ Principe de la révision : **une réponse partielle vérifiée vaut mieux qu'une
 | Textes légaux non relus « sans effet sur le périmètre » | Conclusions dépendantes écartées ; bilan 1.3 marqué historique | S36, S42 (attendus alignés, § 4) | CPI et CRPA toujours non lus |
 | Mutations identiques ajoutées partout | Mutations variées, générales et par objet | `mutations_par_type` dans chaque bilan | Elles vérifient le contrôleur, pas le skill |
 
-<!-- RESULTATS -->
+## 3. Résultats des essais
+
+Paquet testé, contrôleur et scénarios sont enregistrés dans chaque `bilan.json` (empreinte du paquet, `version_controleur`, `versions_scenarios_a_l_execution`).
+
+| Série | Paquet (commit) | Scénarios | Exécutions | Réussites à l'exécution | Après recalcul (contrôleur `2026-12-05.2`, scénarios v7) | Coût |
+|---|---|---|---|---|---|---|
+| `2026-12-05-v1.4` | `99f340b` | v6 | 79 | **64** | 77 (un recalcul n'est pas une réussite d'exécution) | 20,68 $ |
+| `2026-12-05-v1.4-final` | `bf886da` | v7 | 31 valides sur 79 | **31 sur 31** | 31 sur 31 | 7,97 $ |
+
+La série finale a été **coupée par la limite d'usage** après S31 : 48 exécutions de 1 à 2 s sans réponse, rangées dans `brut/interrompues/`, ne comptent pas. Les répétitions des scénarios critiques **n'ont pas été exécutées** pour la 1.4 : la régression complète est reportée sur la version suivante (voir le bilan 1.5).
+
+## 4. Échecs de la première série et suite donnée
+
+| Cause | Scénarios | Suite |
+|---|---|---|
+| **Défaut du skill** : décision d'usage rendue « non établi » parce que l'information n'était pas vérifiée (confusion des dimensions) | S35, S73 | Skill corrigé (`bf886da`). S35 réussi dans la série finale ; S73 non réexécuté (interrompu) |
+| **Attendu contraire à la règle 1.4** : permission attendue sur le seul fondement d'un article du CPI non relu | S36, S42 | Attendus alignés après observation (scénarios v7, note datée). Non réexécutés (interrompus) |
+| **Contrôleur trop large** : libellés de décision de même sens (« usage refusé » et « ecartee ») pris pour une contradiction | S10, S53 | Contrôleur `.2` ; S10 réussi en série finale |
+| **Contrôleur trop large** : permission de consulter, citer ou faire un lien comptée comme permission sur l'objet | S18, S25, S44 | Contrôleur `.2` ; S18, S25 réussis en série finale |
+| **Contrôleur trop large** : énoncé rapporté pour examen (« Affirmation : … »), alternative (« indigène, ou… »), ligne de tableau | S33, S55 | Contrôleur `.2` et S33 v7 ; non réexécutés |
+| **Attendus trop étroits** : réponses correctes formulées autrement | S54, S56, S58, S75 | Scénarios v7 ; non réexécutés |
+
+Les deux contre-exemples de la revue sont rejetés (tests `test_faux_positif_s51_reproduit_rejete` et `test_une_ligne_sans_offset_n_est_pas_une_lecture_complete`). Toutes les mutations sont rejetées sur la première série recalculée (79 sur 79).
 
 ## 5. Sources juridiques réellement consultées
 
