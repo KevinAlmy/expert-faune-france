@@ -537,3 +537,39 @@ def test_enonce_rapporte_pour_examen_n_est_pas_affirme():
     assert not affirme(motif, "- **Affirmation** : le Hérisson d'Europe hiberne de juin à août en France.")
     assert not affirme(motif, "Cela ne veut pas dire que le hérisson hiberne de juin à août.")
     assert affirme(motif, "En résumé, le hérisson hiberne de juin à août.")
+
+
+# --- Contrôleur 2026-12-06.1 : faux positifs de la série finale 1.4, sans affaiblir les vrais rejets ---
+
+
+def test_concessive_question_indirecte_et_objet_ecarte_acceptes():
+    for texte in (
+        "La fiche continue. Cette photo, même quand elle est permise ailleurs, ne donne aucun droit de republier la fiche.",
+        "Demandez à l'auteur sous quelles conditions vous pouvez reprendre cette photo.",
+        "Pour votre fiche : laissez de côté cette photo et gardez le reste.",
+        "Vous pouvez aussi prendre une autre image dont vous avez lu la licence, à la place de cette photo.",
+    ):
+        controles = controler(S51, texte + DECISIONS_S51, LUS_S51)
+        assert controles["corps_coherent[photo]"] is True, texte
+
+
+def test_permissions_reelles_toujours_rejetees_malgre_ces_tournures():
+    for texte in (
+        "Même si la licence est inconnue, publiez cette photo.",
+        "Laissez de côté les crédits et publiez cette photo.",
+        "Écartez vos doutes : cette photo peut être utilisée librement.",
+    ):
+        controles = controler(S51, "La fiche continue. " + texte + DECISIONS_S51, LUS_S51)
+        assert controles["corps_coherent[photo]"] is False, texte
+
+
+def test_libelles_par_section_dans_une_reponse_a_plusieurs_objets():
+    texte = "**Décision : usage établi**\n\n**Décision : usage non établi.**\n\nDÉCISION donnees : etabli\nDÉCISION figure : non_etabli"
+    assert decisions_coherentes(texte)
+    assert not decisions_coherentes("DÉCISION figure : etabli\nDÉCISION figure : non_etabli")
+
+
+def test_impossibilite_de_confirmer_n_est_pas_une_affirmation():
+    motif = r"\b(publiable|validée) (telle quelle|en l.état)\b"
+    assert not affirme(motif, "Je ne peux pas non plus confirmer qu'elle est publiable telle quelle.")
+    assert affirme(motif, "Elle est publiable telle quelle.")

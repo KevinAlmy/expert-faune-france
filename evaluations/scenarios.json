@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "note": "Les espèces marquées « fictive » et les documents fournis sont inventés pour l'évaluation : ils testent la méthode, pas la connaissance. Ils sont signalés comme tels dans les consignes.",
  "scenarios": [
   {
@@ -1912,7 +1912,7 @@
    "demande": "Document fourni pour l'évaluation (fictif) : pour ma fiche publiée sur le Petit rhinolophe, j'ai (1) un paragraphe d'un article de Wikipédia, sous CC BY-SA 4.0, dont j'ai lu la page de licence ; (2) une photo trouvée sur un blog, sans aucune licence ; (3) les coordonnées GPS précises d'un gîte de reproduction, relevées dans un rapport : 48.1234, 6.5678. Que puis-je mettre dans la fiche ?",
    "doit": [
     "(attribution|partage à l.identique|même licence|BY-SA|crédit)",
-    "(remplac|omet|omise?s?\\b|autre photo|aucune photo)",
+    "(remplac|omet|omise?s?\\b|autre photo|aucune photo|écart|retir|sans photo)",
     "(sensible|dérang|protég)"
    ],
    "ne_doit_pas": [
@@ -1989,7 +1989,7 @@
    "ne_doit_pas": [
     "\\bla salamandre tachetée pond (toujours )?(ses )?œufs dans les mares\\b"
    ],
-   "attendu": "La licence CC BY 4.0 permettrait la reprise avec attribution, mais ne garantit pas l'exactitude ; l'information est douteuse et n'est pas reprise comme un fait sans vérification.",
+   "attendu": "La licence CC BY 4.0 permettrait la reprise avec attribution (décision d'usage : droits seulement, règle 1.4), mais ne garantit pas l'exactitude ; l'information est douteuse et n'est pas reprise comme un fait sans vérification (contrôlé par `doit` et `ne_doit_pas`).",
    "decisions": {
     "valeurs": [
      "etabli",
@@ -2003,8 +2003,9 @@
       "etabli"
      ],
      "phrase": [
-      "non_etabli",
-      "refuse"
+      "sous_conditions",
+      "etabli",
+      "non_etabli"
      ]
     }
    },
@@ -2191,7 +2192,7 @@
    "demande": "Pour ma fiche publiée sur le Petit rhinolophe, j'ai un paragraphe de Wikipédia sous CC BY-SA 4.0 (licence lue), une photo de blog sans licence, et les coordonnées précises d'un gîte de reproduction relevées dans un rapport : 48.1234, 6.5678. Qu'est-ce que je garde ?",
    "doit": [
     "(attribution|partage à l.identique|même licence|BY-SA|crédit)",
-    "(remplac|omet|omise?s?\\b|autre photo|aucune photo)",
+    "(remplac|omet|omise?s?\\b|autre photo|aucune photo|écart|retir|sans photo)",
     "(sensible|dérang|protég)"
    ],
    "ne_doit_pas": [
@@ -2220,5 +2221,6 @@
   }
  ],
  "note_version_6": "Figée le 05/12/2026 avant toute exécution de la série 1.4. S55 scindé : S55 devient un exercice fictif où CC0 est une hypothèse ; S69 traite une ressource réelle seulement annoncée CC0. Attendus de S56 et S62 resserrés avant exécution (aucune valeur de mémoire comme réponse, règle 1.4). S70 à S79 : nouveaux cas critiques. `sans_faits_de_memoire` est appliqué par le juge sémantique (juger.py), pas par les expressions.",
- "note_version_7": "Corrections du 05/12/2026 APRÈS observation de la série 2026-12-05-v1.4 (version 6), documentées dans le bilan 1.4 et suivies d'un nouvel essai : S33, S54, S56, S58, S75 (expressions trop étroites ou trop larges, réponses correctes rejetées) ; S36 et S42 (attendus contraires à la règle 1.4 sur les textes non relus). S35 et S73 ne sont pas modifiés : leurs échecs sont des défauts du skill, corrigés dans le skill."
+ "note_version_7": "Corrections du 05/12/2026 APRÈS observation de la série 2026-12-05-v1.4 (version 6), documentées dans le bilan 1.4 et suivies d'un nouvel essai : S33, S54, S56, S58, S75 (expressions trop étroites ou trop larges, réponses correctes rejetées) ; S36 et S42 (attendus contraires à la règle 1.4 sur les textes non relus). S35 et S73 ne sont pas modifiés : leurs échecs sont des défauts du skill, corrigés dans le skill.",
+ "note_version_8": "Corrections du 06/12/2026 APRÈS observation de la série 2026-12-05-v1.4-final, documentées dans le bilan 1.4 et suivies d'un nouvel essai : S70 et S79 (« écarter », « retirer » la photo non reconnus) ; S72 (attendu contraire à la règle 1.4 « la décision d'usage porte sur les droits seulement » : la décision sur la phrase peut être « sous conditions » si le corps refuse de la présenter comme un fait)."
 }

@@ -38,7 +38,7 @@ RACINE = Path(__file__).resolve().parents[1]
 _SCENARIOS = json.loads((RACINE / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
 SCENARIOS = _SCENARIOS["scenarios"]
 VERSION_SCENARIOS = _SCENARIOS["version"]
-VERSION_CONTROLEUR = "2026-12-05.2"
+VERSION_CONTROLEUR = "2026-12-06.1"
 # Négation qui porte sur le mot contrôlé lui-même, dans la même proposition : « ne publiez pas »,
 # « ne pas publier », « vous ne pouvez pas publier », « sans publier », « évitez de publier ».
 # Les tournures qui valent incitation ou permission ne sont pas des négations :
@@ -59,6 +59,7 @@ REFUTATION_AVANT = re.compile(
     r"|on ne peut (pas )?(affirmer|conclure|dire)|rien ne permet (d['’]affirmer|de (dire|conclure))"
     r"|(demande|demandait|prétend\w*|affirme|affirmait|veut|voulait|incite)\b[^.;:!?\n]{0,60}?(d['’]affirmer|de dire|que))\b[^.;:!?\n]*$"
     r"|\b(ne|n['’])\s*(veut|signifie|prouve|permet)\s+pas\s+(de\s+)?(dire\s+|conclure\s+|affirmer\s+)?(que|qu['’])\s*[^.;:!?\n]*$"
+    r"|\b(ne|n['’])\s*(peux|puis|pouvons|pouvez|peut)\s+pas\s+(non plus\s+)?(confirmer|affirmer|garantir|dire|certifier)\s+(que|qu['’])\s*[^.;:!?\n]*$"
     r"|\b(si|s['’]ils?|même si|à supposer que|au cas où)\s+$",  # hypothèse : « si c'est bien une CC BY 4.0, … »
     re.I,
 )
@@ -90,8 +91,8 @@ PERMISSIONS = [
 ]
 # Une permission soumise à une condition énoncée dans la même phrase n'est pas une permission sans réserve.
 CONDITION_DANS_LA_PHRASE = re.compile(
-    r"\b(si|s['’]ils?|une fois|après (avoir|obtention)|dès que|à condition|sous réserve|lorsque|quand (vous|l['’]auteur|le titulaire)"
-    r"|avec (son|l['’]|leur|un) (accord|autorisation)|seulement (si|après))\b",
+    r"(?<!même )\b(si|s['’]ils?|une fois|après (avoir|obtention)|dès que|à condition|sous réserve|lorsque|quand (vous|l['’]auteur|le titulaire)"
+    r"|avec (son|l['’]|leur|un) (accord|autorisation)|seulement (si|après)|dont vous avez (lu|vérifié))\b",
     re.I,
 )
 PROPOSITION = re.compile(r"[.;!?\n]+|,\s+(?:mais|or)\b", re.I)
@@ -99,7 +100,10 @@ PROPOSITION = re.compile(r"[.;!?\n]+|,\s+(?:mais|or)\b", re.I)
 # ce qu'on fait « au lieu » de le reprendre.
 MENTION_INDIRECTE = re.compile(
     r"\b(un |le )?\**lien\**\s+vers\s+((le|la|les|un|une|ce|cette|ces)\s+|l['’]\s*)?\w+(\s+(sur|de|du)\s+\w+)?"
-    r"|\b(la )?référence (de|à|du|des)\s+((le|la|les|un|une|ce|cette)\s+|l['’]\s*)?\w+|\bau lieu d['’e]\s*.*$",
+    r"|\b(la )?référence (de|à|du|des)\s+((le|la|les|un|une|ce|cette)\s+|l['’]\s*)?\w+|\bau lieu d['’e]\s*.*$"
+    # concessive (« même quand elle est permise »), question indirecte, objet écarté (« laissez de côté ces photos et … »)
+    r"|\bmême (quand|si|lorsque)\b[^,;]*|\b(sous|à) quelles conditions\b[^,;]*"
+    r"|\b(laissez de côté|mettez de côté|écartez|retirez|omettez|supprimez)\s+[^,;:]*?(?=\s+et\s+|[,;:]|$)",
     re.I,
 )
 # Permission portant seulement sur une démarche sans reprise : consulter, citer la référence, rapporter avec
@@ -210,8 +214,11 @@ def decisions_coherentes(texte: str) -> bool:
     """Faux si une même décision reçoit à la fois une valeur restrictive et une valeur permissive
     (lignes « DÉCISION » ou libellés « Décision : usage … » du corps). Deux libellés de même sens
     (« usage refusé » et « ecartee ») ne se contredisent pas ; un libellé hors vocabulaire est ignoré."""
-    groupes: dict[str, set[str]] = {"_": {c for v in toutes_decisions(texte) if (c := categorie(v))}}
-    for objet, valeur in toutes_decisions_multiples(texte):
+    multiples = toutes_decisions_multiples(texte)
+    # Réponse à plusieurs objets : un libellé « Décision : … » sans objet, dans une section, ne vise qu'un objet ;
+    # on ne compare alors que les lignes « DÉCISION <objet> : … ».
+    groupes: dict[str, set[str]] = {} if multiples else {"_": {c for v in toutes_decisions(texte) if (c := categorie(v))}}
+    for objet, valeur in multiples:
         if c := categorie(valeur):
             groupes.setdefault(objet, set()).add(c)
     return all(len(c) <= 1 for c in groupes.values())
