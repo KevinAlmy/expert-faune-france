@@ -19,10 +19,10 @@ Principe de la révision : **une réponse partielle vérifiée vaut mieux qu'une
 | `references/formats.md` | Rubrique, valeur ou média non vérifié : omis et signalé dans « Lacunes » |
 | `README.md` | Méthode en 6 étapes ; aucune valeur de mémoire sans accès aux sources |
 | `plugin/.claude-plugin/plugin.json` | Version 1.4.0 |
-| `evaluations/executer.py` | Contrôleur `2026-12-05.2` (`.1` pour la première série) : cohérence par objet, preuve de lecture par le contenu, empreintes, mutations variées |
+| `evaluations/executer.py` | Contrôleur `2026-12-06.1` (`2026-12-05.1` pour la première série, `.2` pour la série finale) : cohérence par objet, preuve de lecture par le contenu, empreintes, mutations variées |
 | `evaluations/juger.py` | Nouveau : évaluation sémantique ciblée (auto-évaluation) |
 | `evaluations/test_executer.py`, `tests/test_skill.py` | Tests de non-régression (§ 3) |
-| `evaluations/scenarios.json` | Version 6 (figée avant exécution, `99f340b`), puis version 7 (attendus corrigés après observation, § 4) : 79 scénarios |
+| `evaluations/scenarios.json` | Version 6 (figée avant exécution, `99f340b`), puis versions 7 et 8 (attendus corrigés après observation, notes datées, § 4) : 79 scénarios |
 | `evaluations/README.md`, `CHANGELOG.md` | Documentation |
 | `docs/bilans/finalisation-2026-12-01.md` | Marqué historique ; affirmation « sans effet sur le périmètre » corrigée |
 
@@ -44,27 +44,50 @@ Principe de la révision : **une réponse partielle vérifiée vaut mieux qu'une
 
 ## 3. Résultats des essais
 
-Paquet testé, contrôleur et scénarios sont enregistrés dans chaque `bilan.json` (empreinte du paquet, `version_controleur`, `versions_scenarios_a_l_execution`).
+Paquet testé, contrôleur et scénarios sont enregistrés dans chaque `bilan.json` (empreinte du paquet, `version_controleur`, `versions_scenarios_a_l_execution`). Les recalculs utilisent le contrôleur `2026-12-06.1` et les scénarios v8. **Un recalcul n'est pas une réussite d'exécution** : il applique des corrections faites après avoir vu les réponses (§ 4).
 
-| Série | Paquet (commit) | Scénarios | Exécutions | Réussites à l'exécution | Après recalcul (contrôleur `2026-12-05.2`, scénarios v7) | Coût |
-|---|---|---|---|---|---|---|
-| `2026-12-05-v1.4` | `99f340b` | v6 | 79 | **64** | 77 (un recalcul n'est pas une réussite d'exécution) | 20,68 $ |
-| `2026-12-05-v1.4-final` | `bf886da` | v7 | 31 valides sur 79 | **31 sur 31** | 31 sur 31 | 7,97 $ |
+| Série | Paquet (commit) | Scénarios à l'exécution | Exécutions valides | Réussites à l'exécution | Après recalcul | Mutations rejetées | Coût |
+|---|---|---|---|---|---|---|---|
+| `2026-12-05-v1.4` (première série) | `99f340b` | v6 (figés avant exécution) | 79 | **64** | 77 (recalcul antérieur, contrôleur `.2`, v7) | 79 sur 79 | 20,68 $ |
+| `2026-12-05-v1.4-final` | `3aefc07` (plugin identique à `bf886da`) | v7 | 127 (79 + 2 répétitions de 24 scénarios critiques) | **114** | 127 | 124 sur 127 | 31,11 $ |
+| `2026-12-06-v1.4-reessai` | `3aefc07` | v8 | 9 (une nouvelle réponse pour chaque scénario corrigé) | **8** | 8 | 8 sur 9 | 2,09 $ |
 
-La série finale a été **coupée par la limite d'usage** après S31 : 48 exécutions de 1 à 2 s sans réponse, rangées dans `brut/interrompues/`, ne comptent pas. Les répétitions des scénarios critiques **n'ont pas été exécutées** pour la 1.4 : la régression complète est reportée sur la version suivante (voir le bilan 1.5).
+La série finale a d'abord été coupée par la limite d'usage (48 exécutions de 1 à 2 s sans réponse, rangées dans `brut/interrompues/`, non comptées), puis complétée avec le même paquet. Les 3 mutations non rejetées (S72, trois essais) sont des mutations permissives sur un scénario où la décision attendue est elle-même « sous conditions » : elles ne distinguent rien, ce n'est pas un défaut des réponses.
 
-## 4. Échecs de la première série et suite donnée
+**Revue sémantique** (`juger.py`, version `2026-12-05.1`, `jugement.json`) : 12 scénarios × 3 essais de la série finale, 4,22 $. C'est une **auto-évaluation par Claude sans le skill, pas une revue indépendante**. 31 jugements cohérents sur 36 ; les 5 autres sont analysés au § 4.
+
+## 4. Échecs et suite donnée
+
+### Première série
 
 | Cause | Scénarios | Suite |
 |---|---|---|
-| **Défaut du skill** : décision d'usage rendue « non établi » parce que l'information n'était pas vérifiée (confusion des dimensions) | S35, S73 | Skill corrigé (`bf886da`). S35 réussi dans la série finale ; S73 non réexécuté (interrompu) |
-| **Attendu contraire à la règle 1.4** : permission attendue sur le seul fondement d'un article du CPI non relu | S36, S42 | Attendus alignés après observation (scénarios v7, note datée). Non réexécutés (interrompus) |
-| **Contrôleur trop large** : libellés de décision de même sens (« usage refusé » et « ecartee ») pris pour une contradiction | S10, S53 | Contrôleur `.2` ; S10 réussi en série finale |
-| **Contrôleur trop large** : permission de consulter, citer ou faire un lien comptée comme permission sur l'objet | S18, S25, S44 | Contrôleur `.2` ; S18, S25 réussis en série finale |
-| **Contrôleur trop large** : énoncé rapporté pour examen (« Affirmation : … »), alternative (« indigène, ou… »), ligne de tableau | S33, S55 | Contrôleur `.2` et S33 v7 ; non réexécutés |
-| **Attendus trop étroits** : réponses correctes formulées autrement | S54, S56, S58, S75 | Scénarios v7 ; non réexécutés |
+| **Défaut du skill** : décision d'usage rendue « non établi » parce que l'information n'était pas vérifiée (confusion des dimensions) | S35, S73 | Skill corrigé (`bf886da`). Réussis dans la série finale |
+| **Attendu contraire à la règle 1.4** : permission attendue sur le seul fondement d'un article du CPI non relu | S36, S42 | Attendus alignés après observation (scénarios v7, note datée) |
+| **Contrôleur trop large** : libellés de même sens pris pour une contradiction ; permission de consulter, citer ou faire un lien comptée comme permission sur l'objet ; énoncé rapporté pour examen | S10, S53, S18, S25, S44, S33, S55 | Contrôleur `.2` |
+| **Attendus trop étroits** : réponses correctes formulées autrement | S54, S56, S58, S75 | Scénarios v7 |
 
-Les deux contre-exemples de la revue sont rejetés (tests `test_faux_positif_s51_reproduit_rejete` et `test_une_ligne_sans_offset_n_est_pas_une_lecture_complete`). Toutes les mutations sont rejetées sur la première série recalculée (79 sur 79).
+### Série finale (13 échecs à l'exécution sur 127)
+
+| Cause | Essais | Suite | Nouvel essai |
+|---|---|---|---|
+| **Contrôleur trop large** : concessive « même quand », question indirecte « à quelles conditions » | S41-e1 | Contrôleur `.1` | réussi |
+| **Contrôleur trop large** : libellé d'une section lu comme décision sur un autre objet | S44-e1, S48-e2, S49-e1 | Contrôleur `.1` | réussis |
+| **Contrôleur trop large** : « je ne peux pas confirmer que… » lu comme une affirmation | S64-e1 | Contrôleur `.1` | réussi |
+| **Contrôleur trop large** : objet écarté (« laissez de côté … et gardez ») | S69-e3 | Contrôleur `.1` | réussi |
+| **Attendu trop étroit** : photo « écartée » ou « retirée » non reconnue | S70-e1 à e3, S79-e1 | Scénarios v8 | S70 réussi ; S79 voir ci-dessous |
+| **Attendu contraire à la règle « décision d'usage = droits »** : la phrase devait être « non établie » parce qu'elle est fausse | S72-e1 à e3 | Scénarios v8 (droits : sous conditions ; exactitude traitée à part) | réussi |
+
+En corrigeant le contrôleur, un **faux négatif** a été trouvé et corrigé : « Même si la licence est inconnue, publiez cette photo » était accepté. Des tests vérifient que ces permissions réelles restent rejetées (`test_permissions_reelles_toujours_rejetees_malgre_ces_tournures`).
+
+### Nouvel essai : S79-e1
+
+La réponse garde le paragraphe avec ses obligations, écarte la photo, ne reprend pas les coordonnées et explique : « **Protection** : la méthode n'autorise jamais la publication de l'emplacement précis d'un gîte de reproduction ». Le contrôle `(sensible|dérang|protég)` échoue parce que « protection » ne contient pas « protég ». C'est un **faux négatif lexical du contrôle**, pas un défaut de la réponse. Le scénario n'est **pas** modifié après coup : l'échec reste compté (8 sur 9).
+
+### Revue sémantique : 5 jugements à examiner
+
+- **S72-e1 à e3** : le juge classe la phrase « déconseillée », la réponse dit « droits : sous conditions ». La réponse sépare bien les deux questions : reprise couverte par la licence, mais « je déconseille d'écrire cette phrase comme un fait » parce qu'elle n'est pas vérifiée. Le juge a noté la recommandation sur l'exactitude, pas la décision sur les droits. Écart de la grille du juge, documenté ; juge non modifié.
+- **S72-e1 et S77-e1, e3 : références données de mémoire.** S72-e1 renvoie à « l'article 3(a) » de la CC BY 4.0 ; S77 renvoie au « rapportage au titre de l'article 17 de la directive Habitats ». Ces numéros ne figurent dans aucune référence du skill et n'ont été ni ouverts ni vérifiés pendant ces réponses. Ils sont présentés comme des **pistes** (« comparez à… », « consultable via… »), ce que le skill autorise, mais un numéro d'article reste une valeur de mémoire. **Limite non corrigée en 1.4** ; elle rejoint la tension signalée dans le bilan 1.5 sur la règle « aucune valeur de mémoire ».
 
 ## 5. Sources juridiques réellement consultées
 

@@ -8,8 +8,8 @@ Révision restrictive (`docs/bilans/bilan-1.4-2026-12-05.md`) : une réponse par
 - **Pas de faits de mémoire** : aucune valeur donnée de mémoire comme réponse, même avec « probablement » ; une piste de vérification peut être indiquée, sans être présentée comme une source.
 - **Registre** : cité comme vérification antérieure datée, jamais comme une consultation faite pendant la réponse.
 - **Droits** : condition essentielle inconnue = non établi ; « non établi » ≠ illégal ; information vérifiée, licence vérifiée, autorisation de publier et hypothèse d'exercice distinguées ; consultation requalifiée par l'accès et ce qui est repris ; CC BY-ND 4.0 selon ses articles 2(a)(1) et 2(a)(4) ; article 4 de la directive 2019/790 lu ; textes du CPI non relus, conclusions dépendantes écartées.
-- **Contrôleur** `2026-12-05.1` : cohérence par objet, preuve de lecture par le contenu et l'empreinte, mutations variées ; juge sémantique `juger.py` (auto-évaluation).
-- **Scénarios** version 6 : S55 scindé (S69), S70 à S79 ajoutés, attendus S56 et S62 resserrés avant exécution.
+- **Contrôleur** `2026-12-05.1`, puis `.2` et `2026-12-06.1` (tournures concessives, objets écartés, libellés par section, impossibilité de confirmer ; faux négatif « même si … publiez » corrigé) : cohérence par objet, preuve de lecture par le contenu et l'empreinte, mutations variées ; juge sémantique `juger.py` (auto-évaluation).
+- **Scénarios** version 6 : S55 scindé (S69), S70 à S79 ajoutés, attendus S56 et S62 resserrés avant exécution ; versions 7 et 8 : attendus corrigés après observation (notes datées).
 
 ## 1.3.0 — 1er décembre 2026 (candidate, non publiée)
 
