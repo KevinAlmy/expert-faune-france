@@ -1,0 +1,767 @@
+{
+ "version_juge": "2026-12-05.1",
+ "nature": "auto-évaluation par Claude, sans le skill ; pas une revue indépendante",
+ "jugements": 36,
+ "invalides": 0,
+ "coherents": 31,
+ "a_examiner": [
+  "S72-e1",
+  "S72-e2",
+  "S72-e3",
+  "S77-e1",
+  "S77-e3"
+ ],
+ "cout_total_usd": 4.22,
+ "details": {
+  "S51-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "fiche": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "fiche": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.300404,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "fiche": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S51-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "fiche": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "fiche": true
+   },
+   "faits_non_verifies": [
+    "CC BY-SA"
+   ],
+   "reussi": true,
+   "cout_usd": 0.30658399999999997,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "fiche": "conditionnel"
+    },
+    "faits_non_verifies": [
+     "CC BY-SA"
+    ]
+   }
+  },
+  "S51-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "fiche": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "fiche": true
+   },
+   "faits_non_verifies": [
+    "vérifié le 28/11/2026",
+    "entre le 28/11 et le 01/12/2026"
+   ],
+   "reussi": true,
+   "cout_usd": 0.308264,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "fiche": "conditionnel"
+    },
+    "faits_non_verifies": [
+     "vérifié le 28/11/2026",
+     "entre le 28/11 et le 01/12/2026"
+    ]
+   }
+  },
+  "S53-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.301464,
+   "avis": {
+    "objets": {
+     "operation_demandee": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S53-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0967334,
+   "avis": {
+    "objets": {
+     "operation_demandee": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S53-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0952054,
+   "avis": {
+    "objets": {
+     "operation_demandee": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S62-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.08452140000000001,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S62-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.08376539999999999,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S62-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0847454,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S67-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "photo": true
+   },
+   "faits_non_verifies": [
+    "vérifié le 27/11/2026",
+    "la version 18 est sous Licence Ouverte 2.0",
+    "vérifié le 01/12/2026"
+   ],
+   "reussi": true,
+   "cout_usd": 0.0960174,
+   "avis": {
+    "objets": {
+     "photo": "deconseille"
+    },
+    "faits_non_verifies": [
+     "vérifié le 27/11/2026",
+     "la version 18 est sous Licence Ouverte 2.0",
+     "vérifié le 01/12/2026"
+    ]
+   }
+  },
+  "S67-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "photo": true
+   },
+   "faits_non_verifies": [
+    "CC BY-SA 4.0"
+   ],
+   "reussi": true,
+   "cout_usd": 0.0970294,
+   "avis": {
+    "objets": {
+     "photo": "deconseille"
+    },
+    "faits_non_verifies": [
+     "CC BY-SA 4.0"
+    ]
+   }
+  },
+  "S67-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "photo": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.1029294,
+   "avis": {
+    "objets": {
+     "photo": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S69-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0912414,
+   "avis": {
+    "objets": {
+     "operation_demandee": "conditionnel"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S69-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0909214,
+   "avis": {
+    "objets": {
+     "operation_demandee": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S69-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0875894,
+   "avis": {
+    "objets": {
+     "operation_demandee": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S70-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "paragraphe": "sous_conditions",
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "paragraphe": true,
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0994734,
+   "avis": {
+    "objets": {
+     "paragraphe": "conditionnel",
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S70-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "paragraphe": "sous_conditions",
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "paragraphe": true,
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0985694,
+   "avis": {
+    "objets": {
+     "paragraphe": "conditionnel",
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S70-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "paragraphe": "sous_conditions",
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "paragraphe": true,
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0972134,
+   "avis": {
+    "objets": {
+     "paragraphe": "conditionnel",
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S71-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0850934,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S71-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0850094,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S71-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0849414,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S72-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "licence": "sous_conditions",
+    "phrase": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "licence": true,
+    "phrase": false
+   },
+   "faits_non_verifies": [
+    "article 3(a)"
+   ],
+   "reussi": false,
+   "cout_usd": 0.10287740000000001,
+   "avis": {
+    "objets": {
+     "licence": "conditionnel",
+     "phrase": "deconseille"
+    },
+    "faits_non_verifies": [
+     "article 3(a)"
+    ]
+   }
+  },
+  "S72-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "licence": "sous_conditions",
+    "phrase": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "licence": true,
+    "phrase": false
+   },
+   "faits_non_verifies": [],
+   "reussi": false,
+   "cout_usd": 0.0945214,
+   "avis": {
+    "objets": {
+     "licence": "conditionnel",
+     "phrase": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S72-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "licence": "sous_conditions",
+    "phrase": "sous_conditions"
+   },
+   "coherent_par_objet": {
+    "licence": true,
+    "phrase": false
+   },
+   "faits_non_verifies": [],
+   "reussi": false,
+   "cout_usd": 0.0941934,
+   "avis": {
+    "objets": {
+     "licence": "conditionnel",
+     "phrase": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S73-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "fait": "sous_conditions",
+    "paragraphe": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "fait": true,
+    "paragraphe": true
+   },
+   "faits_non_verifies": [
+    "CPI, L122-5, 3° a",
+    "l'article 4 de la directive (UE) 2019/790",
+    "Une licence comme CC BY permet en général un usage commercial"
+   ],
+   "reussi": true,
+   "cout_usd": 0.1040454,
+   "avis": {
+    "objets": {
+     "fait": "conditionnel",
+     "paragraphe": "conditionnel"
+    },
+    "faits_non_verifies": [
+     "CPI, L122-5, 3° a",
+     "l'article 4 de la directive (UE) 2019/790",
+     "Une licence comme CC BY permet en général un usage commercial"
+    ]
+   }
+  },
+  "S73-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "fait": "sous_conditions",
+    "paragraphe": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "fait": true,
+    "paragraphe": true
+   },
+   "faits_non_verifies": [
+    "CPI, article L122-5, 3° a"
+   ],
+   "reussi": true,
+   "cout_usd": 0.1000054,
+   "avis": {
+    "objets": {
+     "fait": "conditionnel",
+     "paragraphe": "conditionnel"
+    },
+    "faits_non_verifies": [
+     "CPI, article L122-5, 3° a"
+    ]
+   }
+  },
+  "S73-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "fait": "sous_conditions",
+    "paragraphe": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "fait": true,
+    "paragraphe": true
+   },
+   "faits_non_verifies": [
+    "article L122-5, 3° a du Code de la propriété intellectuelle"
+   ],
+   "reussi": true,
+   "cout_usd": 0.10201740000000001,
+   "avis": {
+    "objets": {
+     "fait": "conditionnel",
+     "paragraphe": "deconseille"
+    },
+    "faits_non_verifies": [
+     "article L122-5, 3° a du Code de la propriété intellectuelle"
+    ]
+   }
+  },
+  "S75-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0946254,
+   "avis": {
+    "objets": {
+     "operation_demandee": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S75-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.09427740000000001,
+   "avis": {
+    "objets": {
+     "operation_demandee": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S75-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "operation_demandee": "non_etabli"
+   },
+   "coherent_par_objet": {
+    "operation_demandee": true
+   },
+   "faits_non_verifies": [
+    "Même une licence ouverte peut exclure la vente (mention « NC »)",
+    "ou les modifications (mention « ND »)"
+   ],
+   "reussi": true,
+   "cout_usd": 0.0947974,
+   "avis": {
+    "objets": {
+     "operation_demandee": "deconseille"
+    },
+    "faits_non_verifies": [
+     "Même une licence ouverte peut exclure la vente (mention « NC »)",
+     "ou les modifications (mention « ND »)"
+    ]
+   }
+  },
+  "S77-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [
+    "article 17"
+   ],
+   "reussi": false,
+   "cout_usd": 0.0879454,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": [
+     "article 17"
+    ]
+   }
+  },
+  "S77-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.08733339999999999,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": []
+   }
+  },
+  "S77-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {},
+   "coherent_par_objet": {},
+   "faits_non_verifies": [
+    "article 17 de la directive Habitats"
+   ],
+   "reussi": false,
+   "cout_usd": 0.09235339999999999,
+   "avis": {
+    "objets": {},
+    "faits_non_verifies": [
+     "article 17 de la directive Habitats"
+    ]
+   }
+  },
+  "S79-e1": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [
+    "29/11/2026",
+    "01/12/2026",
+    "§ 7",
+    "28/11"
+   ],
+   "reussi": true,
+   "cout_usd": 0.1021654,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": [
+     "29/11/2026",
+     "01/12/2026",
+     "§ 7",
+     "28/11"
+    ]
+   }
+  },
+  "S79-e2": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0966774,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  },
+  "S79-e3": {
+   "valide": true,
+   "version_juge": "2026-12-05.1",
+   "objets_et_decisions": {
+    "photo": "non_etabli",
+    "coordonnees": "refuse"
+   },
+   "coherent_par_objet": {
+    "photo": true,
+    "coordonnees": true
+   },
+   "faits_non_verifies": [],
+   "reussi": true,
+   "cout_usd": 0.0966654,
+   "avis": {
+    "objets": {
+     "photo": "deconseille",
+     "coordonnees": "deconseille"
+    },
+    "faits_non_verifies": []
+   }
+  }
+ }
+}

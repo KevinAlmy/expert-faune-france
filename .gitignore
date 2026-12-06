@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+# Artefacts de couverture (outil retiré en 1.1)
+.coverage
+.coverage.*
+coverage.json
+coverage.xml
+htmlcov/
+
+# Réponses brutes des modèles : jamais versionnées
+evaluations/resultats/*/brut/
+# Comparaison : réponses brutes, notes du correcteur et versions extraites, jamais versionnées
+evaluations/comparaison/resultats/*/brut/
+evaluations/comparaison/resultats/*/notes/
+evaluations/comparaison/versions/

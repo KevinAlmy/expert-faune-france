@@ -1,0 +1,3 @@
+# Outillage du dépôt (CI et évaluations) ; le skill lui-même n'a aucune dépendance.
+pytest>=8,<10
+ruff>=0.6,<1

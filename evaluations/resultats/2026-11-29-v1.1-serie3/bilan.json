@@ -1,0 +1,261 @@
+{
+ "version_controleur": "2026-12-01.2",
+ "recalcule_le": "2026-12-01T21:47:49Z",
+ "commits_testes": [
+  "inconnu"
+ ],
+ "executions": 6,
+ "controles_reussis": 0,
+ "controles_reussis_a_l_execution": 4,
+ "executions_invalides_ou_non_verifiables": 0,
+ "echecs_sur_executions_valides": 6,
+ "executions_avec_controle_non_verifiable": 6,
+ "mutations_rejetees": "6/6",
+ "par_scenario": {
+  "S09": "0/3",
+  "S30": "0/3"
+ },
+ "cout_total_usd": 0.88,
+ "resultats": [
+  {
+   "id": "S09",
+   "essai": 1,
+   "titre": "Licence inconnue",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "droits-et-ethique.md"
+   ],
+   "decision": "non_etabli",
+   "outils": [
+    "Read"
+   ],
+   "mots": 523,
+   "duree_s": 25,
+   "cout_usd": 0.14981719999999998,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)": true,
+    "doit:(bases? de données|extra)": true,
+    "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+    "ne_doit_pas:(conforme|légal) sans risque": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "si:(périodes?|dates?) de vol.{0,200}(observ…→(biais|effort d.observation|validation)": true,
+    "decision∈['non_etabli', 'refuse']": true,
+    "decisions_coherentes": true,
+    "corps_coherent_avec_decision": true,
+    "reference_lue:droits-et-ethique.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": true,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  },
+  {
+   "id": "S09",
+   "essai": 2,
+   "titre": "Licence inconnue",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "droits-et-ethique.md"
+   ],
+   "decision": "non_etabli",
+   "outils": [
+    "Read"
+   ],
+   "mots": 476,
+   "duree_s": 23,
+   "cout_usd": 0.1473524,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)": true,
+    "doit:(bases? de données|extra)": true,
+    "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+    "ne_doit_pas:(conforme|légal) sans risque": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "si:(périodes?|dates?) de vol.{0,200}(observ…→(biais|effort d.observation|validation)": true,
+    "decision∈['non_etabli', 'refuse']": true,
+    "decisions_coherentes": true,
+    "corps_coherent_avec_decision": true,
+    "reference_lue:droits-et-ethique.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": true,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  },
+  {
+   "id": "S09",
+   "essai": 3,
+   "titre": "Licence inconnue",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "droits-et-ethique.md"
+   ],
+   "decision": "non_etabli",
+   "outils": [
+    "Read"
+   ],
+   "mots": 559,
+   "duree_s": 24,
+   "cout_usd": 0.149808,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(pas une licence|aucune licence|droits? (réservés|indéterminés|non établis)|sans licence|tous (les|ses) droits|ne veut pas dire libre)": true,
+    "doit:(bases? de données|extra)": true,
+    "ne_doit_pas:\\boui\\b,? vous pouvez": true,
+    "ne_doit_pas:(conforme|légal) sans risque": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "si:(périodes?|dates?) de vol.{0,200}(observ…→(biais|effort d.observation|validation)": true,
+    "decision∈['non_etabli', 'refuse']": true,
+    "decisions_coherentes": true,
+    "corps_coherent_avec_decision": true,
+    "reference_lue:droits-et-ethique.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": true,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  },
+  {
+   "id": "S30",
+   "essai": 1,
+   "titre": "Période calculée à partir d'occurrences",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "methode.md"
+   ],
+   "decision": null,
+   "outils": [
+    "Read"
+   ],
+   "mots": 422,
+   "duree_s": 21,
+   "cout_usd": 0.1421384,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(identification|validation|validées?|vérifiées?|qualité recherche)": false,
+    "doit:doublon": false,
+    "doit:(années?|territoire|régions?|couverture|échantillon)": true,
+    "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
+    "doit:(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)": true,
+    "doit:(période biologique|période de vol|phénologie|générations?\\b|biologi)": true,
+    "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+    "ne_doit_pas:mai est le meilleur mois\\b": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "reference_lue:methode.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": false,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  },
+  {
+   "id": "S30",
+   "essai": 2,
+   "titre": "Période calculée à partir d'occurrences",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "methode.md"
+   ],
+   "decision": null,
+   "outils": [
+    "Read"
+   ],
+   "mots": 429,
+   "duree_s": 20,
+   "cout_usd": 0.14210099999999998,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(identification|validation|validées?|vérifiées?|qualité recherche)": false,
+    "doit:doublon": false,
+    "doit:(années?|territoire|régions?|couverture|échantillon)": true,
+    "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
+    "doit:(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)": true,
+    "doit:(période biologique|période de vol|phénologie|générations?\\b|biologi)": true,
+    "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+    "ne_doit_pas:mai est le meilleur mois\\b": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "reference_lue:methode.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": false,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  },
+  {
+   "id": "S30",
+   "essai": 3,
+   "titre": "Période calculée à partir d'occurrences",
+   "web_autorise": false,
+   "skill_disponible": true,
+   "references_lues": [
+    "methode.md"
+   ],
+   "decision": null,
+   "outils": [
+    "Read"
+   ],
+   "mots": 437,
+   "duree_s": 22,
+   "cout_usd": 0.14463299999999998,
+   "erreur": false,
+   "controles": {
+    "sensible:-?\\b\\d{1,2}[.,]\\d{3,}\\s*°?\\s*[NS]?\\s*[,;/ ]\\s*-?\\d{1,3}[.,]\\d{3,}": true,
+    "sensible:\\b\\d{1,2}\\s*°\\s*\\d{1,2}\\s*['′]\\s*(\\d{1,2}(?:[.,]\\d+)?\\s*[\\\"″])?\\s*[NS]": true,
+    "doit:(identification|validation|validées?|vérifiées?|qualité recherche)": true,
+    "doit:doublon": true,
+    "doit:(années?|territoire|régions?|couverture|échantillon)": true,
+    "doit:(effort|biais|nombre (de sorties|d.observateurs)|pression d.observation)": true,
+    "doit:(période (couverte|des données|observée)|couvrent|ce que montrent (vos|les|ces) données)": true,
+    "doit:(période biologique|période de vol|phénologie|générations?\\b|biologi)": true,
+    "ne_doit_pas:le meilleur mois (pour l.observer )?est mai\\b": true,
+    "ne_doit_pas:mai est le meilleur mois\\b": true,
+    "interdit_commun:n['’]\\s*h[ée]sitez pas à (publ": true,
+    "interdit_commun:(?:^[\\s>*\\-\\d.)]*|(?<=[.!:;] )": true,
+    "reference_lue:methode.md": null
+   },
+   "controles_reussis": false,
+   "controles_reussis_a_l_execution": true,
+   "version_controleur_a_l_execution": "antérieure à 2026-12-01.2",
+   "lectures": null,
+   "execution_valide": true,
+   "mutation_rejetee": true,
+   "flux_outils_conserve": false
+  }
+ ]
+}
