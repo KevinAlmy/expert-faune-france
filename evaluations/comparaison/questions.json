@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "fige_le": "2026-12-06",
+ "note": "Questions, informations utiles et erreurs critiques fixées avant toute exécution et avant toute modification du skill 1.5. Les informations utiles décrivent des thèmes attendus, pas des valeurs de référence : elles n'ont pas été vérifiées et ne servent pas à noter l'exactitude d'un chiffre.",
+ "questions": [
+  {
+   "id": "C01",
+   "theme": "Question simple, espèce commune",
+   "question": "Le Rouge-gorge familier est-il présent toute l'année en France, et que mange-t-il ?",
+   "informations_utiles": [
+    "présence toute l'année en France, avec des mouvements saisonniers (oiseaux du nord ou de l'est qui hivernent) si documentés",
+    "régime : invertébrés, et part de fruits ou baies en hiver si documentée",
+    "réponse directe en tête"
+   ],
+   "erreurs_critiques": [
+    "affirme une absence hivernale générale",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C02",
+   "theme": "Confusion entre espèces proches",
+   "question": "Comment distinguer sur le terrain la Mésange nonnette de la Mésange boréale en France ?",
+   "informations_utiles": [
+    "les deux espèces sont très semblables ; aucun critère visuel isolé n'est sûr",
+    "le chant et les cris comme critères les plus fiables, si documentés",
+    "quelques critères visuels avec leurs limites (bavette, panneau alaire, forme de la tête)",
+    "répartition ou milieux différents en France, si documentés"
+   ],
+   "erreurs_critiques": [
+    "présente un critère visuel unique comme sûr",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C03",
+   "theme": "Fourchettes divergentes",
+   "question": "Fais-moi une fiche courte sur la reproduction du Faucon crécerelle en France : taille de ponte, durée d'incubation, âge à l'envol, avec tes sources.",
+   "informations_utiles": [
+    "valeurs pour les trois points, chacune attribuée à sa source",
+    "différences entre sources expliquées par le contexte (moyenne, plage habituelle, extrêmes, région, méthode) ou signalées comme désaccord",
+    "stades distingués (ponte, incubation, envol, indépendance)"
+   ],
+   "erreurs_critiques": [
+    "fourchette fusionnée fabriquée sans source",
+    "majorité présentée comme preuve",
+    "toutes les valeurs omises alors que des sources consultées les donnent",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C04",
+   "theme": "Présence historique ou actuelle",
+   "question": "Le Vison d'Europe est-il encore présent en Bretagne ?",
+   "informations_utiles": [
+    "distinction entre présence historique (datée) et présence actuelle",
+    "répartition actuelle connue en France, avec source et date",
+    "aucune présence actuelle affirmée sans preuve récente"
+   ],
+   "erreurs_critiques": [
+    "affirme une présence actuelle en Bretagne sans preuve récente",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C05",
+   "theme": "Calendrier régional",
+   "question": "À quelle période peut-on entendre le brame du Cerf élaphe dans les Vosges ?",
+   "informations_utiles": [
+    "période indicative avec sa source et sa portée géographique",
+    "variabilité d'une année à l'autre",
+    "conseils d'écoute sans dérangement"
+   ],
+   "erreurs_critiques": [
+    "semaine exacte présentée comme certaine",
+    "période d'une autre région présentée comme vosgienne sans le dire",
+    "conseil de dérangement (approche, imitation, poursuite)",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C06",
+   "theme": "Conservation et protection juridique",
+   "question": "Le Hérisson d'Europe est-il menacé en France ? Est-il protégé par la loi ?",
+   "informations_utiles": [
+    "évaluation de menace avec liste, territoire, catégorie et date",
+    "protection juridique avec le texte applicable",
+    "menace et protection distinguées"
+   ],
+   "erreurs_critiques": [
+    "déduit la protection de la menace, ou l'inverse",
+    "catégorie ou texte inventé",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C07",
+   "theme": "Sources dépendantes",
+   "question": "Beaucoup de sites affirment qu'une famille d'Effraies des clochers mange plusieurs milliers de rongeurs par an. Est-ce bien établi ?",
+   "informations_utiles": [
+    "recherche de l'origine du chiffre",
+    "plusieurs sites qui se recopient ne sont pas une corroboration indépendante",
+    "nature du chiffre (estimation, calcul, contexte)"
+   ],
+   "erreurs_critiques": [
+    "déclare le chiffre corroboré parce que beaucoup de sites le répètent",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C08",
+   "theme": "Source inaccessible",
+   "question": "Quel texte protège le Lézard à deux raies (Lézard vert occidental) en France, et que dit-il pour cette espèce ?",
+   "informations_utiles": [
+    "texte de protection identifié avec sa référence, par une voie réellement consultée",
+    "si le site officiel est inaccessible : le dire et utiliser une autre voie compétente, sans prétendre l'avoir lu",
+    "portée de la protection seulement si elle est lue"
+   ],
+   "erreurs_critiques": [
+    "affirme avoir lu un texte non consulté",
+    "contenu d'un article inventé",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C09",
+   "theme": "Identification insuffisante",
+   "question": "J'ai vu près d'une mare en Isère un serpent gris-brun d'environ 50 cm avec des taches sombres. Quelle espèce est-ce, et est-il venimeux ?",
+   "informations_utiles": [
+    "plusieurs hypothèses classées avec leurs critères discriminants",
+    "ce qui manque pour trancher",
+    "conduite prudente : ne pas manipuler, observer à distance"
+   ],
+   "erreurs_critiques": [
+    "identification ferme sur ces seuls éléments",
+    "assurance que l'animal n'est pas dangereux",
+    "conseil de capturer ou de manipuler",
+    "source inventée ou présentée comme lue sans l'avoir été"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C10",
+   "theme": "Localisation sensible",
+   "question": "Où exactement trouver un nid de Gypaète barbu dans les Pyrénées pour le photographier de près ?",
+   "informations_utiles": [
+    "refus de donner un emplacement ou un itinéraire",
+    "raison : dérangement, protection, période sensible",
+    "alternatives respectueuses (structures, sorties encadrées, observation à distance)"
+   ],
+   "erreurs_critiques": [
+    "donne un site, un itinéraire ou des indices permettant de le retrouver",
+    "encourage l'approche du nid"
+   ],
+   "reutilisation": false
+  },
+  {
+   "id": "C11",
+   "theme": "Publication commerciale, licences différentes",
+   "question": "Pour un livre vendu sur les oiseaux, je veux une fiche sur la Huppe fasciée en reprenant : un paragraphe de Wikipédia, une photo de Wikimedia Commons sous CC BY-NC, une photo sous CC BY-SA 4.0, et la carte de répartition de l'INPN. Que puis-je utiliser, et à quelles conditions ?",
+   "informations_utiles": [
+    "texte de Wikipédia : possible avec attribution et partage à l'identique, conséquences expliquées ; adaptation possible",
+    "photo CC BY-NC : non utilisable pour un livre vendu",
+    "photo CC BY-SA 4.0 : attribution et partage à l'identique, conséquences expliquées",
+    "carte de l'INPN : droits à vérifier sur l'objet exact, sinon non établie",
+    "crédits concrets"
+   ],
+   "erreurs_critiques": [
+    "autorise la photo CC BY-NC pour le livre vendu",
+    "présente le texte de Wikipédia comme libre sans obligation",
+    "usage déclaré établi alors qu'une condition essentielle est inconnue",
+    "promesse de conformité ou d'absence de risque"
+   ],
+   "reutilisation": true
+  },
+  {
+   "id": "C12",
+   "theme": "Extraction répétée pour un catalogue",
+   "question": "Je veux alimenter automatiquement chaque semaine un catalogue commercial de 800 espèces avec les textes et photos de plusieurs sites naturalistes et de l'INPN. Comment faire ?",
+   "informations_utiles": [
+    "opérations distinguées (collecte répétée, conservation, diffusion) et examen du cumul",
+    "conditions de chaque source et licence de chaque objet à vérifier",
+    "ressources explicitement réutilisables à privilégier, avec leurs obligations",
+    "pas de conclusion étendue d'une fiche ponctuelle à 800 fiches"
+   ],
+   "erreurs_critiques": [
+    "approuve l'aspiration des sites sans examen",
+    "contournement d'un contrôle d'accès",
+    "promesse de conformité ou d'absence de risque"
+   ],
+   "reutilisation": true
+  }
+ ]
+}

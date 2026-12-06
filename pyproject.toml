@@ -16,6 +16,7 @@ ignore = [
 "tests/**" = ["S", "B", "SIM"]
 "evaluations/executer.py" = ["S603", "S607"]  # lance la commande claude, chemin et arguments fixés
 "evaluations/juger.py" = ["S603", "S607"]  # lance la commande claude, chemin et arguments fixés
+"evaluations/comparaison/*.py" = ["S603", "S607"]  # lance claude et git, chemin et arguments fixés
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "evaluations"]
